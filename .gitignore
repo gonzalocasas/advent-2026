@@ -5,3 +5,10 @@ __pycache__/
 .mplconfig/
 
 nordic_advent_handoff/outputs/renders/
+
+# Regenerable layout comparisons and local Bambu Studio CLI output.
+/nordic_advent_handoff/outputs/comparison.png
+/nordic_advent_handoff/outputs/street/
+/nordic_advent_handoff/outputs/terraces/
+/nordic_advent_handoff/outputs/clusters/terrace-and-reveals.png
+/nordic_advent_handoff/result.json

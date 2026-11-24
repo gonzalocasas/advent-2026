@@ -1,0 +1,106 @@
+"""Run with Blender background Python. Arguments are scene JSON and output folder."""
+import json
+from pathlib import Path
+import sys
+
+import bpy
+from mathutils import Vector
+
+
+def linear(rgb):
+    channels=[int(rgb[i:i+2],16)/255 for i in (1,3,5)]
+    return tuple(value/12.92 if value<.04045 else ((value+.055)/1.055)**2.4 for value in channels)+(1,)
+
+
+def aim(obj,target):
+    obj.rotation_euler=(Vector(target)-obj.location).to_track_quat("-Z","Y").to_euler()
+
+
+def area(name,position,target,power,size,color):
+    data=bpy.data.lights.new(name,"AREA")
+    data.energy=power
+    data.shape="DISK"
+    data.size=size
+    data.color=color
+    light=bpy.data.objects.new(name,data)
+    bpy.context.collection.objects.link(light)
+    light.location=position
+    aim(light,target)
+
+
+def main():
+    source,output=map(Path,sys.argv[sys.argv.index("--")+1:])
+    output.mkdir(parents=True,exist_ok=True)
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    scene=bpy.context.scene
+    materials={}
+    document=json.loads(source.read_text())
+    if isinstance(document,list):
+        document={"meshes":document}
+    width=document.get("width_mm",1100)/1000
+    depth=document.get("depth_mm",320)/1000
+    closeup=document.get("closeup_x_mm",590)/1000
+    for i,entry in enumerate(document["meshes"]):
+        key=entry["color"],entry["emission"]
+        if key not in materials:
+            surface=bpy.data.materials.new(entry["color"])
+            surface.use_nodes=True
+            shader=surface.node_tree.nodes.get("Principled BSDF")
+            shader.inputs["Base Color"].default_value=linear(key[0])
+            shader.inputs["Roughness"].default_value=.86
+            shader.inputs["Emission Color"].default_value=linear(key[0])
+            shader.inputs["Emission Strength"].default_value=key[1]
+            materials[key]=surface
+        mesh=bpy.data.meshes.new(f"Village mesh {i+1}")
+        mesh.from_pydata([[v/1000 for v in point] for point in entry["vertices"]],[],entry["faces"])
+        mesh.update()
+        obj=bpy.data.objects.new(entry.get("part_id",mesh.name),mesh)
+        if "filament_id" in entry:
+            obj["filament_id"]=entry["filament_id"]
+        bpy.context.collection.objects.link(obj)
+        mesh.materials.append(materials[key])
+
+    bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,-.001))
+    backdrop=bpy.data.materials.new("Blue hour")
+    backdrop.use_nodes=True
+    backdrop_shader=backdrop.node_tree.nodes.get("Principled BSDF")
+    backdrop_shader.inputs["Base Color"].default_value=(.032,.052,.080,1)
+    backdrop_shader.inputs["Roughness"].default_value=1
+    bpy.context.object.data.materials.append(backdrop)
+    world=bpy.data.worlds.new("Winter evening")
+    world.use_nodes=True
+    world.node_tree.nodes["Background"].inputs[0].default_value=(.19,.25,.36,1)
+    world.node_tree.nodes["Background"].inputs[1].default_value=.3
+    scene.world=world
+    area("Soft front light",(.23,-.55,.58),(.5,.15,0),9,.75,(1,.84,.69))
+    area("Blue winter sky",(.85,.45,.63),(.5,.15,0),16,.8,(.65,.78,1))
+    area("Soft side fill",(1.35,-.24,.35),(.5,.1,.05),4,.6,(1,.92,.82))
+
+    scene.render.engine="CYCLES"
+    scene.cycles.samples=24
+    scene.cycles.use_denoising=True
+    scene.view_settings.view_transform="AgX"
+    scene.render.image_settings.file_format="PNG"
+    scene.render.resolution_percentage=100
+    scene.render.threads_mode="FIXED"
+    scene.render.threads=6
+    camera=bpy.data.objects.new("Camera",bpy.data.cameras.new("Camera"))
+    bpy.context.collection.objects.link(camera)
+    scene.camera=camera
+    camera.data.type="ORTHO"
+    for name,position,target,scale,resolution in [
+        ("village-at-dusk",(width/2+.57,-1.5,1.08),(width/2,depth/2,.045),
+         max(width*1.127,depth*2), (1700,840)),
+        ("village-close-up",(closeup+.16,-.66,.39),(closeup,depth*.35,.045),.48,(1450,950)),
+        ("facade-detail",(width*.718+.23,-.68,.265),(width*.718,.072,.059),.31,(1280,900)),
+    ]:
+        camera.location=position
+        aim(camera,target)
+        camera.data.ortho_scale=scale
+        scene.render.resolution_x,scene.render.resolution_y=resolution
+        scene.render.filepath=str(output/(name+".png"))
+        bpy.ops.render.render(write_still=True)
+
+
+if __name__ == "__main__":
+    main()
