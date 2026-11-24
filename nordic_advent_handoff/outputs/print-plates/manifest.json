@@ -1,0 +1,898 @@
+{
+  "printer": "Bambu Lab A1 mini",
+  "bed_mm": [
+    180,
+    180,
+    180
+  ],
+  "margin_mm": 5,
+  "part_gap_mm": 8,
+  "layout": "outputs/clusters/layout.json",
+  "unassigned_parts": [
+    {
+      "part_id": "street-lamp-diffuser",
+      "filament_id": null,
+      "quantity": 4,
+      "component": "diffuser",
+      "material_note": "Translucent diffuser material to select"
+    }
+  ],
+  "plates": [
+    {
+      "file": "beige-01.3mf",
+      "filament_id": "bambu-pla-basic-beige",
+      "filament": {
+        "brand": "Bambu Lab",
+        "family": "PLA Basic",
+        "color": "Beige",
+        "preview_hex": "#e3c8ac"
+      },
+      "parts": [
+        {
+          "id": "house-09-body",
+          "xy_mm": [
+            8.11,
+            19.5
+          ],
+          "footprint_mm": [
+            69.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-02-body",
+          "xy_mm": [
+            85.11,
+            19.5
+          ],
+          "footprint_mm": [
+            68.0,
+            65.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "house-17-body",
+          "xy_mm": [
+            85.11,
+            92.5
+          ],
+          "footprint_mm": [
+            68.0,
+            65.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "house-23-body",
+          "xy_mm": [
+            8.11,
+            95.5
+          ],
+          "footprint_mm": [
+            68.0,
+            65.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "street-lamp-cage-01",
+          "xy_mm": [
+            161.11,
+            19.5
+          ],
+          "footprint_mm": [
+            10.78,
+            10.78
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "street-lamp-cage-02",
+          "xy_mm": [
+            161.11,
+            38.28
+          ],
+          "footprint_mm": [
+            10.78,
+            10.78
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "street-lamp-cage-03",
+          "xy_mm": [
+            161.11,
+            57.06
+          ],
+          "footprint_mm": [
+            10.78,
+            10.78
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "street-lamp-cage-04",
+          "xy_mm": [
+            161.11,
+            75.84
+          ],
+          "footprint_mm": [
+            10.78,
+            10.78
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "street-lamp-post-01",
+          "xy_mm": [
+            161.11,
+            94.62
+          ],
+          "footprint_mm": [
+            9.4,
+            9.05
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "street-lamp-post-02",
+          "xy_mm": [
+            161.11,
+            111.67
+          ],
+          "footprint_mm": [
+            9.4,
+            9.05
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "street-lamp-post-03",
+          "xy_mm": [
+            161.11,
+            128.72
+          ],
+          "footprint_mm": [
+            9.4,
+            9.05
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "street-lamp-post-04",
+          "xy_mm": [
+            161.11,
+            145.77
+          ],
+          "footprint_mm": [
+            9.4,
+            9.05
+          ],
+          "z_rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "file": "ivory-white-01.3mf",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "filament": {
+        "brand": "Bambu Lab",
+        "family": "PLA Matte",
+        "color": "Ivory White",
+        "preview_hex": "#f2ede1"
+      },
+      "parts": [
+        {
+          "id": "house-17-roof",
+          "xy_mm": [
+            5.625989,
+            11.0
+          ],
+          "footprint_mm": [
+            71.0,
+            36.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-22-roof",
+          "xy_mm": [
+            84.625989,
+            11.0
+          ],
+          "footprint_mm": [
+            71.0,
+            36.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-12-roof",
+          "xy_mm": [
+            5.625989,
+            55.0
+          ],
+          "footprint_mm": [
+            35.0,
+            71.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "house-18-roof",
+          "xy_mm": [
+            5.625989,
+            134.0
+          ],
+          "footprint_mm": [
+            71.0,
+            35.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-24-roof",
+          "xy_mm": [
+            48.625989,
+            55.0
+          ],
+          "footprint_mm": [
+            35.0,
+            71.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "house-01-roof",
+          "xy_mm": [
+            84.625989,
+            134.0
+          ],
+          "footprint_mm": [
+            71.0,
+            31.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-03-roof",
+          "xy_mm": [
+            91.625989,
+            55.0
+          ],
+          "footprint_mm": [
+            31.0,
+            71.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "house-06-roof",
+          "xy_mm": [
+            130.625989,
+            55.0
+          ],
+          "footprint_mm": [
+            31.0,
+            71.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "street-lamp-cap-01",
+          "xy_mm": [
+            163.625989,
+            11.0
+          ],
+          "footprint_mm": [
+            10.748023,
+            10.748023
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "street-lamp-cap-02",
+          "xy_mm": [
+            163.625989,
+            29.748023
+          ],
+          "footprint_mm": [
+            10.748023,
+            10.748023
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "street-lamp-cap-03",
+          "xy_mm": [
+            163.625989,
+            134.0
+          ],
+          "footprint_mm": [
+            10.748023,
+            10.748023
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "street-lamp-cap-04",
+          "xy_mm": [
+            163.625989,
+            152.748023
+          ],
+          "footprint_mm": [
+            10.748023,
+            10.748023
+          ],
+          "z_rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "file": "ivory-white-02.3mf",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "filament": {
+        "brand": "Bambu Lab",
+        "family": "PLA Matte",
+        "color": "Ivory White",
+        "preview_hex": "#f2ede1"
+      },
+      "parts": [
+        {
+          "id": "house-20-roof",
+          "xy_mm": [
+            6.5,
+            17.5
+          ],
+          "footprint_mm": [
+            71.0,
+            31.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-23-roof",
+          "xy_mm": [
+            85.5,
+            17.5
+          ],
+          "footprint_mm": [
+            71.0,
+            31.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-07-roof",
+          "xy_mm": [
+            6.5,
+            56.5
+          ],
+          "footprint_mm": [
+            27.0,
+            71.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "house-08-roof",
+          "xy_mm": [
+            6.5,
+            135.5
+          ],
+          "footprint_mm": [
+            71.0,
+            27.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-11-roof",
+          "xy_mm": [
+            41.5,
+            56.5
+          ],
+          "footprint_mm": [
+            27.0,
+            71.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "house-13-roof",
+          "xy_mm": [
+            76.5,
+            56.5
+          ],
+          "footprint_mm": [
+            27.0,
+            71.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "house-14-roof",
+          "xy_mm": [
+            85.5,
+            135.5
+          ],
+          "footprint_mm": [
+            71.0,
+            27.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-15-roof",
+          "xy_mm": [
+            111.5,
+            56.5
+          ],
+          "footprint_mm": [
+            27.0,
+            71.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "house-19-roof",
+          "xy_mm": [
+            146.5,
+            56.5
+          ],
+          "footprint_mm": [
+            27.0,
+            71.0
+          ],
+          "z_rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "file": "ivory-white-03.3mf",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "filament": {
+        "brand": "Bambu Lab",
+        "family": "PLA Matte",
+        "color": "Ivory White",
+        "preview_hex": "#f2ede1"
+      },
+      "parts": [
+        {
+          "id": "house-09-roof",
+          "xy_mm": [
+            11.0,
+            12.0
+          ],
+          "footprint_mm": [
+            75.0,
+            74.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-21-roof",
+          "xy_mm": [
+            94.0,
+            12.0
+          ],
+          "footprint_mm": [
+            75.0,
+            74.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-04-roof",
+          "xy_mm": [
+            11.0,
+            94.0
+          ],
+          "footprint_mm": [
+            74.0,
+            74.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-16-roof",
+          "xy_mm": [
+            93.0,
+            94.0
+          ],
+          "footprint_mm": [
+            74.0,
+            74.0
+          ],
+          "z_rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "file": "ivory-white-04.3mf",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "filament": {
+        "brand": "Bambu Lab",
+        "family": "PLA Matte",
+        "color": "Ivory White",
+        "preview_hex": "#f2ede1"
+      },
+      "parts": [
+        {
+          "id": "house-02-roof",
+          "xy_mm": [
+            15.0,
+            18.5
+          ],
+          "footprint_mm": [
+            71.0,
+            22.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-05-roof",
+          "xy_mm": [
+            94.0,
+            18.5
+          ],
+          "footprint_mm": [
+            71.0,
+            22.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-10-roof",
+          "xy_mm": [
+            15.0,
+            48.5
+          ],
+          "footprint_mm": [
+            22.0,
+            71.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "market-stall-roof",
+          "xy_mm": [
+            15.0,
+            127.5
+          ],
+          "footprint_mm": [
+            22.0,
+            34.0
+          ],
+          "z_rotation_deg": 90
+        }
+      ]
+    },
+    {
+      "file": "ochre-yellow-01.3mf",
+      "filament_id": "bambu-pla-wood-ochre-yellow",
+      "filament": {
+        "brand": "Bambu Lab",
+        "family": "PLA Wood",
+        "color": "Ochre Yellow",
+        "preview_hex": "#bf8f42"
+      },
+      "parts": [
+        {
+          "id": "market-stall-body",
+          "xy_mm": [
+            75.0,
+            81.0
+          ],
+          "footprint_mm": [
+            30.0,
+            18.0
+          ],
+          "z_rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "file": "white-oak-01.3mf",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "filament": {
+        "brand": "Bambu Lab",
+        "family": "PLA Wood",
+        "color": "White Oak",
+        "preview_hex": "#d5b68c"
+      },
+      "parts": [
+        {
+          "id": "house-21-body",
+          "xy_mm": [
+            17.5,
+            18.0
+          ],
+          "footprint_mm": [
+            69.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-04-body",
+          "xy_mm": [
+            94.5,
+            18.0
+          ],
+          "footprint_mm": [
+            68.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-16-body",
+          "xy_mm": [
+            17.5,
+            94.0
+          ],
+          "footprint_mm": [
+            68.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-01-body",
+          "xy_mm": [
+            93.5,
+            94.0
+          ],
+          "footprint_mm": [
+            65.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "file": "white-oak-02.3mf",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "filament": {
+        "brand": "Bambu Lab",
+        "family": "PLA Wood",
+        "color": "White Oak",
+        "preview_hex": "#d5b68c"
+      },
+      "parts": [
+        {
+          "id": "house-03-body",
+          "xy_mm": [
+            19.5,
+            18.0
+          ],
+          "footprint_mm": [
+            65.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-05-body",
+          "xy_mm": [
+            19.5,
+            94.0
+          ],
+          "footprint_mm": [
+            65.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-06-body",
+          "xy_mm": [
+            92.5,
+            18.0
+          ],
+          "footprint_mm": [
+            68.0,
+            65.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "house-07-body",
+          "xy_mm": [
+            92.5,
+            91.0
+          ],
+          "footprint_mm": [
+            65.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "file": "white-oak-03.3mf",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "filament": {
+        "brand": "Bambu Lab",
+        "family": "PLA Wood",
+        "color": "White Oak",
+        "preview_hex": "#d5b68c"
+      },
+      "parts": [
+        {
+          "id": "house-08-body",
+          "xy_mm": [
+            19.5,
+            18.0
+          ],
+          "footprint_mm": [
+            65.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-10-body",
+          "xy_mm": [
+            19.5,
+            94.0
+          ],
+          "footprint_mm": [
+            65.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-11-body",
+          "xy_mm": [
+            92.5,
+            18.0
+          ],
+          "footprint_mm": [
+            68.0,
+            65.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "house-12-body",
+          "xy_mm": [
+            92.5,
+            91.0
+          ],
+          "footprint_mm": [
+            65.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "file": "white-oak-04.3mf",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "filament": {
+        "brand": "Bambu Lab",
+        "family": "PLA Wood",
+        "color": "White Oak",
+        "preview_hex": "#d5b68c"
+      },
+      "parts": [
+        {
+          "id": "house-13-body",
+          "xy_mm": [
+            19.5,
+            18.0
+          ],
+          "footprint_mm": [
+            65.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-14-body",
+          "xy_mm": [
+            19.5,
+            94.0
+          ],
+          "footprint_mm": [
+            65.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-15-body",
+          "xy_mm": [
+            92.5,
+            18.0
+          ],
+          "footprint_mm": [
+            68.0,
+            65.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "house-18-body",
+          "xy_mm": [
+            92.5,
+            91.0
+          ],
+          "footprint_mm": [
+            65.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        }
+      ]
+    },
+    {
+      "file": "white-oak-05.3mf",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "filament": {
+        "brand": "Bambu Lab",
+        "family": "PLA Wood",
+        "color": "White Oak",
+        "preview_hex": "#d5b68c"
+      },
+      "parts": [
+        {
+          "id": "house-19-body",
+          "xy_mm": [
+            19.5,
+            18.0
+          ],
+          "footprint_mm": [
+            65.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-20-body",
+          "xy_mm": [
+            19.5,
+            94.0
+          ],
+          "footprint_mm": [
+            65.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        },
+        {
+          "id": "house-22-body",
+          "xy_mm": [
+            92.5,
+            18.0
+          ],
+          "footprint_mm": [
+            68.0,
+            65.0
+          ],
+          "z_rotation_deg": 90
+        },
+        {
+          "id": "house-24-body",
+          "xy_mm": [
+            92.5,
+            91.0
+          ],
+          "footprint_mm": [
+            65.0,
+            68.0
+          ],
+          "z_rotation_deg": 0
+        }
+      ]
+    }
+  ]
+}
