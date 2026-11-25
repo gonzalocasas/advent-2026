@@ -1,6 +1,6 @@
 # Advent village wiring proposal
 
-Build plan for the Seeed Studio XIAO ESP32C3, an RS PRO 5 V / 8 A
+Build plan for the Seeed Studio XIAO ESP32S3, an RS PRO 5 V / 8 A
 adapter and a Delock 90174 inlet. The user placed orders for the Delock
 setup. The house harness uses **72 pixels**, three per house, from the
 BTF-LIGHTING SK68121M144RGBWWW30 reel on hand. The assembled circuit
@@ -22,7 +22,7 @@ pixels and the harness in the scenic base, so each house can lift off.
 
 ```mermaid
 flowchart LR
-    USB["USB-C power for XIAO, on the bench"] --> X["XIAO ESP32C3"]
+    USB["USB-C power for XIAO, on the bench"] --> X["XIAO ESP32S3"]
     PSU["RS PRO 5 V / 8 A supply"] --> J["Delock 90174 · center + / sleeve ground"]
     J -->|"+5 V"| F0["Main DC fuse"]
     F0 --> BUS["5 V distribution"]
@@ -34,7 +34,7 @@ flowchart LR
     F2 --> C2["Centre-west · 6 houses"]
     F3 --> C3["Centre-east · 6 houses"]
     F4 --> C4["East · 6 houses"]
-    X -->|"D2 / GPIO4"| BUF["Pixel level shifter"]
+    X -->|"D2 / GPIO3"| BUF["Pixel level shifter"]
     BUS --> BUF
     BUF -.->|"330 Ω at first DIN"| C1
     C1 -.->|"DOUT to DIN + ground"| C2
@@ -43,7 +43,7 @@ flowchart LR
     BUS --> LF["Lamp fuse"]
     LF -->|"VIN"| M["DFRobot DFR0457"]
     M -->|"VOUT"| LED["4 parallel branches, 1 resistor + LED each"]
-    X -->|"D3 / GPIO5 to SIG"| M
+    X -->|"D3 / GPIO4 to SIG"| M
     LED -->|"Cathodes"| G["Common ground"]
     M --- G
     X --- G
@@ -58,30 +58,64 @@ carry the LED current independently of the XIAO ground lead.
 
 ## Controller and buffer
 
+The selected controller is the standard **XIAO ESP32S3**. The following
+assignments use its printed pad labels; Arduino code should use `D2`, `D3`,
+`D4` and `D5` rather than GPIO numbers copied from another XIAO variant.
+
 The [one-house wiring drawing](wiring/bench-wiring.svg) shows the bench
-connections and the DIP package orientation. It uses labeled pads and
-colored wires in the style of a breadboard view.
+connections for the RUNCCI-YUN board already on hand, USB-C for the
+XIAO, and the adjustable 5 V supply for the pixels and the HV side.
 
 | Board pad | Chip pin | Connection |
 | --- | --- | --- |
-| D2 | GPIO4 | Addressable data to the pixel level shifter |
-| D3 | GPIO5 | DFR0457 Gravity SIG for street-lamp PWM |
-| D4 and D5 | GPIO6 and GPIO7 | Reserved for optional I²C clock |
+| D2 | GPIO3 | Addressable data to the pixel level shifter |
+| D3 | GPIO4 | DFR0457 Gravity SIG for street-lamp PWM |
+| D4 / SDA | GPIO5 | Reserved for optional I²C clock module data |
+| D5 / SCL | GPIO6 | Reserved for optional I²C clock module clock |
 | GND | GND | Common ground |
 | USB-C | VBUS power | Bench power and programming |
+
+### Remaining S3 pins
+
+| Board pad | Chip pin | Village use |
+| --- | --- | --- |
+| D0 | GPIO1 | Spare |
+| D1 | GPIO2 | Spare |
+| D6 / TX | GPIO43 | Spare UART transmit |
+| D7 / RX | GPIO44 | Spare UART receive |
+| D8 / SCK | GPIO7 | Spare SPI clock |
+| D9 / MISO | GPIO8 | Spare SPI input |
+| D10 / MOSI | GPIO9 | Spare SPI output |
+| Built-in user LED | GPIO21 | Active-low firmware heartbeat |
+| BOOT button | GPIO0 | USB download mode |
+| 3V3 | Regulated 3.3 V | Shifter LV and lamp module logic supply |
+| 5V | USB VBUS | Left open during separate-supply bench testing |
+
+D2/GPIO3 is also an ESP32S3 strapping pin for the JTAG signal source at
+reset; it becomes normal GPIO afterward. The shifter's pull-up or the
+alternate buffer's pull-down can affect that debug selection. Check reset
+behavior with the chosen buffer attached before final assembly. This is not
+the BOOT button pin. These assignments assume no Sense expansion board.
+[Seeed S3 pinout and strapping details](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/).
+
+Harness connector IDs D0–D3 identify removable cable links, not MCU pads.
+The controller drives harness connector D0 through the shifter from **D2/GPIO3**.
 
 Seeed identifies the 5V pad as USB VBUS. During the bench test, USB-C powers
 the XIAO and the external 5 V supply powers the LEDs and buffer. Join the
 grounds while keeping the positive rails separate. For a single-adapter
 installation, route a dedicated branch to a proper USB-C power output,
 or use Seeed's diode-isolated 5V pad circuit. Choose and verify that path
-before assembling the controller. [Seeed pinout and power pins](https://wiki.seeedstudio.com/XIAO_ESP32C3_Getting_Started/#power-pins).
+before assembling the controller. [Seeed pinout and power pins](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/#power-pins).
 
-For the three-pixel test, try the RUNCCI-YUN board already on hand. Connect
-LV to XIAO 3V3, HV to the fused 5 V rail, and both grounds to the common
-ground. D2 goes into LV1 and HV1 goes through 330 Ω near the first DIN.
-Check cold starts and the intended controller-to-DIN cable before using
-it in the assembled village. Fit the SN74AHCT125 if the signal is unreliable.
+For the three-pixel test, set the bench supply to 5.00 V with an initial
+0.30 A current limit. Connect LV to XIAO 3V3, HV to the bench 5 V rail,
+and both grounds to the common ground. D2 goes into LV1 and HV1 goes
+through 330 Ω near the first DIN. Connect a 1000 µF, 10 V capacitor across
+the pixel supply near the strip, with its negative lead to ground. Check
+cold starts and the intended controller-to-DIN cable before using this
+shifter in the assembled village. The SN74AHCT125N is an alternate buffer
+if the signal is unreliable.
 
 For the SN74AHCT125, connect 5 V to VCC and fit a 100 nF bypass capacitor
 across VCC and GND close to the chip. For the bench, tie channel 1 active-low
@@ -242,4 +276,4 @@ Europe/Zurich and switch at 07:00 on December 1–24. Reconstruct the state
 after a reboot. Start with pixels dark until the clock is valid, and add
 the optional I²C clock only if the village needs reliable starts without
 Wi-Fi. Firmware and electrical measurements are still pending.
-[Espressif time synchronization and timezone support](https://docs.espressif.com/projects/esp-idf/en/stable/esp32c3/api-reference/system/system_time.html).
+[Espressif time synchronization and timezone support](https://docs.espressif.com/projects/esp-idf/en/stable/esp32s3/api-reference/system/system_time.html).

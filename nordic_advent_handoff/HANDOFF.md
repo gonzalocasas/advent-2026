@@ -51,7 +51,7 @@ warm-white LED before committing to the glazing material or printing all four.
 ## Current electrical and base plan
 
 The user placed orders for the **RS PRO 5 V / 8 A adapter and Delock 90174
-inlet setup**. The design uses a **XIAO ESP32C3**, **72 SK6812 RGBW pixels**
+inlet setup**. The design uses a **XIAO ESP32S3**, **72 SK6812 RGBW pixels**
 and four separate fused cluster feeds. Each house has front, left and right
 emitters. Four two-lead street lamps share a switched branch. The
 [electrical guide](ELECTRICAL.md) documents the schematic, power budget
@@ -63,7 +63,11 @@ printed LED carriers and cable clips. The [deck and test station](wiring/DECK.md
 defines the House 01 coupon, pilot carrier and proposed deck stack. Check
 wire and service-bay clearance with the actual components before cutting the
 full deck. Keep the snow finish shallow at the house seats and light pickups.
-Firmware implementation and electrical measurements are pending.
+The [PlatformIO/Arduino starter](../firmware/README.md) targets the XIAO
+ESP32S3 and has passed a build check. It blinks the onboard LED and reports
+serial uptime; village lighting logic and electrical measurements are pending.
+Pixel data uses D2/GPIO3, lamp PWM D3/GPIO4, and the optional I²C clock
+module uses D4/GPIO5 (SDA) and D5/GPIO6 (SCL).
 
 ## Next physical checks
 

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1700" height="1030" viewBox="0 0 1700 1030" role="img" aria-labelledby="title desc">
-<title id="title">Nordic Advent Village whole-village wiring draft</title><desc id="desc">Pictorial wiring drawing. The power adapter feeds the Delock jack, main fuse and distribution block. Four individually fused parallel power feeds supply the four clusters. Each cluster contains 18 cut-and-wired pixels. A serial data wire and companion ground connect all four clusters. The XIAO controls the first pixel through a level shifter and the four lamps through a DFRobot module.</desc>
+<title id="title">Nordic Advent Village whole-village wiring draft</title><desc id="desc">Pictorial wiring drawing. The power adapter feeds the Delock jack, main fuse and distribution block. Four individually fused parallel power feeds supply the four clusters. Each cluster contains 18 cut-and-wired pixels. A serial data wire and companion ground connect all four clusters. The XIAO ESP32S3 uses D2/GPIO3 for pixel data and D3/GPIO4 for lamp PWM. It controls the first pixel through a level shifter and the four lamps through a DFRobot module.</desc>
 <rect x="0" y="0" width="1700" height="1030" rx="0" fill="#f1f4f3" stroke="none" stroke-width="1.5"/>
 <text x="45" y="56" fill="#233440" font-family="Arial, sans-serif" font-size="34" font-weight="700">Nordic Advent Village</text>
 <text x="46" y="86" fill="#233440" font-family="Arial, sans-serif" font-size="17" font-weight="400">Continuous breadboard wiring draft  ·  5 V / 8 A  ·  72 SK6812 pixels</text>
@@ -261,12 +261,13 @@
 <rect x="30.0" y="490.0" width="4" height="26" rx="2.0" fill="#303c48" stroke="none" stroke-width="1.5"/>
 <rect x="34.5" y="499.5" width="25" height="7" rx="3.5" fill="#647982" stroke="none" stroke-width="1.5"/>
 <rect x="52" y="493" width="19" height="20" rx="3" fill="#cad3d7" stroke="#6a7d83" stroke-width="1.5"/>
+<text x="62" y="415" fill="#233440" font-family="Arial, sans-serif" font-size="12">S3: D2 = GPIO3 · D3 = GPIO4</text>
 <text x="51" y="448" fill="#233440" font-family="Arial, sans-serif" font-size="13" font-weight="400">USB-C from computer</text>
 <text x="51" y="466" fill="#233440" font-family="Arial, sans-serif" font-size="12" font-weight="400">Bench power</text>
 <rect x="62" y="481" width="94" height="101" rx="8" fill="#26373a" stroke="#172226" stroke-width="1.5"/>
 <rect x="77" y="510" width="52" height="42" rx="3" fill="#151f21" stroke="#53686c" stroke-width="1.5"/>
 <text x="83" y="530" fill="#f5fbfa" font-family="Arial, sans-serif" font-size="12" font-weight="700">XIAO</text>
-<text x="81" y="546" fill="#f5fbfa" font-family="Arial, sans-serif" font-size="10" font-weight="400">ESP32C3</text>
+<text x="81" y="546" fill="#f5fbfa" font-family="Arial, sans-serif" font-size="10" font-weight="400">ESP32S3</text>
 <rect x="154.0" y="494.0" width="84" height="4" rx="2.0" fill="#087894" stroke="none" stroke-width="1.5"/>
 <rect x="154.0" y="525.0" width="38" height="4" rx="2.0" fill="#5934a4" stroke="none" stroke-width="1.5"/>
 <rect x="188.0" y="525.0" width="4" height="174" rx="2.0" fill="#5934a4" stroke="none" stroke-width="1.5"/>

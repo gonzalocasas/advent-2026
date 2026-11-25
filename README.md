@@ -10,6 +10,7 @@ uses four quiet clusters, a raised rear street and an open public square.
 | Task | Start here |
 | --- | --- |
 | Pick up the project | [Current decisions, build state and physical checks](nordic_advent_handoff/HANDOFF.md) |
+| Program the XIAO ESP32S3 | [Firmware setup, build and USB upload](firmware/README.md) |
 | Run the viewer or regenerate files | [Workspace commands](nordic_advent_handoff/README.md) |
 | Print the parts | [A1 mini plates](nordic_advent_handoff/outputs/print-plates) · [Plate map](nordic_advent_handoff/outputs/print-plates/plate-layouts.svg) · [House 01 fit test](nordic_advent_handoff/outputs/prototype) |
 | Build the base | [Plywood deck and House 01 test station](nordic_advent_handoff/wiring/DECK.md) |

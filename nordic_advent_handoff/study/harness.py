@@ -235,7 +235,8 @@ def diagram(layout, design):
         dot(*xy((x, y)), 3.2, red if x == INLET_X else purple, "#fff")
     text(532, depth-141, "SERVICE BAY", 13, "#fff", 700)
     text(532, depth-123, "Main fuse · F1–F4", 11, "#fff")
-    text(532, depth-108, "XIAO · shifter · DFR0457", 10, "#fff")
+    text(532, depth-109, "XIAO ESP32S3", 10, "#fff")
+    text(532, depth-97, "Shifter · DFR0457", 10, "#fff")
     route([(INLET_X, BAY[1]), (INLET_X, 75)], purple, 1.8)
     dot(*xy((INLET_X, BAY[1])), 3, purple, "#fff")
     text(INLET_X+7, depth-74, "AUX", 10, purple, 700)
@@ -261,8 +262,8 @@ def diagram(layout, design):
     for x, heading, lines in [
         (48, "Power connectors P1–P4", ("Each disconnects one separately fused cluster.",
                                      "Run a pair from the bay and split it into two row rails.")),
-        (458, "Data connectors D0–D3", ("D0 enters house 01. D1–D3 bridge the clusters.",
-                                      "Inside each house station, follow front → left → right.")),
+        (458, "Data connectors D0–D3", ("D0: shifter → house 01; MCU source: D2/GPIO3.",
+                                      "D0–D3 are connector IDs, not MCU pad names.")),
         (863, "Cable crossings", ("Keep pairs clipped on separate levels at crossings.",
                                  "Mount the lamp resistors in the accessible service bay.")),
     ]:

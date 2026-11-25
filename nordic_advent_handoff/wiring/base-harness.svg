@@ -314,7 +314,8 @@
 <circle cx="653.6" cy="232" r="3.2" fill="#7550a6" stroke="#fff"/>
 <text x="532" y="179" font-family="Arial,sans-serif" font-size="13" fill="#fff" font-weight="700">SERVICE BAY</text>
 <text x="532" y="197" font-family="Arial,sans-serif" font-size="11" fill="#fff" font-weight="400">Main fuse · F1–F4</text>
-<text x="532" y="212" font-family="Arial,sans-serif" font-size="10" fill="#fff" font-weight="400">XIAO · shifter · DFR0457</text>
+<text x="532" y="211" font-family="Arial,sans-serif" font-size="10" fill="#fff" font-weight="400">XIAO ESP32S3</text>
+<text x="532" y="223" font-family="Arial,sans-serif" font-size="10" fill="#fff" font-weight="400">Shifter · DFR0457</text>
 <rect x="592.1" y="231.1" width="1.8" height="14.8" rx="0.9" fill="#7550a6" stroke="none"/>
 <circle cx="593" cy="232" r="3" fill="#7550a6" stroke="#fff"/>
 <text x="600" y="246" font-family="Arial,sans-serif" font-size="10" fill="#7550a6" font-weight="700">AUX</text>
@@ -497,8 +498,8 @@
 <text x="48" y="579" font-family="Arial,sans-serif" font-size="13" fill="#263942" font-weight="400">Each disconnects one separately fused cluster.</text>
 <text x="48" y="600" font-family="Arial,sans-serif" font-size="13" fill="#263942" font-weight="400">Run a pair from the bay and split it into two row rails.</text>
 <text x="458" y="555" font-family="Arial,sans-serif" font-size="16" fill="#263942" font-weight="700">Data connectors D0–D3</text>
-<text x="458" y="579" font-family="Arial,sans-serif" font-size="13" fill="#263942" font-weight="400">D0 enters house 01. D1–D3 bridge the clusters.</text>
-<text x="458" y="600" font-family="Arial,sans-serif" font-size="13" fill="#263942" font-weight="400">Inside each house station, follow front → left → right.</text>
+<text x="458" y="579" font-family="Arial,sans-serif" font-size="13" fill="#263942" font-weight="400">D0: shifter → house 01; MCU source: D2/GPIO3.</text>
+<text x="458" y="600" font-family="Arial,sans-serif" font-size="13" fill="#263942" font-weight="400">D0–D3 are connector IDs, not MCU pad names.</text>
 <text x="863" y="555" font-family="Arial,sans-serif" font-size="16" fill="#263942" font-weight="700">Cable crossings</text>
 <text x="863" y="579" font-family="Arial,sans-serif" font-size="13" fill="#263942" font-weight="400">Keep pairs clipped on separate levels at crossings.</text>
 <text x="863" y="600" font-family="Arial,sans-serif" font-size="13" fill="#263942" font-weight="400">Mount the lamp resistors in the accessible service bay.</text>
