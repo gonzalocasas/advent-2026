@@ -58,11 +58,12 @@ emitters. Four two-lead street lamps share a switched branch. The
 and bench checks. The [base routing plan](wiring/BASE.md) has connector
 labels, cable lanes, route lengths and all 72 pickup coordinates.
 
-The scenic base in CAD sets the envelope and top surfaces. Mechanical
-construction, wire clearance, station carriers and a removable service
-bay still need a physical mockup. Keep the snow finish shallow at the
-house seats and light pickups. Firmware implementation and electrical
-measurements are pending.
+The selected construction uses a plywood deck and timber supports, with
+printed LED carriers and cable clips. The [deck and test station](wiring/DECK.md)
+defines the House 01 coupon, pilot carrier and proposed deck stack. Check
+wire and service-bay clearance with the actual components before cutting the
+full deck. Keep the snow finish shallow at the house seats and light pickups.
+Firmware implementation and electrical measurements are pending.
 
 ## Next physical checks
 

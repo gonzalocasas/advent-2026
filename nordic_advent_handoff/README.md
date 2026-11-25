@@ -34,6 +34,7 @@ Run these commands inside `nordic_advent_handoff`:
 ```bash
 ../.venv/bin/python -m study --variant clusters
 ../.venv/bin/python -m study.print_plates
+../.venv/bin/python -m study.base_station
 ../.venv/bin/python -m study.harness
 ../.venv/bin/python -m unittest discover -s tests -v
 ../.venv/bin/python tests/smoke_viewer.py  # default viewer running, with all layouts
@@ -85,6 +86,7 @@ and [gable-end-down roof](outputs/prototype/roof-gable-end-down.stl). See the
 | `study/model.py`, `materials.py` | Layout, checks, stable house profiles and spool assignments |
 | `study/geometry.py`, `facade.py`, `scenery.py` | Shared geometry, hollow house bodies and scene props |
 | `study/prototype.py`, `lamp.py`, `stall.py`, `print_plates.py` | Printable geometry and plate packing |
+| `study/base_station.py`, [`wiring/DECK.md`](wiring/DECK.md) | Plywood deck plan, LED carrier and drill template |
 | `study/viewer.py`, `render_jobs.py`, `scene_export.py`, `blender_stills.py` | Local viewer and Blender rendering |
 | `study/harness.py`, `wiring/` | Under-base cable routes, wiring diagrams and coordinate tables |
 | `tests/` | Geometry, clearances, print files, wiring and live viewer checks |

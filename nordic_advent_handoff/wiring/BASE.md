@@ -2,6 +2,9 @@
 
 [Open the underside plan](base-harness.svg) alongside the [electrical diagram](village-wiring.svg). The plan is a view through the deck, with the front-left corner as X/Y zero. X increases to the right and Y increases toward the back. Transfer measurements from that datum or mirror the drawing if the board is flipped over.
 
+Use the [plywood deck and House 01 test station](DECK.md) to check the
+mechanical fit and under-deck clearance before transferring the full harness.
+
 ## Service bay and cable lanes
 
 - Reserve X 521–658, Y 88–158 mm under the public square for one accessible carrier. Put the main fuse, cluster fuse distribution, XIAO, shifter, lamp module and lamp resistors there. Mock up the carrier with the actual parts before setting the underside clearance or drilling. If the hardware needs more room, deepen the bay locally after checking rear roof clearance.
