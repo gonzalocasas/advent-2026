@@ -20,3 +20,13 @@ nordic_advent_handoff/outputs/renders/
 
 # Local Wi-Fi credentials compiled into the village firmware.
 /firmware/src/village_wifi.local.h
+
+# JLCPCB API credentials.
+/jlcpcb_api.env
+
+# KiCad per-user state, locks and caches.
+*.kicad_prl
+*.lck
+fp-info-cache
+*-backups/
+nordic_advent_handoff/v2/**/drc.rpt
