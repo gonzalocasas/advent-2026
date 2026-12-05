@@ -31,3 +31,5 @@ fp-info-cache
 *-backups/
 nordic_advent_handoff/v2/**/drc.rpt
 nordic_advent_handoff/v2/house_board/fab/gerbers/
+nordic_advent_handoff/v2/base_board/fab/gerbers/
+__pycache__/

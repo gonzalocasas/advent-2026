@@ -107,23 +107,56 @@ LED2 and LED3 are rotated 180°.
 
 ## Base board
 
-One board, all through-hole, soldered by hand. JLCPCB supplies it as a bare
-board.
+One 110 × 70 mm board, all through-hole, soldered by hand. JLCPCB supplies
+it as a bare board. It lives in a small 3D-printed box behind the base, at
+the rear edge near the service bay (X521–658). There it has no height limit,
+and USB-C, the fuse and reset stay reachable without lifting the village.
+The under-deck space is only 15 mm high, too low for these parts.
 
-| Function | Part |
-| --- | --- |
-| Controller | XIAO ESP32S3 in two 1×7 female headers |
-| Data buffer | SN74AHCT125N (DIP-14) in a socket, all four channels in use, 10 kΩ pull-down per input, 100 Ω series per output |
-| Input | Screw terminal rated ≥10 A, wired from the Delock 90174 inlet |
-| Main fuse | 10 A mini blade fuse in a board-mounted holder |
-| Reverse-polarity protection | MBR1045 Schottky diode (TO-220) reversed across the input. Shorts a reversed supply so the adapter's protection or the fuse cuts off; no loss in normal use |
-| Voltage-spike protection | SA5.0A TVS diode (DO-15) |
-| Chain fuses | 4 × resettable fuse with leads, 2 A hold, about 4 A trip (e.g. Bourns MF-R200, to confirm) |
-| Capacitors | 1000 µF 10 V at the input; 4 × 470 µF 10 V, one per chain; 100 nF at the buffer |
-| XIAO power | 1N5819 diode from 5 V to the XIAO 5V pin |
-| Chain outputs | 4 × Phoenix Contact PTSA 1,5/4-3,5-F push-in terminal (1984989): 5 V, GND, data |
+[build_base_board.py](base_board/build_base_board.py) places the parts and
+routes the board with a small grid router ([router.py](base_board/router.py)).
+Both copper layers are filled with ground. KiCad's design rule check passes,
+and the netlist was checked against the circuit below.
+
+| Function | Part | Reason |
+| --- | --- | --- |
+| Input | J1, Phoenix MKDS 1,5/2-5,08 screw terminal | Wired from the Delock 90174 inlet |
+| Main fuse | F1, 5×20 mm **T5A** slow-blow in a Schurter OGN holder | Total load is at most about 3.3 A: 72 LEDs × 40 mA plus the controller |
+| Reverse polarity | D1, **Littelfuse MBR1045**, two-lead TO-220AC | Reversed across the rail after the fuse. A reversed supply is shorted, so the fuse or the adapter cuts off. No loss in normal use |
+| Voltage spikes | D2, SA5.0A TVS | |
+| Bulk | C1, 1000 µF 10 V | |
+| Buffer | U1, SN74AHCT125N in a socket, C6 100 nF | 3.3 V data to 5 V, one channel per chain, all enables tied low |
+| Boot safety | R1–R4, 10 kΩ pull-downs on the buffer inputs | Chains stay dark while the XIAO boots |
+| Data damping | R5–R8, 100 Ω in series with each output | |
+| Chain fuses | F2–F5, Bourns MF-RHT200 (2.0 A hold, 3.8 A trip) | A chain draws at most 0.73 A; still holds about 1.8 A at 40 °C |
+| Chain bulk | C2–C5, 470 µF 10 V | |
+| Chain outputs | J2–J5, Phoenix PTSA 1,5/3-3,5-F (1984976), labelled A–D and 5V / G / D | Push-in, no tools |
+| Controller | XIAO ESP32S3 in two 1×7 female headers (J7, J8), USB-C at the wall-side edge | |
+| XIAO power | D3, 1N5819 from 5 V to the XIAO 5V pin | USB-C can stay plugged in safely |
+| Clock option | J6, 1×4 header: 3V3, GND, SDA (D4), SCL (D5) | For an optional I²C clock module |
+
+Data lines: **chain A = D0 (GPIO1), B = D1 (GPIO2), C = D2 (GPIO3),
+D = D3 (GPIO4)**. D2 is an ESP32-S3 strapping pin; it only matters if the
+JTAG source eFuse is set, which it is not by default.
+
+The MBR1045 name is also used for three-pin parts with a different pinout
+(MBR1045CT and some other makers). Buy the Littelfuse two-lead part. The
+board marks **K** and **A** at D1. Check the diode with a meter's diode
+setting before soldering: it conducts with red on A and black on K.
+
+The PTSA terminal footprint is built from distributor data (3.5 mm pitch,
+1.1 mm holes, 12 × 12 mm housing). Phoenix's drawing could not be
+downloaded. Check one terminal against the footprint before soldering.
 
 The power input stays the RS PRO 5 V / 8 A adapter through the Delock inlet.
+
+### Ordering
+
+[export_fab.py](base_board/export_fab.py) checks the design rules and writes
+`base_board/fab/base_board_gerbers.zip` and the
+[parts list](base_board/fab/base_board_parts.csv). Order the bare board with
+the house boards in one JLCPCB order: white solder mask, 2 layers, 1.6 mm,
+HASL lead-free, quantity 5 (the minimum). No assembly.
 
 ## Chains under the deck
 
