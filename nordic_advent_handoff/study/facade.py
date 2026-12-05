@@ -5,7 +5,8 @@ from math import cos, pi, sin
 from compas.datastructures import Mesh
 from compas.geometry import Rotation, Translation
 
-from .geometry import box, from_trimesh, gable, to_trimesh
+from .geometry import box, from_trimesh, to_trimesh
+from .model import SIDE_PICKUP_SIZE, front_led_y, front_light_depth, side_led_x
 
 BAFFLE_WALL = 1.2
 STAR_HOUSES = frozenset((1,5,8,15,21,24))
@@ -117,16 +118,21 @@ def facade_cuts(h,p):
 
 
 def light_ports(h,p):
-    """Front and side pickups in the floor, all outside the gift compartment."""
-    front_y=-h.d/2+p.wall+3.5
+    front_y=front_led_y(h,p)
     yield -10,front_y-2.5,10,front_y+2.5
     side_y,_,_=side_window(h,p)
-    width=min(3,p.side_light_channel-BAFFLE_WALL-.4)
+    width,depth = SIDE_PICKUP_SIZE if h.tray_height else (min(3,p.side_light_channel-BAFFLE_WALL-.4),8)
     if width<=0:
         return
     for sign in (-1,1):
-        x=sign*(h.w/2-p.wall-(p.side_light_channel-BAFFLE_WALL)/2)
-        yield x-width/2,side_y-4,x+width/2,side_y+4
+        x=sign*(side_led_x(h,p) if h.tray_height else h.w/2-p.wall-(p.side_light_channel-BAFFLE_WALL)/2)
+        yield x-width/2,side_y-depth/2,x+width/2,side_y+depth/2
+
+
+def front_divider_half_width(h,p):
+    """Overlap each supporting wall so the divider prints as part of the shell."""
+    side_offset = 0 if h.tray_height else p.side_light_channel
+    return h.w/2-p.wall-side_offset+.2
 
 
 def hollow_body(h,p):
@@ -134,34 +140,41 @@ def hollow_body(h,p):
     import trimesh
 
     w,d,z,t = h.w,h.d,h.wall_h,p.wall
+    floor_lift = h.tray_height
+    floor_top = floor_lift + p.floor
     outer = box(-w/2,-d/2,0,w/2,d/2,z)
     cuts = [
-        box(-w/2+t,-d/2+t,p.floor,w/2-t,d/2-t,z+1),
+        box(-w/2+t,-d/2+t,floor_top,w/2-t,d/2-t,z+1),
         *facade_cuts(h,p),
     ]
-    cuts.extend(box(x0,y0,-1,x1,y1,p.floor+1) for x0,y0,x1,y1 in light_ports(h,p))
+    if floor_lift:
+        cuts.append(box(-w/2+t,-d/2+t,-1,w/2-t,d/2-t,floor_lift))
+    cuts.extend(box(x0,y0,floor_lift-1,x1,y1,floor_top+1) for x0,y0,x1,y1 in light_ports(h,p))
     body = trimesh.boolean.difference([to_trimesh(outer),*(to_trimesh(c) for c in cuts)],
                                       engine="manifold")
-    baffle_back = -d/2+t+p.light_channel
+    baffle_back = -d/2+t+front_light_depth(h,p)
     inner_x=w/2-t-p.side_light_channel
     baffle_top=z-p.collar-2
-    dividers=[box(-inner_x-.2,baffle_back-BAFFLE_WALL,0,inner_x+.2,baffle_back,baffle_top),
-              box(-inner_x-BAFFLE_WALL,baffle_back-BAFFLE_WALL,0,-inner_x,d/2-t+.2,baffle_top),
-              box(inner_x,baffle_back-BAFFLE_WALL,0,inner_x+BAFFLE_WALL,d/2-t+.2,baffle_top)]
+    front_half = front_divider_half_width(h,p)
+    dividers=[box(-front_half,baffle_back-BAFFLE_WALL,floor_lift,front_half,baffle_back,baffle_top)]
+    if not h.tray_height:
+        dividers.extend([
+            box(-inner_x-BAFFLE_WALL,baffle_back-BAFFLE_WALL,floor_lift,-inner_x,d/2-t+.2,baffle_top),
+            box(inner_x,baffle_back-BAFFLE_WALL,floor_lift,inner_x+BAFFLE_WALL,d/2-t+.2,baffle_top),
+        ])
     return trimesh.boolean.union([body,*(to_trimesh(divider) for divider in dividers)],
                                  engine="manifold")
 
 
 def detailed_parts(h,p):
     """Place the true hollow body and recessed light panes on the shelf."""
-    transform=Translation.from_vector([h.x,h.y,h.floor_z(p)])
+    transform=Translation.from_vector([h.x,h.y,h.body_z(p)])
     body=from_trimesh(hollow_body(h,p))
     body.transform(transform)
-    x0,y0,x1,y1=h.bounds(p)
-    z=h.floor_z(p)+h.wall_h
-    roof=(gable(x0,y0,z,x1,y1,h.roof_h) if h.roof=="gable"
-          else box(x0,y0,z,x1,y1,z+h.roof_h))
-    # A backing pane covers both front apertures. The side panes share its light state.
+    from .prototype import make_hollow_roof
+    roof=from_trimesh(make_hollow_roof(h,p,fit=.35))
+    roof.transform(transform)
+    # The two front apertures and star share the front pixel.
     front=-h.d/2
     pane=box(-h.w*.35,front+p.wall+.1,h.window_center_z-9,
              h.w*.35,front+p.wall+.35,h.window_center_z+9)
@@ -172,12 +185,13 @@ def detailed_parts(h,p):
         # beyond the front strip when the two backing rectangles are close.
         pane.join(box(-radius-1,front+p.wall+.45,center-radius-1,
                       radius+1,front+p.wall+.65,center+radius+1))
-    side=side_window(h,p)
-    if side is not None:
-        center,width,z=side
-        for sign in (-1,1):
-            inner=sign*(h.w/2-p.wall)
-            x0,x1=sorted((inner-sign*.1,inner-sign*.35))
-            pane.join(box(x0,center-width/2-1,z-10,x1,center+width/2+1,z+10))
-    pane.transform(transform)
-    return body,roof,[pane]
+    center,width,z=side_window(h,p)
+    sides=[]
+    for sign in (-1,1):
+        inner=sign*(h.w/2-p.wall)
+        x0,x1=sorted((inner-sign*.1,inner-sign*.35))
+        sides.append(box(x0,center-width/2-1,z-10,x1,center+width/2+1,z+10))
+    panes=[sides[0],pane,sides[1]]  # Same order as the physical tray.
+    for window in panes:
+        window.transform(transform)
+    return body,roof,panes

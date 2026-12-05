@@ -1,6 +1,7 @@
 # Village workspace
 
-Start with the [current design and build state](HANDOFF.md). The
+Start with the [current design and build state](HANDOFF.md) and the
+[print tracker](BUILD-PLAN.md#print-progress). The
 [cluster layout](outputs/clusters/layout.json) is the generated record of house
 coordinates, dimensions, Advent order and material assignments.
 
@@ -16,10 +17,24 @@ cd nordic_advent_handoff
 ../.venv/bin/python -m study --view
 ```
 
-Open [the local viewer](http://127.0.0.1:9001/). It starts on **Clusters**
-with controls for Advent day, shelf-eye view, overview and public-square
-close-up. Day 0 darkens the house windows. Restart the Python process after
-changing the model or colors. The browser detects the new scene automatically.
+Open [the local viewer](http://127.0.0.1:9001/) to see the final village.
+**Explode houses** moves the roofs away to expose the dividers and floors.
+**Overview** reassembles the houses, and **Show LED trays** exposes the hardware.
+**Base underside** shows the two screw-on wooden crosspieces and wire bores.
+The viewer opens in **Live calendar** mode. Each house is revealed at 07:00
+Zurich time. On December 24 at 22:00 CET, the finale takes over until midnight
+at the start of December 1 the following year.
+
+To preview a day, use the slider or presets and click **Play daily lights**.
+Past houses glow like slow embers. In today's house, red, evergreen and gold
+sweep across the three windows before they fade to warm white. **Christmas
+finale** previews the bright candlelit glow with a cranberry, gold and pine
+sweep every 36 seconds. Each sweep travels in the opposite direction from the
+last. **Pause lights** freezes the current frame and **Live calendar** returns
+to the schedule. Preview day 0 switches off the house windows.
+
+Restart the Python process after editing the model or colors. The browser
+detects the new scene automatically.
 
 **Render in Blender** runs Cycles on the selected layout and day. It returns
 links to the whole village, close-up and facade detail while the viewer stays
@@ -33,11 +48,12 @@ Run these commands inside `nordic_advent_handoff`:
 
 ```bash
 ../.venv/bin/python -m study --variant clusters
-../.venv/bin/python -m study.print_plates
 ../.venv/bin/python -m study.base_station
+../.venv/bin/python -m study.tray_exploded
+../.venv/bin/python -m study.tray_section
 ../.venv/bin/python -m study.harness
 ../.venv/bin/python -m unittest discover -s tests -v
-../.venv/bin/python tests/smoke_viewer.py  # default viewer running, with all layouts
+../.venv/bin/python tests/smoke_viewer.py  # run with the viewer open
 ```
 
 `study --help` lists the layout parameters. Use `--no-browser` to launch
@@ -53,31 +69,28 @@ For the published Cycles stills:
 blender --factory-startup -b -P study/blender_stills.py -- /tmp/advent-village.json "$PWD/outputs/clusters"
 ```
 
-## Printing
+## Current assembly and print files
 
-The [plate map](outputs/print-plates/plate-layouts.svg) shows the packed footprints.
-The [manifest](outputs/print-plates/manifest.json) lists every 3MF, part and
-filament. Houses 02, 09, 17 and 23 use Beige bodies. The other 20 use White Oak.
-All roofs use Ivory White. The lamp posts and cages use Beige, the caps use
-Ivory White, and the stall body uses Ochre Yellow. Four lamp diffusers still
-need a translucent filament.
+The base is **1097 × 291 mm** with a **9 mm rear step** and two underside
+crosspieces cut from board 5. The houses sit flush on the wood. Each 6 mm pocket houses a
+flat nested tray with rotated side LEDs and two wire bores per house. See the
+[board assembly](outputs/base/board-assembly.png), [complete Blender scene](outputs/clusters/village.blend),
+[tray view](outputs/clusters/led-trays.png), [House 01 exploded view](outputs/base/house-01-tray-exploded.png)
+and [floor section](outputs/base/house-01-tray-section.png).
 
-The generator groups the layout's part records by filament and tries several
-orientations and arrangements. Defaults are 8 mm between parts and 5 mm around
-the A1 mini bed. Use `--gap` for more room around supports or brims.
-Use `--output` to save a separate batch.
+- [24 current body STLs](outputs/house-bodies). Houses 06, 09, 17 and 23 are Beige.
+  The other 20, including House 02, are White Oak. Each filename includes its color.
+  Print upright with build-plate-only supports
+  beneath the raised floor. Check the underside pocket in the slicer preview.
+- [24 hollow roof STLs](outputs/house-roofs). Use Ivory White and try a 5 mm
+  outer brim with a 0 mm gap for the gable roofs.
+- [Three tray STLs and drill templates](outputs/base/trays). Match the size
+  using the [build guide](wiring/DECK.md#match-the-trays).
+- [Decorative lamp STLs](outputs/prototype/led-street-lamp) and [market stall STLs](outputs/clusters/market-stall).
 
-Open one 3MF in Bambu Studio, keep its arrangement, select the matching
-A1 mini filament profile and use **By Layer**. Check the sliced preview for
-adhesion, house-window bridges, gable-roof collar ledges and lamp-cap supports.
-All 11 plates were test-sliced. The files contain geometry and placement,
-and physical fit, appearance and light distribution still need a bench check.
-
-For a fit test, use the matching [House 01 body](outputs/prototype/body.stl)
-and [gable-end-down roof](outputs/prototype/roof-gable-end-down.stl). See the
-[house assembly](outputs/prototype/prototype.png),
-[lamp assembly and STLs](outputs/prototype/led-street-lamp) and
-[market stall STLs](outputs/clusters/market-stall) for individual parts.
+The [root archive](../_archive) contains the earlier carrier versions and old
+3MF plates. To generate new 3MF plates if needed, run
+`../.venv/bin/python -m study.print_plates`.
 
 ## Source map
 
@@ -86,7 +99,7 @@ and [gable-end-down roof](outputs/prototype/roof-gable-end-down.stl). See the
 | `study/model.py`, `materials.py` | Layout, checks, stable house profiles and spool assignments |
 | `study/geometry.py`, `facade.py`, `scenery.py` | Shared geometry, hollow house bodies and scene props |
 | `study/prototype.py`, `lamp.py`, `stall.py`, `print_plates.py` | Printable geometry and plate packing |
-| `study/base_station.py`, [`wiring/DECK.md`](wiring/DECK.md) | Plywood deck plan, LED carrier and drill template |
+| `study/base_station.py`, [`wiring/DECK.md`](wiring/DECK.md) | Tray and body STL export, wire-hole templates |
 | `study/viewer.py`, `render_jobs.py`, `scene_export.py`, `blender_stills.py` | Local viewer and Blender rendering |
 | `study/harness.py`, `wiring/` | Under-base cable routes, wiring diagrams and coordinate tables |
 | `tests/` | Geometry, clearances, print files, wiring and live viewer checks |

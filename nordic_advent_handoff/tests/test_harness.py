@@ -9,7 +9,7 @@ from study.harness import CLUSTERS, ROOT, plan, power_routes
 class HarnessChecks(unittest.TestCase):
     def setUp(self):
         self.layout = json.loads((ROOT / "outputs/clusters/layout.json").read_text())
-        self.houses, self.contacts, self.pixels, self.routes, self.feeds, self.lamps = plan(self.layout)
+        self.houses, self.contacts, self.pixels, self.routes, self.feeds = plan(self.layout)
 
     def test_pickups_fit_and_match_the_data_chain(self):
         self.assertEqual([pixel[2] for pixel in self.pixels], list(range(72)))
@@ -26,7 +26,7 @@ class HarnessChecks(unittest.TestCase):
     def test_runs_fit_the_base_without_shared_data_segments(self):
         width, depth = (self.layout["base"][key] for key in ("width", "depth"))
         data = [points for _, _, _, points in self.routes]
-        power = [points for _, _, points in power_routes(self.feeds, self.lamps, depth)]
+        power = [points for _, _, points in power_routes(self.feeds, depth)]
         for points in data + power:
             for x, y in points:
                 self.assertTrue(0 <= x <= width and 0 <= y <= depth)

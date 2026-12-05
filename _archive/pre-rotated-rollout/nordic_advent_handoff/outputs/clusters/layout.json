@@ -1,0 +1,990 @@
+{
+  "wood_boards": [
+    {
+      "name": "B1",
+      "stock": 1,
+      "origin": [
+        0,
+        0,
+        15
+      ],
+      "size": [
+        1000,
+        97,
+        9
+      ]
+    },
+    {
+      "name": "B2",
+      "stock": 2,
+      "origin": [
+        0,
+        97,
+        15
+      ],
+      "size": [
+        1000,
+        97,
+        9
+      ]
+    },
+    {
+      "name": "B3",
+      "stock": 3,
+      "origin": [
+        0,
+        194,
+        15
+      ],
+      "size": [
+        1000,
+        97,
+        9
+      ]
+    },
+    {
+      "name": "B5a",
+      "stock": 5,
+      "origin": [
+        1000,
+        0,
+        15
+      ],
+      "size": [
+        97,
+        291,
+        9
+      ]
+    },
+    {
+      "name": "B4",
+      "stock": 4,
+      "origin": [
+        0,
+        194,
+        24
+      ],
+      "size": [
+        1000,
+        97,
+        9
+      ]
+    },
+    {
+      "name": "B5b",
+      "stock": 5,
+      "origin": [
+        1000,
+        194,
+        24
+      ],
+      "size": [
+        97,
+        97,
+        9
+      ]
+    }
+  ],
+  "schema_version": 3,
+  "units": "mm",
+  "variant": "clusters",
+  "filaments": {
+    "bambu-pla-matte-ivory-white": {
+      "brand": "Bambu Lab",
+      "family": "PLA Matte",
+      "color": "Ivory White",
+      "preview_hex": "#f2ede1"
+    },
+    "bambu-pla-wood-white-oak": {
+      "brand": "Bambu Lab",
+      "family": "PLA Wood",
+      "color": "White Oak",
+      "preview_hex": "#d5b68c"
+    },
+    "bambu-pla-wood-ochre-yellow": {
+      "brand": "Bambu Lab",
+      "family": "PLA Wood",
+      "color": "Ochre Yellow",
+      "preview_hex": "#bf8f42"
+    },
+    "bambu-pla-basic-beige": {
+      "brand": "Bambu Lab",
+      "family": "PLA Basic",
+      "color": "Beige",
+      "preview_hex": "#e3c8ac"
+    }
+  },
+  "print_parts": [
+    {
+      "part_id": "house-01-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 1,
+      "component": "body"
+    },
+    {
+      "part_id": "house-01-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 1,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-02-body",
+      "filament_id": "bambu-pla-basic-beige",
+      "quantity": 1,
+      "house_id": 2,
+      "component": "body"
+    },
+    {
+      "part_id": "house-02-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 2,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-03-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 3,
+      "component": "body"
+    },
+    {
+      "part_id": "house-03-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 3,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-04-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 4,
+      "component": "body"
+    },
+    {
+      "part_id": "house-04-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 4,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-05-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 5,
+      "component": "body"
+    },
+    {
+      "part_id": "house-05-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 5,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-06-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 6,
+      "component": "body"
+    },
+    {
+      "part_id": "house-06-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 6,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-07-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 7,
+      "component": "body"
+    },
+    {
+      "part_id": "house-07-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 7,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-08-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 8,
+      "component": "body"
+    },
+    {
+      "part_id": "house-08-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 8,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-09-body",
+      "filament_id": "bambu-pla-basic-beige",
+      "quantity": 1,
+      "house_id": 9,
+      "component": "body"
+    },
+    {
+      "part_id": "house-09-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 9,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-10-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 10,
+      "component": "body"
+    },
+    {
+      "part_id": "house-10-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 10,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-11-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 11,
+      "component": "body"
+    },
+    {
+      "part_id": "house-11-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 11,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-12-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 12,
+      "component": "body"
+    },
+    {
+      "part_id": "house-12-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 12,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-13-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 13,
+      "component": "body"
+    },
+    {
+      "part_id": "house-13-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 13,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-14-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 14,
+      "component": "body"
+    },
+    {
+      "part_id": "house-14-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 14,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-15-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 15,
+      "component": "body"
+    },
+    {
+      "part_id": "house-15-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 15,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-16-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 16,
+      "component": "body"
+    },
+    {
+      "part_id": "house-16-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 16,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-17-body",
+      "filament_id": "bambu-pla-basic-beige",
+      "quantity": 1,
+      "house_id": 17,
+      "component": "body"
+    },
+    {
+      "part_id": "house-17-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 17,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-18-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 18,
+      "component": "body"
+    },
+    {
+      "part_id": "house-18-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 18,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-19-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 19,
+      "component": "body"
+    },
+    {
+      "part_id": "house-19-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 19,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-20-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 20,
+      "component": "body"
+    },
+    {
+      "part_id": "house-20-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 20,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-21-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 21,
+      "component": "body"
+    },
+    {
+      "part_id": "house-21-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 21,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-22-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 22,
+      "component": "body"
+    },
+    {
+      "part_id": "house-22-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 22,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-23-body",
+      "filament_id": "bambu-pla-basic-beige",
+      "quantity": 1,
+      "house_id": 23,
+      "component": "body"
+    },
+    {
+      "part_id": "house-23-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 23,
+      "component": "roof"
+    },
+    {
+      "part_id": "house-24-body",
+      "filament_id": "bambu-pla-wood-white-oak",
+      "quantity": 1,
+      "house_id": 24,
+      "component": "body"
+    },
+    {
+      "part_id": "house-24-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "house_id": 24,
+      "component": "roof"
+    },
+    {
+      "part_id": "street-lamp-post",
+      "filament_id": "bambu-pla-basic-beige",
+      "quantity": 4,
+      "component": "post"
+    },
+    {
+      "part_id": "street-lamp-diffuser",
+      "filament_id": null,
+      "quantity": 4,
+      "component": "diffuser",
+      "material_note": "Translucent diffuser material to select"
+    },
+    {
+      "part_id": "street-lamp-cage",
+      "filament_id": "bambu-pla-basic-beige",
+      "quantity": 4,
+      "component": "cage"
+    },
+    {
+      "part_id": "street-lamp-cap",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 4,
+      "component": "cap"
+    },
+    {
+      "part_id": "market-stall-body",
+      "filament_id": "bambu-pla-wood-ochre-yellow",
+      "quantity": 1,
+      "component": "body"
+    },
+    {
+      "part_id": "market-stall-roof",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1,
+      "component": "roof"
+    }
+  ],
+  "scenery_filaments": {
+    "bench": "bambu-pla-wood-white-oak",
+    "snow_caps": "bambu-pla-matte-ivory-white"
+  },
+  "shelf": {
+    "width": 1097,
+    "depth": 291,
+    "height": 250
+  },
+  "base": {
+    "width": 1097,
+    "depth": 291,
+    "height": 24
+  },
+  "rear_terrace": {
+    "slope_start_y": 194,
+    "deck_start_y": 194,
+    "rise": 9
+  },
+  "public_square_bounds_mm": [
+    514.3441693717283,
+    0,
+    662.9835572907314,
+    194
+  ],
+  "market_stall_xy_mm": [
+    619.9835572907314,
+    168
+  ],
+  "fence_runs": [
+    {
+      "start_x": 45.04664225732496,
+      "end_x": 140.04664225732495,
+      "y": 10.08219097684804,
+      "height": 22
+    },
+    {
+      "start_x": 310.4081565190345,
+      "end_x": 395.4081565190345,
+      "y": 117.43832385084485,
+      "height": 22
+    },
+    {
+      "start_x": 950.3287785481698,
+      "end_x": 1060.3287785481698,
+      "y": 18.67317983302631,
+      "height": 22
+    }
+  ],
+  "parameters": {
+    "width": 1097,
+    "depth": 291,
+    "height": 250,
+    "base_height": 24,
+    "setback": 12,
+    "gap": 10,
+    "eave": 3,
+    "wall": 1.6,
+    "floor": 2,
+    "collar": 6,
+    "lift": 12,
+    "hand_above": 20,
+    "diffuser_allowance": 1,
+    "light_channel": 8,
+    "side_light_channel": 4.8,
+    "gift": [
+      50,
+      50,
+      60
+    ],
+    "retrieval": 2,
+    "rear_rise": 9,
+    "rear_depth": 97
+  },
+  "day_order": [
+    9,
+    1,
+    17,
+    10,
+    8,
+    18,
+    22,
+    6,
+    20,
+    15,
+    16,
+    24,
+    13,
+    12,
+    5,
+    19,
+    4,
+    21,
+    11,
+    2,
+    3,
+    14,
+    7,
+    23
+  ],
+  "houses": [
+    {
+      "id": 1,
+      "band": "row-1",
+      "x": 50.827345310056074,
+      "y": 57.08219097684804,
+      "w": 65,
+      "d": 68,
+      "wall_h": 80,
+      "roof_h": 25,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 0,
+      "window_center_z": 38,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 2,
+      "band": "row-1",
+      "x": 134.26593920459385,
+      "y": 61.26960950995182,
+      "w": 65,
+      "d": 68,
+      "wall_h": 81,
+      "roof_h": 16,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 0,
+      "window_center_z": 38,
+      "body_filament": "bambu-pla-basic-beige",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 3,
+      "band": "row-1",
+      "x": 310.3212585363665,
+      "y": 60.907487563266834,
+      "w": 65,
+      "d": 68,
+      "wall_h": 84,
+      "roof_h": 25,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 0,
+      "window_center_z": 38,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 4,
+      "band": "row-1",
+      "x": 395.49505450170255,
+      "y": 70.43832385084485,
+      "w": 68,
+      "d": 68,
+      "wall_h": 84,
+      "roof_h": 5,
+      "roof": "flat",
+      "tint": "oak",
+      "elevation": 0,
+      "window_center_z": 38,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 5,
+      "band": "row-1",
+      "x": 478.8441693717283,
+      "y": 64.35321587152565,
+      "w": 65,
+      "d": 68,
+      "wall_h": 86,
+      "roof_h": 16,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 0,
+      "window_center_z": 38,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 6,
+      "band": "row-1",
+      "x": 217.12099239949418,
+      "y": 59.40711957993004,
+      "w": 65,
+      "d": 68,
+      "wall_h": 76,
+      "roof_h": 25,
+      "roof": "gable",
+      "tint": "white",
+      "elevation": 0,
+      "window_center_z": 38,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 7,
+      "band": "row-2",
+      "x": 550.5720166576914,
+      "y": 234.43220413298283,
+      "w": 65,
+      "d": 68,
+      "wall_h": 83,
+      "roof_h": 21,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 9,
+      "window_center_z": 54,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 8,
+      "band": "row-1",
+      "x": 698.4835572907314,
+      "y": 76.10700531552067,
+      "w": 65,
+      "d": 68,
+      "wall_h": 83,
+      "roof_h": 21,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 0,
+      "window_center_z": 38,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 9,
+      "band": "row-1",
+      "x": 784.0840520913216,
+      "y": 66.9881939412486,
+      "w": 69,
+      "d": 68,
+      "wall_h": 79,
+      "roof_h": 5,
+      "roof": "flat",
+      "tint": "oak",
+      "elevation": 0,
+      "window_center_z": 38,
+      "body_filament": "bambu-pla-basic-beige",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 10,
+      "band": "row-1",
+      "x": 880.9479908832219,
+      "y": 58.3590330362708,
+      "w": 65,
+      "d": 68,
+      "wall_h": 82,
+      "roof_h": 16,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 0,
+      "window_center_z": 38,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 11,
+      "band": "row-1",
+      "x": 963.6530660788817,
+      "y": 67.70714463312079,
+      "w": 65,
+      "d": 68,
+      "wall_h": 77,
+      "roof_h": 21,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 0,
+      "window_center_z": 38,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 12,
+      "band": "row-1",
+      "x": 1047.004491017458,
+      "y": 65.67317983302631,
+      "w": 65,
+      "d": 68,
+      "wall_h": 84,
+      "roof_h": 29,
+      "roof": "gable",
+      "tint": "white",
+      "elevation": 0,
+      "window_center_z": 38,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 13,
+      "band": "row-2",
+      "x": 48.480983534730136,
+      "y": 236.25533903408424,
+      "w": 65,
+      "d": 68,
+      "wall_h": 83,
+      "roof_h": 21,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 9,
+      "window_center_z": 54,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 14,
+      "band": "row-2",
+      "x": 129.79230637023915,
+      "y": 234.00200890857707,
+      "w": 65,
+      "d": 68,
+      "wall_h": 95,
+      "roof_h": 21,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 9,
+      "window_center_z": 62,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 15,
+      "band": "row-2",
+      "x": 211.4191926550295,
+      "y": 238.97286171675935,
+      "w": 65,
+      "d": 68,
+      "wall_h": 98,
+      "roof_h": 21,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 9,
+      "window_center_z": 64,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 16,
+      "band": "row-2",
+      "x": 298.82411032868015,
+      "y": 240.43630783686174,
+      "w": 68,
+      "d": 68,
+      "wall_h": 88,
+      "roof_h": 5,
+      "roof": "flat",
+      "tint": "oak",
+      "elevation": 9,
+      "window_center_z": 57,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 17,
+      "band": "row-2",
+      "x": 381.52985695834343,
+      "y": 232.367800423297,
+      "w": 65,
+      "d": 68,
+      "wall_h": 114,
+      "roof_h": 30,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 9,
+      "window_center_z": 74,
+      "body_filament": "bambu-pla-basic-beige",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 18,
+      "band": "row-2",
+      "x": 463.0321264261572,
+      "y": 239.21629656810404,
+      "w": 65,
+      "d": 68,
+      "wall_h": 90,
+      "roof_h": 29,
+      "roof": "gable",
+      "tint": "white",
+      "elevation": 9,
+      "window_center_z": 58,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 19,
+      "band": "row-2",
+      "x": 632.2067021607585,
+      "y": 233.32830083041964,
+      "w": 65,
+      "d": 68,
+      "wall_h": 83,
+      "roof_h": 21,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 9,
+      "window_center_z": 54,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 20,
+      "band": "row-2",
+      "x": 713.9638763945482,
+      "y": 236.0353319428936,
+      "w": 65,
+      "d": 68,
+      "wall_h": 81,
+      "roof_h": 25,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 9,
+      "window_center_z": 53,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 21,
+      "band": "row-2",
+      "x": 797.944380770869,
+      "y": 235.68757270934978,
+      "w": 69,
+      "d": 68,
+      "wall_h": 77,
+      "roof_h": 5,
+      "roof": "flat",
+      "tint": "oak",
+      "elevation": 9,
+      "window_center_z": 50,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 22,
+      "band": "row-2",
+      "x": 885.8492984445196,
+      "y": 234.37526984787797,
+      "w": 65,
+      "d": 68,
+      "wall_h": 114,
+      "roof_h": 30,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 9,
+      "window_center_z": 74,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 23,
+      "band": "row-2",
+      "x": 967.5479736175633,
+      "y": 234.1386397465223,
+      "w": 65,
+      "d": 68,
+      "wall_h": 79,
+      "roof_h": 25,
+      "roof": "gable",
+      "tint": "oak",
+      "elevation": 9,
+      "window_center_z": 51,
+      "body_filament": "bambu-pla-basic-beige",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    },
+    {
+      "id": 24,
+      "band": "row-2",
+      "x": 1048.7642623489523,
+      "y": 235.83498488844532,
+      "w": 65,
+      "d": 68,
+      "wall_h": 84,
+      "roof_h": 29,
+      "roof": "gable",
+      "tint": "white",
+      "elevation": 9,
+      "window_center_z": 55,
+      "body_filament": "bambu-pla-wood-white-oak",
+      "roof_filament": "bambu-pla-matte-ivory-white"
+    }
+  ],
+  "validation": {
+    "house_count": 24,
+    "minimum_reserved_cavity_mm": [
+      52.2,
+      56.8,
+      68
+    ],
+    "minimum_headroom_after_lift_and_hand_mm": 41,
+    "roof_coverage_percent": 39.8,
+    "maximum_reach_to_house_center_mm": 240.4,
+    "access_note": "Envelope checks pass; hand reach, rear visibility and removal path need physical validation."
+  }
+}

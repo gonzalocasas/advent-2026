@@ -6,6 +6,41 @@ import random
 from .materials import (BEIGE, BEIGE_HOUSES, FILAMENTS, IVORY_WHITE, LAMP_FILAMENTS,
                         SCENERY_FILAMENTS, STALL_FILAMENTS, WHITE_OAK, part_record)
 
+TRAY_HEIGHT = 6.0
+TRAY_CLEARANCE = .35
+LED_SEAT_HALF_WIDTH = 6.3
+LED_RAIL_WIDTH = 1.2
+LED_EDGE_CLEARANCE = .05
+FRONT_WELL_EXTENSION = 4.0
+SIDE_PICKUP_SIZE = (8, 10)
+WIRE_SLOT_Y = 1.7
+WIRE_HOLE_DIAMETER = 5.0
+
+
+def tray_inset(p):
+    return p.wall + TRAY_CLEARANCE
+
+
+def front_light_depth(house, p):
+    return p.light_channel + (FRONT_WELL_EXTENSION if house.tray_height else 0)
+
+
+def side_led_x(house, p):
+    return house.w/2 - tray_inset(p) - LED_SEAT_HALF_WIDTH - LED_RAIL_WIDTH - LED_EDGE_CLEARANCE
+
+
+def front_led_y(house, p):
+    if not house.tray_height:
+        return -house.d/2 + p.wall + 3.5
+    return -house.d/2 + tray_inset(p) + LED_SEAT_HALF_WIDTH + LED_RAIL_WIDTH + LED_EDGE_CLEARANCE
+
+
+def wire_slots(house):
+    # Retain the existing wood bore coordinates for the smaller nested tray.
+    x = house.w/2 - 7.5
+    return ((-x, WIRE_SLOT_Y), (x, WIRE_SLOT_Y))
+
+
 # West to east, with the public square between groups two and three.
 FRONT_GROUPS = ((1,2,6),(3,4,5),(8,9),(10,11,12))
 REAR_GROUPS = ((13,14,15),(16,17,18),(7,19,20,21),(22,23,24))
@@ -41,10 +76,10 @@ HOUSE_PROFILES = (
 
 @dataclass(frozen=True)
 class Parameters:
-    width: float = 1100
-    depth: float = 320  # Confirmed by user, 2026-11-23; absolute maximum 400.
+    width: float = 1097
+    depth: float = 291  # Three 97 mm boards; confirmed 2026-11-28.
     height: float = 250
-    base_height: float = 12
+    base_height: float = 24  # 9 mm wood over provisional 15 mm cable clearance.
     setback: float = 12
     gap: float = 10
     eave: float = 3
@@ -58,7 +93,8 @@ class Parameters:
     side_light_channel: float = 4.8
     gift: tuple = (50, 50, 60)
     retrieval: float = 2
-    rear_rise: float = 18
+    rear_rise: float = 9
+    rear_depth: float = 97
 
     def check(self):
         for name, value in asdict(self).items():
@@ -89,8 +125,9 @@ class House:
     window_center_z: float = 38
     body_filament: str = WHITE_OAK
     roof_filament: str = IVORY_WHITE
+    tray_height: float = 0  # Height of the floor pocket above the wood.
 
-    def floor_z(self, p):
+    def body_z(self, p):
         return p.base_height + self.elevation
 
     def bounds(self, p):
@@ -99,9 +136,9 @@ class House:
 
     def cavity(self, p):
         # Clear rectangular bay inside the U-shaped partition, below the collar.
-        return (self.w-2*p.wall-2*p.side_light_channel,
-                self.d-2*p.wall-p.light_channel,
-                self.wall_h-p.floor-p.collar)
+        return (self.w-2*p.wall-(0 if self.tray_height else 2*p.side_light_channel),
+                self.d-2*p.wall-front_light_depth(self,p),
+                self.wall_h-p.floor-p.collar-self.tray_height)
 
 
 def make_layout(p=Parameters(), variant="clusters", rows=None):
@@ -153,17 +190,25 @@ def make_layout(p=Parameters(), variant="clusters", rows=None):
         total = sum(weights)
         x = p.setback + spare*weights[0]/total
         # Fixed-depth bands leave a foreground apron; check actual eaves afterwards.
-        apron = 24
         max_depth = max(h.d for h in band)+2*p.eave
+        apron = min(24, p.depth-2*p.setback-4-rows*max_depth-(rows-1)*p.gap)
         y_min = p.setback+apron+max_depth/2
         y_max = p.depth-p.setback-max_depth/2-4
         y = (y_min+y_max)/2 if rows == 1 else y_min+(y_max-y_min)*row/(rows-1)
+        if four_clusters and row == 0:
+            y -= 8  # Keep LED-carrier mounting bosses clear of the Y97 board seam.
         if four_clusters and row == 1:
-            y -= 17
+            y = p.depth - (p.rear_depth + p.setback) / 2
         for i, h in enumerate(band):
             offset = (4*math.sin((i+row*.65)*1.15) if variant != "terraces" else 0)
             if four_clusters:
                 offset = rng.uniform(-12,12)
+                if row == 1:
+                    # Keep full roof envelopes on the purchased rear board.
+                    room = (p.rear_depth - p.setback - max_depth) / 2 - 0.5
+                    if room < 0:
+                        raise ValueError("Rear board is too shallow for roof and setback")
+                    offset *= min(1, room / 12)
                 if h.id != 1:
                     height_variation = (-5,1,4,0,2,-4,3,-1,-5,2,-3,4)[(h.id-1)%12]
                     minimum_wall = p.gift[2]+p.floor+p.collar+p.retrieval
@@ -171,7 +216,8 @@ def make_layout(p=Parameters(), variant="clusters", rows=None):
                 if row == 1:
                     h = replace(h,window_center_z=round(h.wall_h*.65))
             rise = p.rear_rise if four_clusters and row == 1 else 0
-            items.append(replace(h, x=x+p.eave+h.w/2, y=y+offset, elevation=rise))
+            items.append(replace(h, x=x+p.eave+h.w/2, y=y+offset, elevation=rise,
+                                 tray_height=TRAY_HEIGHT if four_clusters else 0))
             x += h.w+2*p.eave+p.gap+spare*weights[i+1]/total
         start += count
     validate(items, p)
@@ -186,17 +232,26 @@ def rear_terrace(items, p):
     front = [h for h in items if h.elevation == 0]
     if not front or any(h.elevation != rear[0].elevation for h in rear):
         raise ValueError("Rear terrace requires a ground row and a single raised level")
-    front_edge = max(h.bounds(p)[3] for h in front)
-    deck_start = min(h.bounds(p)[1] for h in rear) - 8
-    slope_start = max(front_edge + 4, deck_start - 35)
-    if slope_start >= deck_start:
-        raise ValueError("Rear terrace needs more space between front and rear rows")
-    return {"slope_start_y": slope_start, "deck_start_y": deck_start,
+    deck_start = p.depth - p.rear_depth
+    if max(h.bounds(p)[3] for h in front) >= deck_start:
+        raise ValueError("Rear terrace overlaps front row")
+    if any(h.bounds(p)[1] < deck_start for h in rear):
+        raise ValueError("Rear roof extends beyond terrace board")
+    return {"slope_start_y": deck_start, "deck_start_y": deck_start,
             "rise": rear[0].elevation}
 
 
-def reveal_order(seed=2026):
-    """Visit every cluster in each four-day block without consecutive repeats."""
+
+DEFAULT_REVEAL_ORDER = (
+    9, 19, 17, 10, 8, 18, 22, 6, 20, 15, 16, 24,
+    13, 12, 5, 1, 4, 21, 11, 2, 3, 14, 7, 23,
+)
+
+
+def reveal_order(seed=None):
+    """Return the build schedule or generate a four-cluster shuffle from a seed."""
+    if seed is None:
+        return list(DEFAULT_REVEAL_ORDER)
     rng = random.Random(seed)
     clusters = [list(front+rear) for front,rear in zip(FRONT_GROUPS,REAR_GROUPS)]
     for houses in clusters:
@@ -224,26 +279,39 @@ def square_bounds(items,p):
 
 
 def fence_runs(items, p, variant):
-    """Short garden edges within clusters, leaving the cross-courts open."""
-    front = sorted((h for h in items if h.band=="row-1"),key=lambda h:h.x)
-    if variant != "clusters" or len(front) != 11:
+    """Front and side pickets, with an open square entrance and back."""
+    square = square_bounds(items,p) if variant=="clusters" else None
+    if square is None:
         return []
-    runs = []
-    for pair, length, behind in ((front[:2],95,False),
-                                 (front[3:5],85,True),
-                                 (front[-2:],110,False)):
-        center = (pair[0].x+pair[1].x)/2
-        x0, x1 = center-length/2, center+length/2
-        # Find the envelope edge of every house along the fence span.
-        neighbors = [h.bounds(p) for h in front
-                     if h.bounds(p)[0] < x1 and h.bounds(p)[2] > x0]
-        y = max(b[3] for b in neighbors)+10 if behind else min(b[1] for b in neighbors)-10
-        terrace = rear_terrace(items,p)
-        rear_edge = min(h.bounds(p)[1] for h in items if h.band != "row-1")
-        flat_limit = terrace["slope_start_y"] if terrace else rear_edge
-        if x0 >= 0 and x1 <= p.width and 3 <= y <= flat_limit-7:
-            runs.append({"start_x":x0,"end_x":x1,"y":y,"height":22})
+    inset = 3
+    east = p.width - inset
+    back = p.depth - inset
+    west_gate,_,east_gate,_ = square
+    base = p.base_height
+    terrace = rear_terrace(items,p)
+
+    def run(start,end,z):
+        return {"start":[*start,z],"end":[*end,z],"height":22}
+
+    runs = [run((inset,inset),(west_gate,inset),base),
+            run((east_gate,inset),(east,inset),base)]
+    for x in (inset,east):
+        if terrace is None:
+            runs.append(run((x,inset),(x,back),base))
+        else:
+            step = terrace["deck_start_y"]
+            runs.append(run((x,inset),(x,step),base))
+            runs.append(run((x,step),(x,back),base+terrace["rise"]))
     return runs
+
+
+def fence_bounds(run, half_width=2):
+    """Return the plan footprint of an axis-aligned fence section."""
+    x0,y0,_ = run["start"]
+    x1,y1,_ = run["end"]
+    if x0 == x1:
+        return x0-half_width,y0,x1+half_width,y1
+    return x0,y0-half_width,x1,y1+half_width
 
 
 def validate(items, p, day_order=None):
@@ -269,7 +337,7 @@ def validate(items, p, day_order=None):
             errors.append(f"House {h.id}: negative elevation")
         if not 8 < h.window_center_z < h.wall_h-8:
             errors.append(f"House {h.id}: windows must fit below the roof")
-        top = h.floor_z(p)+h.wall_h+h.roof_h
+        top = h.body_z(p)+h.wall_h+h.roof_h
         if top+p.lift+p.hand_above > p.height:
             errors.append(f"House {h.id}: insufficient roof lifting/headroom")
         if any(c < g+p.retrieval for c,g in zip(h.cavity(p),p.gift)):
@@ -290,7 +358,7 @@ def report(items,p):
     return {
         "house_count": len(items),
         "minimum_reserved_cavity_mm": [round(min(h.cavity(p)[i] for h in items),2) for i in range(3)],
-        "minimum_headroom_after_lift_and_hand_mm": round(min(p.height-h.floor_z(p)-h.wall_h-h.roof_h-p.lift-p.hand_above for h in items),2),
+        "minimum_headroom_after_lift_and_hand_mm": round(min(p.height-h.body_z(p)-h.wall_h-h.roof_h-p.lift-p.hand_above for h in items),2),
         "roof_coverage_percent": round(100*sum((h.w+2*p.eave)*(h.d+2*p.eave) for h in items)/(p.width*p.depth),1),
         "maximum_reach_to_house_center_mm": round(max(h.y for h in items),1),
         "access_note": "Envelope checks pass; hand reach, rear visibility and removal path need physical validation.",
@@ -327,7 +395,8 @@ def serialize(items,p,variant,day_order=None):
             part_record(f"market-stall-{name}", filament, component=name)
             for name, filament in STALL_FILAMENTS.items()
         )
-    return {"schema_version": 3, "units":"mm", "variant":variant,
+    from .construction import boards
+    return {"wood_boards": boards(p), "schema_version": 6, "units":"mm", "variant":variant,
             "filaments":FILAMENTS, "print_parts":parts,
             "scenery_filaments":SCENERY_FILAMENTS if square is not None else {},
             "shelf":{"width":p.width,"depth":p.depth,"height":p.height},
@@ -337,4 +406,8 @@ def serialize(items,p,variant,day_order=None):
             "market_stall_xy_mm":stall_xy,
             "fence_runs":fence_runs(items,p,variant),
             "parameters":asdict(p), "day_order":order,
+            "side_floor_opening_mm": list(SIDE_PICKUP_SIZE) if square else None,
+            "house_led_order": ["left", "front", "right"] if square else None,
+            "tray_groups": {f"{w:g}x{d:g}": [h.id for h in items if h.w==w and h.d==d]
+                            for w,d in sorted({(h.w,h.d) for h in items if h.tray_height})},
             "houses":[asdict(h) for h in items], "validation":report(items,p)}

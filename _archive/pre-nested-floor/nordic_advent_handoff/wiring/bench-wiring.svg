@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1170" height="570" viewBox="0 0 1170 570" role="img" aria-labelledby="title description">
+  <title id="title">House 01 bench wiring with the RUNCCI-YUN level shifter</title>
+  <desc id="description">The XIAO ESP32S3 uses USB-C power. Bench supply positive powers the three pixels and the shifter HV pin. XIAO 3V3 goes to LV. All grounds are common. XIAO D2/GPIO3 connects to LV1, and HV1 drives the first pixel DIN through 330 ohms. The capacitor connects between the pixel supply rails near the strip.</desc>
+  <rect width="1170" height="570" fill="#fbfaf7"/>
+  <g font-family="Arial, sans-serif" fill="#263238">
+    <text x="43" y="47" font-size="29" font-weight="bold">House 01 · bench wiring</text>
+    <text x="44" y="72" font-size="15" fill="#50616a">XIAO ESP32S3 · RUNCCI-YUN 4-channel level shifter · 3 SK6812 RGBW pixels</text>
+    <rect x="35" y="94" width="1100" height="404" rx="14" fill="#f1efe9" stroke="#d8d5cc"/>
+
+    <!-- Each filled dot marks a pad or rail junction. -->
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+      <path d="M262 137H1102V402 M677 137V265H640 M810 137V265H841" stroke="#bd3c43"/>
+      <path d="M65 163H51V463H1102V439 M268 367H325V463 M420 367H378V463 M640 367H677V463 M841 367H810V463" stroke="#333d45"/>
+      <path d="M268 265H420" stroke="#af6814"/>
+      <path d="M268 315H420 M640 315H841" stroke="#157763"/>
+      <path d="M151 212V232" stroke="#6a7d92"/>
+    </g>
+    <text x="474" y="124" font-size="14" fill="#a02f39">Regulated +5 V</text>
+    <text x="472" y="485" font-size="14" fill="#333d45">Common ground</text>
+    <text x="344" y="254" text-anchor="middle" font-size="13" fill="#825315">3.3 V</text>
+    <text x="344" y="305" text-anchor="middle" font-size="13" fill="#16634f">Data →</text>
+    <g fill="#bd3c43">
+      <circle cx="677" cy="137" r="4.5"/><circle cx="810" cy="137" r="4.5"/>
+    </g>
+    <g fill="#333d45">
+      <circle cx="325" cy="463" r="4.5"/><circle cx="378" cy="463" r="4.5"/>
+      <circle cx="677" cy="463" r="4.5"/><circle cx="810" cy="463" r="4.5"/>
+    </g>
+
+    <rect x="65" y="111" width="197" height="70" rx="9" fill="#e0e5e6" stroke="#abb7ba"/>
+    <text x="82" y="140" font-size="17" font-weight="bold">Bench supply</text>
+    <text x="82" y="163" font-size="13">5.00 V · 0.30 A limit to start</text>
+    <circle cx="262" cy="137" r="5" fill="#bd3c43"/>
+    <circle cx="65" cy="163" r="5" fill="#333d45"/>
+
+    <rect x="100" y="196" width="102" height="24" rx="6" fill="#dce5ed" stroke="#bbc7d2"/>
+    <text x="151" y="212" text-anchor="middle" font-size="12">USB-C power</text>
+    <rect x="68" y="234" width="200" height="180" rx="10" fill="#20383c"/>
+    <rect x="133" y="229" width="36" height="14" rx="3" fill="#c9d2d6"/>
+    <g fill="#f7f6f0">
+      <text x="84" y="277" font-size="18" font-weight="bold">XIAO</text>
+      <text x="84" y="298" font-size="13">ESP32S3</text>
+      <text x="252" y="270" text-anchor="end" font-size="13">3V3</text>
+      <text x="252" y="320" text-anchor="end" font-size="13">D2 / GPIO3</text>
+      <text x="252" y="372" text-anchor="end" font-size="13">GND</text>
+      <text x="84" y="396" font-size="12">5 V pad left open</text>
+    </g>
+    <g fill="#e3bc68" stroke="#745b38">
+      <circle cx="268" cy="265" r="5"/><circle cx="268" cy="315" r="5"/><circle cx="268" cy="367" r="5"/>
+    </g>
+
+    <rect x="420" y="234" width="220" height="180" rx="10" fill="#254b59"/>
+    <rect x="509" y="277" width="42" height="39" rx="3" fill="#202a2e" stroke="#36565b"/>
+    <g fill="#f7f6f0" font-size="13">
+      <text x="435" y="270">LV</text><text x="625" y="270" text-anchor="end">HV</text>
+      <text x="435" y="320">LV1</text><text x="625" y="320" text-anchor="end">HV1</text>
+      <text x="435" y="372">GND</text><text x="625" y="372" text-anchor="end">GND</text>
+      <text x="530" y="345" text-anchor="middle" font-size="15" font-weight="bold">RUNCCI-YUN</text>
+      <text x="530" y="397" text-anchor="middle" font-size="12">Channels 2–4 left open</text>
+    </g>
+    <g fill="#e3bc68" stroke="#745b38">
+      <circle cx="420" cy="265" r="5"/><circle cx="420" cy="315" r="5"/><circle cx="420" cy="367" r="5"/>
+      <circle cx="640" cy="265" r="5"/><circle cx="640" cy="315" r="5"/><circle cx="640" cy="367" r="5"/>
+    </g>
+
+    <rect x="731" y="303" width="64" height="24" rx="7" fill="#ddbd8c" stroke="#967a55"/>
+    <text x="763" y="320" text-anchor="middle" font-size="13">330 Ω</text>
+    <text x="762" y="345" text-anchor="middle" font-size="12" fill="#50616a">Near first DIN</text>
+
+    <rect x="841" y="234" width="234" height="153" rx="9" fill="#292d31" stroke="#45474a"/>
+    <g fill="#e3bc68" stroke="#745b38">
+      <circle cx="841" cy="265" r="5"/><circle cx="841" cy="315" r="5"/><circle cx="841" cy="367" r="5"/>
+    </g>
+    <g fill="#f7f6f0" font-size="13">
+      <text x="854" y="270">+5 V</text>
+      <text x="854" y="320">DIN</text>
+      <text x="854" y="371">GND</text>
+      <text x="988" y="271" text-anchor="middle">DATA →</text>
+      <text x="988" y="365" text-anchor="middle">3 SK6812 RGBW pixels</text>
+    </g>
+    <g fill="#fff1cf" stroke="#e0c897">
+      <rect x="912" y="298" width="40" height="35" rx="4"/>
+      <rect x="968" y="298" width="40" height="35" rx="4"/>
+      <rect x="1024" y="298" width="40" height="35" rx="4"/>
+    </g>
+    <rect x="1084" y="400" width="36" height="41" rx="7" fill="#3d4c55"/>
+    <text x="1102" y="416" text-anchor="middle" fill="#fff" font-size="12">+</text>
+    <text x="1102" y="433" text-anchor="middle" fill="#fff" font-size="12">−</text>
+    <text x="1074" y="416" text-anchor="end" font-size="13">1000 µF / 10 V</text>
+    <text x="1074" y="434" text-anchor="end" font-size="12" fill="#50616a">Across the rails near first pixel</text>
+
+    <text x="44" y="527" font-size="14">Match the labels on your shifter. Connect both GND pads to the shared return.</text>
+    <text x="44" y="550" font-size="14">Wire with both supplies off. Check the bench supply polarity before connecting the strip.</text>
+  </g>
+</svg>

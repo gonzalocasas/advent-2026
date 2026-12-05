@@ -1,10 +1,10 @@
 {
   "house_id": 1,
   "parameters": {
-    "width": 1100,
-    "depth": 320,
+    "width": 1097,
+    "depth": 291,
     "height": 250,
-    "base_height": 12,
+    "base_height": 24,
     "setback": 12,
     "gap": 10,
     "eave": 3,
@@ -22,13 +22,14 @@
       60
     ],
     "retrieval": 2,
-    "rear_rise": 18
+    "rear_rise": 9,
+    "rear_depth": 97
   },
   "house": {
     "id": 1,
     "band": "row-1",
-    "x": 50.88130226102996,
-    "y": 65.08219097684804,
+    "x": 50.827345310056074,
+    "y": 57.08219097684804,
     "w": 65,
     "d": 68,
     "wall_h": 80,
@@ -38,7 +39,8 @@
     "elevation": 0,
     "window_center_z": 38,
     "body_filament": "bambu-pla-wood-white-oak",
-    "roof_filament": "bambu-pla-matte-ivory-white"
+    "roof_filament": "bambu-pla-matte-ivory-white",
+    "tray_height": 6.0
   },
   "filaments": {
     "bambu-pla-matte-ivory-white": {
@@ -71,7 +73,7 @@
       "part_id": "house-01-body",
       "filament_id": "bambu-pla-wood-white-oak",
       "quantity": 1,
-      "file": "body.stl"
+      "file": "house-01-body-white-oak.stl"
     },
     {
       "part_id": "house-01-roof",
@@ -80,12 +82,14 @@
       "file": "roof-gable-end-down.stl"
     }
   ],
+  "roof_shell_mm": 1.6,
+  "roof_cavity": "open underside",
   "collar_clearance_per_side_mm": 0.35,
   "collar_engagement_mm": 6,
   "reserved_gift_cavity_mm": [
-    52.199999999999996,
-    56.8,
-    72
+    61.8,
+    52.8,
+    66.0
   ],
   "front_diffuser_cut_mm": [
     59.8,
@@ -104,24 +108,25 @@
     20,
     5
   ],
+  "floor_lift_mm": 6.0,
   "led_pickup_bounds_mm": [
     [
       -10,
-      -31.4,
+      -26.999999999999996,
       10,
-      -26.4
+      -21.999999999999996
     ],
     [
-      -30.599999999999998,
-      -10.8,
-      -27.599999999999998,
-      -2.8000000000000007
+      -27.0,
+      -11.8,
+      -19.0,
+      -1.8000000000000007
     ],
     [
-      27.599999999999998,
-      -10.8,
-      30.599999999999998,
-      -2.8000000000000007
+      19.0,
+      -11.8,
+      27.0,
+      -1.8000000000000007
     ]
   ],
   "body_extents_mm": [

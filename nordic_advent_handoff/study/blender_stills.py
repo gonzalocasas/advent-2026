@@ -26,14 +26,17 @@ def area(name,position,target,power,size,color):
     bpy.context.collection.objects.link(light)
     light.location=position
     aim(light,target)
+    return light
 
 
 def main():
-    source,output=map(Path,sys.argv[sys.argv.index("--")+1:])
+    args=sys.argv[sys.argv.index("--")+1:]
+    source,output=map(Path,args[:2])
     output.mkdir(parents=True,exist_ok=True)
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene
     materials={}
+    collections={}
     document=json.loads(source.read_text())
     if isinstance(document,list):
         document={"meshes":document}
@@ -57,10 +60,16 @@ def main():
         obj=bpy.data.objects.new(entry.get("part_id",mesh.name),mesh)
         if "filament_id" in entry:
             obj["filament_id"]=entry["filament_id"]
-        bpy.context.collection.objects.link(obj)
+        group=entry.get("group","Scenery")
+        if group not in collections:
+            collections[group]=bpy.data.collections.new(group)
+            scene.collection.children.link(collections[group])
+        collections[group].objects.link(obj)
         mesh.materials.append(materials[key])
 
     bpy.ops.mesh.primitive_plane_add(size=200,location=(0,0,-.001))
+    floor=bpy.context.object
+    floor.hide_set(True)
     backdrop=bpy.data.materials.new("Blue hour")
     backdrop.use_nodes=True
     backdrop_shader=backdrop.node_tree.nodes.get("Principled BSDF")
@@ -99,6 +108,17 @@ def main():
         camera.data.ortho_scale=scale
         scene.render.resolution_x,scene.render.resolution_y=resolution
         scene.render.filepath=str(output/(name+".png"))
+        if name == "village-at-dusk":
+            bpy.context.preferences.filepaths.save_version=0
+            bpy.ops.wm.save_as_mainfile(filepath=str(output/"village.blend"))
+        bpy.ops.render.render(write_still=True)
+    if "LED trays" in collections:
+        collections["Lift-off houses"].hide_render=True
+        camera.location=(width/2,-depth*.6,.9)
+        aim(camera,(width/2,depth/2,.035))
+        camera.data.ortho_scale=width*1.12
+        scene.render.resolution_x,scene.render.resolution_y=1650,625
+        scene.render.filepath=str(output/"led-trays.png")
         bpy.ops.render.render(write_still=True)
 
 

@@ -12,7 +12,7 @@ FILAMENTS = {
     BEIGE: {"brand": "Bambu Lab", "family": "PLA Basic", "color": "Beige", "preview_hex": "#e3c8ac"},
 }
 
-BEIGE_HOUSES = frozenset((2, 9, 17, 23))
+BEIGE_HOUSES = frozenset((6, 9, 17, 23))
 STALL_FILAMENTS = {"body": OCHRE_YELLOW, "roof": IVORY_WHITE}
 LAMP_FILAMENTS = {"post": BEIGE, "diffuser": None, "cage": BEIGE, "cap": IVORY_WHITE}
 SCENERY_FILAMENTS = {"bench": WHITE_OAK, "snow_caps": IVORY_WHITE}
@@ -20,6 +20,11 @@ SCENERY_FILAMENTS = {"bench": WHITE_OAK, "snow_caps": IVORY_WHITE}
 
 def preview_color(filament_id):
     return FILAMENTS[filament_id]["preview_hex"]
+
+
+def house_body_filename(house_id, filament_id):
+    color = FILAMENTS[filament_id]["color"].lower().replace(" ", "-")
+    return f"house-{house_id:02}-body-{color}.stl"
 
 
 def part_record(part_id, filament_id, quantity=1, **details):

@@ -1,0 +1,189 @@
+"""Facade profiles shared by the hollow print geometry and the detailed view."""
+
+from math import cos, pi, sin
+
+from compas.datastructures import Mesh
+from compas.geometry import Rotation, Translation
+
+from .geometry import box, from_trimesh, to_trimesh
+from .model import side_led_x
+
+BAFFLE_WALL = 1.2
+STAR_HOUSES = frozenset((1,5,8,15,21,24))
+
+
+def profile_prism(profile, y0, y1):
+    """Extrude a counterclockwise outline in the XZ plane along Y."""
+    n = len(profile)
+    vertices = [(x,y,z) for y in (y0,y1) for x,z in profile]
+    # Each profile has a visible centre. Triangulate the caps there so a
+    # concave star won't get filled by a fan from one of its tip vertices.
+    cx=sum(x for x,_ in profile)/n
+    cz=sum(z for _,z in profile)/n
+    vertices.extend(((cx,y0,cz),(cx,y1,cz)))
+    faces = [[2*n,i,(i+1)%n] for i in range(n)]
+    faces.extend([2*n+1,(i+1)%n+n,i+n] for i in range(n))
+    faces.extend([i,i+n,(i+1)%n+n,(i+1)%n] for i in range(n))
+    return Mesh.from_vertices_and_faces(vertices,faces)
+
+
+def arch(x, bottom, width, height, crown, tip):
+    left,right = x-width/2,x+width/2
+    top = bottom+height
+    return [(left,bottom),(right,bottom),(right,top-crown),
+            (x+tip/2,top),(x-tip/2,top),(left,top-crown)]
+
+
+def window_profiles(h, surround=False):
+    """A family of narrow roofs above the openings, with short top bridges."""
+    margin = .65 if surround else 0
+    for offset in (-h.w*.2,h.w*.2):
+        if h.id % 4 == 0:
+            # The two lancets share an integral 1.6 mm pier at the face.
+            # Keep at least 1.1 mm at the bottom of the shallow surround.
+            margin = .25 if surround else 0
+            for step in (-2.45,2.45):
+                yield arch(offset+step,h.window_center_z-8-margin,3.3+2*margin,
+                           16+2*margin,2.2,.8)
+        else:
+            crown,tip = (5.3,1.7) if h.id%4 in (1,2) else (3.8,3.2)
+            yield arch(offset,h.window_center_z-8-margin,10+2*margin,
+                       16+2*margin,crown,tip)
+
+
+def side_window(h,p):
+    """Centered arched side window, with room for more uninterrupted flutes behind it."""
+    return -.10*h.d,13,h.window_center_z
+
+
+def star_window(h,p):
+    """A front-wall star below the lift-off roof collar."""
+    if h.id not in STAR_HOUSES:
+        return None
+    radius=6.8
+    center=h.wall_h-p.collar-2-radius-.6
+    if center-radius<28:
+        return None
+    return center,radius
+
+
+def star_profile(center,radius):
+    points=[]
+    for i in range(10):
+        angle=pi/2+i*pi/5
+        r=radius if i%2==0 else radius*.52
+        points.append((r*cos(angle),center+r*sin(angle)))
+    return points
+
+
+def facade_cuts(h,p):
+    front = -h.d/2
+    relief = min(.34,p.wall*.22)
+    for profile in window_profiles(h):
+        yield profile_prism(profile,front-1,front+p.wall+1)
+    for profile in window_profiles(h,surround=True):
+        yield profile_prism(profile,front-.1,front+relief)
+    star=star_window(h,p)
+    if star is not None:
+        center,radius=star
+        yield profile_prism(star_profile(center,radius),front-1,front+p.wall+.25)
+        yield profile_prism(star_profile(center,radius+.45),front-.1,front+relief)
+
+    # The blind door has a nested panel. Its back stays opaque to the LED.
+    for width,height,bottom,depth in ((13,22,2,relief),(8,15,4,relief*1.55)):
+        yield profile_prism(arch(0,bottom,width,height,6,2),front-.1,front+depth)
+
+    # Narrow vertical flutes cast shadows without adding material or footprint.
+    for x in (-h.w/2+3,h.w/2-3):
+        yield profile_prism(arch(x,4,1.4,h.wall_h-8,1,.5),front-.1,front+relief)
+    side=side_window(h,p)
+    rotate=Rotation.from_axis_and_angle([0,0,1],pi/2)
+    for sign in (-1,1):
+        outer = sign*h.w/2
+        x0,x1 = sorted((outer+sign*.1,outer-sign*relief))
+        center,width,z=side
+        for step in range(-4,5):
+            y = step*h.d/13
+            if abs(y-center)<width/2+1.6:
+                yield box(x0,y-.65,5,x1,y+.65,z-10)
+                yield box(x0,y-.65,z+10,x1,y+.65,h.wall_h-5)
+            else:
+                yield box(x0,y-.65,5,x1,y+.65,h.wall_h-5)
+        for margin,depth in ((0,p.wall+.25),(.55,relief)):
+            profile=arch(center,z-9-margin,width+2*margin,18+2*margin,6.4,1.6)
+            start,end=sorted((-(outer+sign*.1),-(outer-sign*depth)))
+            cut=profile_prism(profile,start,end)
+            cut.transform(rotate)
+            yield cut
+
+
+def light_ports(h,p):
+    front_y=-h.d/2+p.wall+3.5
+    yield -10,front_y-2.5,10,front_y+2.5
+    side_y,_,_=side_window(h,p)
+    width=min(3,p.side_light_channel-BAFFLE_WALL-.4)
+    if width<=0:
+        return
+    for sign in (-1,1):
+        x=sign*(side_led_x(h) if h.tray_height else h.w/2-p.wall-(p.side_light_channel-BAFFLE_WALL)/2)
+        yield x-width/2,side_y-4,x+width/2,side_y+4
+
+
+def hollow_body(h,p, *, floor_lift=0, pickup_ports=None, front_well_extension=0):
+    """The closed solid of the printed house, including real window apertures."""
+    import trimesh
+
+    w,d,z,t = h.w,h.d,h.wall_h,p.wall
+    floor_top = floor_lift + p.floor
+    outer = box(-w/2,-d/2,0,w/2,d/2,z)
+    cuts = [
+        box(-w/2+t,-d/2+t,floor_top,w/2-t,d/2-t,z+1),
+        *facade_cuts(h,p),
+    ]
+    if floor_lift:
+        cuts.append(box(-w/2+t,-d/2+t,-1,w/2-t,d/2-t,floor_lift))
+    ports = light_ports(h,p) if pickup_ports is None else pickup_ports
+    cuts.extend(box(x0,y0,floor_lift-1,x1,y1,floor_top+1) for x0,y0,x1,y1 in ports)
+    body = trimesh.boolean.difference([to_trimesh(outer),*(to_trimesh(c) for c in cuts)],
+                                      engine="manifold")
+    baffle_back = -d/2+t+p.light_channel+front_well_extension
+    inner_x=w/2-t-p.side_light_channel
+    baffle_top=z-p.collar-2
+    dividers=[box(-inner_x-.2,baffle_back-BAFFLE_WALL,floor_lift,inner_x+.2,baffle_back,baffle_top)]
+    if not h.tray_height:
+        dividers.extend([
+            box(-inner_x-BAFFLE_WALL,baffle_back-BAFFLE_WALL,floor_lift,-inner_x,d/2-t+.2,baffle_top),
+            box(inner_x,baffle_back-BAFFLE_WALL,floor_lift,inner_x+BAFFLE_WALL,d/2-t+.2,baffle_top),
+        ])
+    return trimesh.boolean.union([body,*(to_trimesh(divider) for divider in dividers)],
+                                 engine="manifold")
+
+
+def detailed_parts(h,p):
+    """Place the true hollow body and recessed light panes on the shelf."""
+    transform=Translation.from_vector([h.x,h.y,h.floor_z(p)])
+    body=from_trimesh(hollow_body(h,p))
+    body.transform(transform)
+    from .prototype import make_hollow_roof
+    roof=from_trimesh(make_hollow_roof(h,p,fit=.35))
+    roof.transform(transform)
+    # A backing pane covers both front apertures. The side panes share its light state.
+    front=-h.d/2
+    pane=box(-h.w*.35,front+p.wall+.1,h.window_center_z-9,
+             h.w*.35,front+p.wall+.35,h.window_center_z+9)
+    star=star_window(h,p)
+    if star is not None:
+        center,radius=star
+        # Use the same material as the other windows. Start the separate pane
+        # beyond the front strip when the two backing rectangles are close.
+        pane.join(box(-radius-1,front+p.wall+.45,center-radius-1,
+                      radius+1,front+p.wall+.65,center+radius+1))
+    side=side_window(h,p)
+    if side is not None:
+        center,width,z=side
+        for sign in (-1,1):
+            inner=sign*(h.w/2-p.wall)
+            x0,x1=sorted((inner-sign*.1,inner-sign*.35))
+            pane.join(box(x0,center-width/2-1,z-10,x1,center+width/2+1,z+10))
+    pane.transform(transform)
+    return body,roof,[pane]

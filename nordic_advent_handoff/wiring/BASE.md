@@ -1,29 +1,118 @@
-# Cable routing beneath the village
+# Under-base wiring plan
 
-[Open the underside plan](base-harness.svg) alongside the [electrical diagram](village-wiring.svg). The plan is a view through the deck, with the front-left corner as X/Y zero. X increases to the right and Y increases toward the back. Transfer measurements from that datum or mirror the drawing if the board is flipped over.
+The [routing drawing](base-harness.svg) is a top view through the wood and
+uses the front-left corner as X/Y zero. X increases right and Y increases
+toward the back. The [electrical diagram](village-wiring.svg) shows how the
+circuits connect.
+Use the [West cluster bench-style diagram](cluster-west-wiring.svg) to wire
+and test one cluster before repeating the power and tray connections.
 
-Use the [plywood deck and House 01 test station](DECK.md) to check the
-mechanical fit and under-deck clearance before transferring the full harness.
+## Lay the power rails first
 
-## Service bay and cable lanes
+Use the [service bay and power rails schematic](service-bay-rails.svg) to
+prepare the backbone. Route one +5 V and ground pair from each P1–P4
+connector and split it into a front pair at Y114 and a rear pair at Y206.
+Label each pair and insulate its loose ends individually. Add the house
+taps and data jumpers as trays are built. Leave the unfinished harness
+disconnected while using the separate one-tray bench circuit.
 
-- Reserve X 521–658, Y 88–158 mm under the public square for one accessible carrier. Put the main fuse, cluster fuse distribution, XIAO ESP32S3, shifter, lamp module and lamp resistors there. Mock up the carrier with the actual parts before setting the underside clearance or drilling. If the hardware needs more room, deepen the bay locally after checking rear roof clearance.
-- The proposed rear Delock inlet J0 is at X 593 mm. Its pair passes through the gap between houses 07 and 19. Confirm the plug and cable bend clear the shelf back. If rear access is poor, the front edge of the public square can take an accessible inlet and a shorter feed to the same bay.
-- Route four independent fused pairs from the bay to P1–P4. Each splits into one front rail at Y 114 mm and one rear rail at Y 206 mm. Use a dedicated pair or a labeled compartment for each cluster. The red lines at crossings with other clusters remain electrically separate. Keep each cluster's +5 V on its own fused branch.
-- The blue path is a data wire and its companion ground. Connector D0 enters house 01 from the level shifter driven by XIAO ESP32S3 D2/GPIO3. D0–D3 are harness connector IDs, not MCU pad names. D1–D3 disconnect the three inter-cluster links and carry data and ground. Fit the 330 Ω resistor near the first pixel and the 1,000 µF capacitor across the local fused West feed, per the electrical drawing.
-- Run four individual lamp pairs to L1–L4 with one series resistor on each outgoing positive lead in the bay. The purple lines show where separate pairs share a sleeve or clip. AUX is a parking point for the optional garland feed until its location is set.
-- Run the pairs flat with screw-down or snap-in clips fixed to the plywood. Lay intersecting runs on separate levels with a bridge clip or short insulated sleeve. Label both ends of every removable feed, leave a small folded service loop beside each connector, and leave open access between the battens. The rear seat leads pass down through their own terrace openings to the main cable space.
+For December 1, start with [the existing three-pixel setup](../ELECTRICAL.md#december-1-with-the-existing-bench-setup).
+Cut, route and label the base wires in parallel. If connectors or fuse
+holders are still missing, insulate the loose ends and keep the unfinished
+harness disconnected from power.
 
-## Build one station, then repeat
+## Bring up Centre-east first
 
-Use a keyed four-pin plug per station with a documented pin order, for example **+5 V, GND, DIN, DOUT**. All three pixels share that station's parallel +5 V and ground. Daisy-chain the three cut pixels **front → left → right**, then return the right pixel's DOUT to the plug. Screw or clip the station carrier to the underside of the base and keep the three LEDs aligned to the house pickups. The house lifts off from above. Power down before unplugging a station, since downstream data passes through it.
+- Install the **F3 / P3** power pair and wire the data sockets in order
+  **07 → 19 → 20 → 21 → 09 → 08**. Keep the D2 and D3 inter-cluster
+  connectors accessible.
+- Finish **09 (Dec 1)** and **19 (Dec 2)** first. Use the existing
+  [three-pixel bench setup](../ELECTRICAL.md#december-1-with-the-existing-bench-setup)
+  to test each tray directly. The three-pixel firmware addresses one tray.
+- For a Centre-east-only test, switch off power, disconnect both
+  inter-cluster links and connect the shifter's data and common ground to
+  the Centre-east side of D2, which leads to House 07 DIN. Use the regulated,
+  current-limited bench supply for the cluster. Temporarily power shifter
+  HV from that same 5 V rail and share ground with the XIAO. Keep the series
+  resistor at the first active DIN and the capacitor across the local power
+  pair. Bridge DIN to DOUT at each vacant socket before the last tray
+  under test. Use an 18-pixel pattern to test all six installed trays.
+- When joining the full village, restore D2 and D3, remove the loopbacks as
+  trays are fitted and return shifter HV to F1. Put the series resistor and
+  capacitor back at House 01. Use the village data order.
 
-Label the underside of each carrier with the house ID and pixel numbers, such as **H01 / 0–2**. Install three pixel pieces in H01 first and set the plywood and terrace light-transfer details on that sample. Measure the actual installed cable paths, connector depths and strain relief before cutting the remaining wires. The longest controller-to-pixel run in the drawing is around half a metre, so test the RUNCCI-YUN shifter on that cable before committing to the remaining stations.
+## Build the base before making the trays
 
-## Coordinates and routing lengths
+1. **Build the service bay.** Install the Delock J0 inlet, F0 holder, +5 V
+   and GND terminal blocks, and the branch holders. Leave the terminals
+   accessible and insulated. Make the controller and shifter connections
+   removable for firmware uploads.
+   [Input and fuses](../ELECTRICAL.md#input-and-fuses) ·
+   [Controller connections](../ELECTRICAL.md#controller-and-buffer)
+2. **Run four power harnesses.** From F1–F4, run one fused +5 V and ground
+   pair to each cluster via P1–P4. Tap the appropriate pair at all six
+   house positions. All four ground returns meet at the ground block.
+   Leave the four positive branches separate downstream of their fuses.
+3. **Run the data harness.** From shifter HV1, run D0 to House 01 DIN. Then
+   wire each station's DOUT to the next station's DIN, with a ground
+   companion. Follow the numbered order in the diagram. D1–D3 carry data
+   and ground between clusters. Insulate the unused DOUT at House 22.
+   Install the series resistor near House 01 DIN and the capacitor at the
+   House 01 power tap so both stay with the base. The resistor is nominally
+   330 Ω. The 1000 µF capacitor's striped negative lead goes to GND.
+4. **Terminate and label all 24 sockets.** Use a keyed plug with a fixed
+   order of **+5 V, GND, DIN, DOUT**. Label both ends with the house ID and
+   use the same pin order on every tray. Prefer recessed, shrouded power
+   contacts on the base side. Leave enough slack to connect the tray
+   through the drilled holes without trapping the harness under the wood.
+   When a tray is ready, solder its four leads and plug it into that house socket.
 
-- [72 pickup centres](pixel-centres.csv) includes the house ID, index, front/left/right designation, X/Y centre and deck rise above the front surface. These are centres derived from the house floor geometry. Check the printed house, optical aperture and LED board fit before using these as drill locations.
-- [Data route lengths and waypoints](data-routes.csv) gives the 24 flat route centre-lines from the shifter through the house chain.
-- [Power route lengths and waypoints](power-routes.csv) gives trunk, branch, rail and tap centre-lines. Add the installed vertical drops, connector terminations, bend allowance and service loops to both route lists before cutting.
+## Check the empty base
 
-Regenerate the plan and tables with `python -m study.harness` from the handoff directory using the project environment.
+1. With power disconnected and the controller and trays unplugged, check
+   each DOUT-to-next-DIN wire and the common ground. Pull F1–F4 to verify
+   that the downstream +5 V branches are isolated from one another. Check
+   for shorts between +5 V, GND and data; the capacitor can briefly charge
+   on the meter. The first data lead includes the series resistor.
+2. Refit the fuses needed for the test. With trays unplugged, connect the
+   regulated bench supply at **5.00 V** through J0 with the controller
+   still disconnected. Start at about **100 mA** for this unloaded
+   test. A brief charging pulse is expected from the capacitor. If the
+   supply stays in current limit, turn it off and find the fault.
+   Verify +5 V polarity and voltage at every socket, one branch at a time
+   if needed. Power off before connecting the controller or a tray.
+3. Plug in the known-good House 01 tray and connect the controller using
+   the [chosen power setup](../ELECTRICAL.md#controller-and-buffer).
+   Power the LEDs and shifter HV from the bench supply and run the
+   three-pixel test. Check cold start, current draw and socket voltage.
+   Increase the load in stages. The RS PRO powers the base after the
+   harness and fuse ratings are verified.
+
+A vacant tray socket breaks the data chain. For a temporary test with
+missing houses, use an insulated loopback plug that joins **DIN to DOUT
+only**. Each skipped tray uses zero pixel positions, so the downstream
+indices shift until the missing trays are installed.
+
+## Cable placement
+
+- Drill the two wire bores per house from the [IN/OUT coordinates](wire-holes.csv)
+  or mark them using the actual tray. The amber [LED centers](pixel-centres.csv)
+  locate emitters on the tray. Drill at the wire slots through all overlapping
+  wood, including the crosspieces shaded in the drawing.
+- At each tray, bring +5 V, GND and DIN up through IN. Run **left → front → right**
+  and return DOUT through OUT. Carry a ground alongside each data run. Use a
+  keyed four-pin station connector such as +5 V, GND, DIN, DOUT, with the leads
+  split to the two holes. Power down before unplugging a station.
+- Run each fused cluster's power pair from the bay to its front rail at Y114
+  and rear rail at Y206. Data and common ground cross cluster joins. Keep each
+  cluster's +5 V on its own fuse. D0 runs from the level shifter to House 01 IN.
+- Reserve X521–658, Y88–158 for the accessible electronics bay. Verify plug
+  clearance at the Delock inlet at X593. Keep screws clear of wire bores and
+  keep the underside of each crosspiece clear where the harness crosses below
+  it. The model allows 6 mm there. Add accessible plugs and service loops at
+  detachable seams.
+- Mount the 330 Ω data resistor near House 01 DIN and the 1000 µF capacitor
+  near its 5 V/GND supply. Check the actual longest run and load before
+  fixing the harness in place.
+
+[Data routes](data-routes.csv) · [Power routes](power-routes.csv) · [Tray assembly](DECK.md)

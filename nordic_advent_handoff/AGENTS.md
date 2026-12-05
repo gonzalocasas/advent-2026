@@ -5,9 +5,9 @@ for commands. Inspect `study/model.py` and `outputs/clusters/layout.json`
 before geometry or layout changes.
 
 - Use millimetres. X runs left to right, Y front to back, Z up.
-- The working footprint is 1100 × 320 mm under 250 mm of shelf clearance.
+- The working footprint is 1097 × 291 mm under 250 mm of shelf clearance.
   The absolute depth limit is 400 mm.
-- Preserve the public square, 18 mm rear rise, and 24 lift-off roofs with
+- Preserve the public square, 9 mm rear rise, and 24 lift-off roofs with
   stable house IDs. IDs stay invisible and independent of Advent days.
 - Keep room for 50 × 50 × 60 mm gifts after the roof collar, light channels
   and retrieval allowance. Distinguish CAD clearances from physical checks.

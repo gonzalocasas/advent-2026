@@ -7,11 +7,11 @@ import unittest
 import compas
 import trimesh
 
-from study.model import (FRONT_GROUPS, REAR_GROUPS, Parameters, fence_runs,
+from study.model import (FRONT_GROUPS, REAR_GROUPS, Parameters, fence_bounds, fence_runs,
                          make_layout, rear_terrace, reveal_order, serialize,
                          square_bounds, validate)
-from study.geometry import parts, terrace_mesh, to_trimesh
-from study.prototype import make_prototype, export_prototype, solid_box
+from study.geometry import fence_mesh, parts, terrace_mesh, to_trimesh
+from study.prototype import make_house_parts, make_prototype, export_prototype, solid_box
 from study.viewer import MM_PER_VIEW_UNIT, light_state, create_app
 from study.facade import hollow_body, light_ports, side_window, star_window
 from study.lamp import make_lamp
@@ -36,6 +36,25 @@ class SpatialChecks(unittest.TestCase):
             coordinates.append([(h.x,h.y) for h in items])
         self.assertNotEqual(coordinates[0],coordinates[1])
         self.assertNotEqual(coordinates[1],coordinates[2])
+
+    def test_purchased_boards_and_rear_roof_support(self):
+        from study.construction import boards
+        p=self.p
+        stock=boards(p)
+        self.assertEqual((p.width,p.depth,p.rear_rise),(1097,291,9))
+        lower=[b for b in stock if b['origin'][2]==p.base_height-9]
+        self.assertEqual(sum(b['size'][0]*b['size'][1] for b in lower),p.width*p.depth)
+        self.assertEqual(rear_terrace(self.items,p)['deck_start_y'],194)
+        for h in self.items:
+            if h.band=='row-2':
+                self.assertGreaterEqual(h.bounds(p)[1],194)
+                self.assertLessEqual(h.bounds(p)[3],291-p.setback)
+        pieces=[b for b in stock if b['stock']==5]
+        self.assertEqual(sum(max(b['size'][:2]) for b in pieces),970)
+        crosspieces=[b for b in pieces if b.get('role')=='crosspiece']
+        self.assertEqual([(b['name'],b['origin'],b['size']) for b in crosspieces],[
+            ('B5c',[0,0,6],[97,291,9]), ('B5d',[951.5,0,6],[97,291,9]),
+        ])
 
     def test_invalid_count_and_ids(self):
         for items in (self.items[:-1], [replace(self.items[0],id=2)]+self.items[1:]):
@@ -85,6 +104,7 @@ class SpatialChecks(unittest.TestCase):
         data = serialize(self.items, self.p, "clusters")
         parts = {part["part_id"]: part for part in data["print_parts"]}
         body_ids = {h["id"] for h in data["houses"] if h["body_filament"] == BEIGE}
+        self.assertEqual(body_ids, {6, 9, 17, 23})
         for front, rear in zip(FRONT_GROUPS, REAR_GROUPS, strict=True):
             self.assertEqual(len(body_ids.intersection(front + rear)), 1)
         self.assertEqual(parts["house-01-body"]["filament_id"], WHITE_OAK)
@@ -103,14 +123,20 @@ class SpatialChecks(unittest.TestCase):
             self.assertGreater(y + mesh.bounds[0, 1], y0)
             self.assertLess(y + mesh.bounds[1, 1], y1)
 
-    def test_default_reveals_visit_each_cluster_before_repeating(self):
+    def test_default_reveals_match_the_build_schedule(self):
         order=serialize(self.items,self.p,"clusters")["day_order"]
+        self.assertEqual(order[:2],[9,19])
+        self.assertEqual(order[15],1)
+        self.assertEqual(sorted(order),list(range(1,25)))
+        self.assertEqual(order,reveal_order())
+        self.assertNotEqual(order,reveal_order(52))
+
+    def test_seeded_reveals_visit_each_cluster_before_repeating(self):
+        order=reveal_order(2026)
         membership={house_id:index for index,(front,rear) in enumerate(zip(FRONT_GROUPS,REAR_GROUPS))
                     for house_id in front+rear}
         clusters=[membership[house_id] for house_id in order]
         self.assertEqual(sorted(order),list(range(1,25)))
-        self.assertEqual(order,reveal_order())
-        self.assertNotEqual(order,reveal_order(52))
         for i in range(0,24,4):
             self.assertEqual(set(clusters[i:i+4]),{0,1,2,3})
         self.assertTrue(all(a!=b for a,b in zip(clusters,clusters[1:])))
@@ -127,22 +153,29 @@ class SpatialChecks(unittest.TestCase):
             self.assertGreater(h.bounds(p)[1],terrace["deck_start_y"])
             body,_,windows=parts(h,p)
             self.assertEqual(to_trimesh(body).bounds[0,2],mesh.bounds[1,2])
-            self.assertAlmostEqual(to_trimesh(windows[0]).centroid[2],h.floor_z(p)+h.window_center_z)
+            self.assertAlmostEqual(to_trimesh(windows[0]).centroid[2],h.body_z(p)+h.window_center_z)
         flat=replace(p,rear_rise=0)
-        validate(make_layout(flat),replace(flat,height=197))
+        validate(make_layout(flat),replace(flat,height=205))
         with self.assertRaisesRegex(ValueError,"lifting/headroom"):
-            validate(self.items,replace(p,height=197))
+            validate(self.items,replace(p,height=205))
 
-    def test_fences_stay_on_flat_ground_off_house_envelopes(self):
-        runs=fence_runs(self.items,self.p,"clusters")
-        self.assertEqual(len(runs),3)
-        slope=rear_terrace(self.items,self.p)["slope_start_y"]
+    def test_fence_wraps_three_edges_and_follows_the_rear_step(self):
+        p=self.p
+        runs=fence_runs(self.items,p,"clusters")
+        step=rear_terrace(self.items,p)["deck_start_y"]
+        self.assertEqual(len(runs),6)
+        for x,front,back in ((3,runs[2],runs[3]),(p.width-3,runs[4],runs[5])):
+            self.assertEqual(front["start"],[x,3,p.base_height])
+            self.assertEqual(front["end"],[x,step,p.base_height])
+            self.assertEqual(back["start"],[x,step,p.base_height+p.rear_rise])
+            self.assertEqual(back["end"],[x,p.depth-3,p.base_height+p.rear_rise])
         for run in runs:
-            self.assertLess(run["y"]+2,slope)
+            left,front,right,back=fence_bounds(run)
+            self.assertTrue(0<=left<right<=p.width and 0<=front<back<=p.depth)
+            self.assertAlmostEqual(min(fence_mesh(run).vertices_attribute("z")),run["start"][2])
             for h in self.items:
-                x0,y0,x1,y1=h.bounds(self.p)
-                if run["start_x"] < x1 and run["end_x"] > x0:
-                    self.assertFalse(y0-2 < run["y"] < y1+2)
+                x0,y0,x1,y1=h.bounds(p)
+                self.assertFalse(left<x1 and right>x0 and front<y1 and back>y0)
 
     def test_public_square_clear_with_all_24_houses(self):
         p=self.p
@@ -154,8 +187,10 @@ class SpatialChecks(unittest.TestCase):
         for h in self.items:
             left,front,right,back=h.bounds(p)
             self.assertFalse(left<x1 and right>x0 and front<y1 and back>y0)
-        for run in fence_runs(self.items,p,"clusters"):
-            self.assertTrue(run["end_x"]<=x0 or run["start_x"]>=x1)
+        west,east,*sides=fence_runs(self.items,p,"clusters")
+        self.assertEqual(west["end"][:2],[x0,3])
+        self.assertEqual(east["start"][:2],[x1,3])
+        self.assertTrue(all(run["start"][0]==run["end"][0] for run in sides))
 
 
     def test_facade_families_remain_single_watertight_bodies(self):
@@ -182,8 +217,10 @@ class MechanicalChecks(unittest.TestCase):
 
     def test_gift_has_no_solid_intersection(self):
         p,h=self.p,self.h
-        y=-h.d/2+p.wall+p.light_channel+2
-        gift=solid_box(-25,y,p.floor+.1,25,y+50,p.floor+60.1)
+        from study.model import front_light_depth
+        y=-h.d/2+p.wall+front_light_depth(h,p)+2
+        z=p.floor+h.tray_height+.1
+        gift=solid_box(-25,y,z,25,y+50,z+60)
         for solid in (self.body,self.roof):
             intersection=trimesh.boolean.intersection([gift,solid],engine="manifold")
             self.assertEqual(len(intersection.faces),0)
@@ -198,10 +235,23 @@ class MechanicalChecks(unittest.TestCase):
                 self.assertAlmostEqual(min(intersection.extents),0,places=6)
                 self.assertEqual(dz,0)
 
+    def test_both_roof_shapes_have_an_open_cavity_and_closed_top(self):
+        p = self.p
+        flat = next(h for h in make_layout(p) if h.roof == "flat")
+        _, flat_roof = make_house_parts(flat, p)
+        for house, roof in ((self.h, self.roof), (flat, flat_roof)):
+            z = house.wall_h
+            ceiling = z + house.roof_h
+            opening = solid_box(-1, -1, z - p.collar - 1, 1, 1, z + 2)
+            cap = solid_box(-.25, -.25, ceiling - .5, .25, .25, ceiling)
+            self.assertEqual(len(trimesh.boolean.intersection([roof, opening], engine="manifold").faces), 0)
+            self.assertGreater(trimesh.boolean.intersection([roof, cap], engine="manifold").volume, .1)
+
     def test_real_window_and_light_port(self):
         h,p=self.h,self.p
+        x0,y0,x1,y1=next(light_ports(h,p))
         probes=[solid_box(-h.w*.2-4,-h.d/2-.1,31,-h.w*.2+4,-h.d/2+p.wall+.1,40),
-                solid_box(-9,-h.d/2+p.wall+2,-.1,9,-h.d/2+p.wall+5,p.floor+.1)]
+                solid_box(x0+.2,y0+.2,h.tray_height-.1,x1-.2,y1-.2,h.tray_height+p.floor+.1)]
         for probe in probes:
             self.assertEqual(len(trimesh.boolean.intersection([probe,self.body],engine="manifold").faces),0)
         crown_corner=solid_box(-h.w*.2+3.6,-h.d/2+.45,44.5,
@@ -224,7 +274,7 @@ class MechanicalChecks(unittest.TestCase):
             self.assertEqual(set(assembly),{"body","roof"})
             self.assertTrue(assembly["body"].is_closed())
 
-    def test_side_windows_and_floor_pickups_open_into_the_u_shaped_light_well(self):
+    def test_side_windows_and_floor_pickups_open_into_the_house(self):
         p,h=self.p,self.h
         y,_,z=side_window(h,p)
         for direction in (-1,1):
@@ -237,12 +287,11 @@ class MechanicalChecks(unittest.TestCase):
             gift_edge=h.w/2-p.wall-p.side_light_channel
             x0,x1=sorted((direction*(gift_edge+.15),direction*(gift_edge+1)))
             baffle=solid_box(x0,y-4,z-6,x1,y+4,z+2)
-            self.assertAlmostEqual(trimesh.boolean.intersection([self.body,baffle],
-                                       engine="manifold").volume,baffle.volume,places=4)
+            self.assertEqual(len(trimesh.boolean.intersection([self.body,baffle],engine="manifold").faces),0)
         ports=list(light_ports(h,p))
         self.assertEqual(len(ports),3)
         for x0,y0,x1,y1 in ports:
-            probe=solid_box(x0+.15,y0+.15,-.1,x1-.15,y1-.15,p.floor+.1)
+            probe=solid_box(x0+.15,y0+.15,h.tray_height-.1,x1-.15,y1-.15,h.tray_height+p.floor+.1)
             self.assertEqual(len(trimesh.boolean.intersection([self.body,probe],
                                                               engine="manifold").faces),0)
 
@@ -272,11 +321,11 @@ class MechanicalChecks(unittest.TestCase):
 class ViewerChecks(unittest.TestCase):
     def test_build_and_callbacks_use_installed_api(self):
         p=Parameters()
-        app=create_app({v:make_layout(p,v) for v in ("street","clusters","terraces")},p)
+        app=create_app(make_layout(p),p)
         # Registered callbacks exercise actual COMPAS serialization, not mocked methods.
         callbacks=list(app.inbox.buttons.values())
-        base=next(iter(app.inbox.geometry_registry.values()))
-        self.assertAlmostEqual(max(base.vertices_attribute("x")),p.width/MM_PER_VIEW_UNIT)
+        base_boards=list(app.inbox.geometry_registry.values())[:4]
+        self.assertAlmostEqual(max(max(b.vertices_attribute("x")) for b in base_boards),p.width/MM_PER_VIEW_UNIT)
         # The bundled Three.js perspective camera clips depth outside [0.1, 1000].
         # Check the whole shelf in the opening view and both camera presets.
         def check_camera():
@@ -290,12 +339,26 @@ class ViewerChecks(unittest.TestCase):
                         self.assertGreater(depth,.1)
                         self.assertLess(depth,1000)
         check_camera()
-        self.assertEqual(len(callbacks),11)
-        for i,callback in enumerate(callbacks[:-1]):
-            if i==3:
-                for day in (0,1,12,24): callback(day)
-            else: callback()
-            if i in (7,8): check_camera()
+        self.assertEqual(len(callbacks),15)
+        for day in (0,1,12,24):
+            callbacks[0](day)
+        snapshots=lambda:{key:min(mesh.vertices_attribute("z"))
+                          for key,mesh in app.inbox.geometry_registry.items()}
+        seated=snapshots()
+        callbacks[7]()  # Explode houses.
+        raised=snapshots()
+        self.assertEqual(sum(raised[key]>z+.01 for key,z in seated.items()),24)
+        check_camera()
+        callbacks[7]()
+        self.assertEqual(snapshots(),raised)
+        callbacks[5]()  # Overview reassembles the houses.
+        for key,z in snapshots().items():
+            self.assertAlmostEqual(z,seated[key])
+        for i in (4,6,8,9,10,11,10,13):
+            callbacks[i]()
+        callbacks[14]()  # Base underside.
+        self.assertLess(app.camera_position.z,0)
+        check_camera()
 
 
 if __name__ == "__main__": unittest.main()

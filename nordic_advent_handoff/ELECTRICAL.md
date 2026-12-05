@@ -8,59 +8,84 @@ and measured power budget still need bench verification.
 
 ## Circuit layout
 
-Open the [whole-village breadboard-style drawing](wiring/village-wiring.svg)
-for the Delock inlet, parallel power feeds, serial pixel chain, controller,
-and lamp module. Fuse sizes, controller power for standalone operation, and
-the production data driver still need bench verification.
+Open the [base wiring diagram](wiring/village-wiring.svg) for the single 5 V
+input, the fuses and terminal blocks, and the complete data chain through all
+72 pixels. The four numbered contacts around each house belong to one keyed
+tray connector. Solid dots mark splices and gaps mark insulated crossings.
+The [West cluster bench-style diagram](wiring/cluster-west-wiring.svg) zooms in
+on the controller, F1, all six West trays and the D1 link to House 16.
 The [under-base routing plan](wiring/BASE.md) covers the physical cable runs,
 station connectors, and coordinates for the 72 LEDs.
 
+## Two-tray village bench setup
+
+For December 2, use the [village firmware](../firmware/README.md#village-firmware)
+with House 09 first and House 19 second. Keep the [bench wiring](wiring/bench-wiring.svg)
+at House 09, including the capacitor and series resistor. Connect **09 DOUT
+to 19 DIN** and insulate **19 DOUT**. Feed both trays and shifter HV from the
+same current-limited 5.00 V bench supply. Power the XIAO over USB-C, leave its
+5V pad open, and share ground across the circuit. Switch the LED supply on
+before the XIAO.
+
+## December 1 with the existing bench setup
+
+Use the same XIAO, level shifter, series resistor and capacitor that ran
+House 01. Put House 09 on that three-pixel test connection when its tray is
+ready. Keep the LEDs and shifter HV on the current-limited 5 V bench supply.
+If a 5 V USB wall charger is already available, use it for the XIAO's USB-C
+port. Keep the grounds common and leave the XIAO 5V pad open. Turn on the
+LED supply before the XIAO. The [one-house bench diagram](wiring/bench-wiring.svg)
+shows the tested connections. Upload the [December 1 firmware](../firmware/README.md#december-1-single-house)
+for the continuous today's-house animation.
+
+Fit and label the passive base harness in parallel. The full RS PRO
+distribution and single-supply controller wiring can follow after
+the first house is ready.
+
 The houses share one addressable data chain. Each of the four clusters gets
-its own fused 5 V and ground feed from a distribution block. The four
-street lamps share a switched circuit, with one resistor per lamp. Mount the
-pixels and the harness in the scenic base, so each house can lift off.
+its own fused 5 V feed from a distribution block and returns to common ground.
+The four street lamps are unlit decorations. Mount the pixels in trays on
+top of the wood and route the harness through the two wire slots per tray.
 
-```mermaid
-flowchart LR
-    USB["USB-C power for XIAO, on the bench"] --> X["XIAO ESP32S3"]
-    PSU["RS PRO 5 V / 8 A supply"] --> J["Delock 90174 · center + / sleeve ground"]
-    J -->|"+5 V"| F0["Main DC fuse"]
-    F0 --> BUS["5 V distribution"]
-    BUS --> F1["Cluster 1 fuse"]
-    BUS --> F2["Cluster 2 fuse"]
-    BUS --> F3["Cluster 3 fuse"]
-    BUS --> F4["Cluster 4 fuse"]
-    F1 --> C1["West · 6 houses"]
-    F2 --> C2["Centre-west · 6 houses"]
-    F3 --> C3["Centre-east · 6 houses"]
-    F4 --> C4["East · 6 houses"]
-    X -->|"D2 / GPIO3"| BUF["Pixel level shifter"]
-    BUS --> BUF
-    BUF -.->|"330 Ω at first DIN"| C1
-    C1 -.->|"DOUT to DIN + ground"| C2
-    C2 -.->|"DOUT to DIN + ground"| C3
-    C3 -.->|"DOUT to DIN + ground"| C4
-    BUS --> LF["Lamp fuse"]
-    LF -->|"VIN"| M["DFRobot DFR0457"]
-    M -->|"VOUT"| LED["4 parallel branches, 1 resistor + LED each"]
-    X -->|"D3 / GPIO4 to SIG"| M
-    LED -->|"Cathodes"| G["Common ground"]
-    M --- G
-    X --- G
-    J --- G
-```
-
-Solid arrows show power or the lamp control path. Dashed arrows show the
-addressable data path. Connect every pixel ground, the inlet sleeve,
-the shifter ground, the DFR0457 grounds and XIAO GND. Route a ground companion
+Connect every pixel ground, the inlet sleeve,
+the shifter ground and XIAO GND. Route a ground companion
 along each data jumper. The power returns go to the distribution block and
 carry the LED current independently of the XIAO ground lead.
+
+## Input and fuses
+
+Use **one 5 V DC source** at J0 for the full base. For testing, set the regulated bench supply
+to 5.00 V and use a center-positive barrel lead into the Delock inlet. For
+normal use, plug the RS PRO 5 V / 8 A adapter into the same inlet. Current
+capacity and current limiting differ between the two supplies. Verify
+polarity at the disconnected barrel lead with a meter. [RS PRO adapter](https://ch.rs-online.com/web/p/steckernetzteile/2047562) · [Delock inlet](https://www.delock.com/produkt/90174/merkmale.html)
+
+Wire the J0 center lug to **F0, then the +5 V distribution block**. Put the
+holder close to J0. The J0 sleeve goes straight to the common GND block.
+Start each branch at the positive block through its own accessible holder.
+
+| Fuse | Location | Rating |
+| --- | --- | --- |
+| F0 | J0 center → F0 → +5 V distribution | Select for measured total load, inlet wiring and adapter overload behavior |
+| F1–F4 | +5 V block → one fuse per cluster → P1–P4 and the tray taps | 2 A each is provisional |
+
+Use holders and fuses with a DC rating for the circuit. Check the fuse's
+time-current curve against startup, the weakest downstream wire or connector,
+and the supply's fault current. Add protection at a tap if its pigtail needs a
+lower fuse rating than the rest of its cluster. Measure the branches and
+confirm protection before switching the assembled base to the 8 A adapter.
+[Littelfuse fuse selection guide](https://www.littelfuse.com/assetdocs/littelfuse-fuseology?assetguid=c81c1a21-b903-44b6-b46d-180c48f7c3c5)
+
+A fuse opens the circuit under excess current. An ordinary resistor can
+heat up under a fault and cannot replace a fuse. The 330 Ω resistor belongs
+in the LED data line. Use the rated fuses for the RS PRO installation and the
+current-limited supply for the one-house bench test.
 
 ## Controller and buffer
 
 The selected controller is the standard **XIAO ESP32S3**. The following
-assignments use its printed pad labels; Arduino code should use `D2`, `D3`,
-`D4` and `D5` rather than GPIO numbers copied from another XIAO variant.
+assignments use the board's printed pad labels in Arduino code. Use `D2`
+for data and reserve `D4` and `D5` for the optional clock.
 
 The [one-house wiring drawing](wiring/bench-wiring.svg) shows the bench
 connections for the RUNCCI-YUN board already on hand, USB-C for the
@@ -69,11 +94,11 @@ XIAO, and the adjustable 5 V supply for the pixels and the HV side.
 | Board pad | Chip pin | Connection |
 | --- | --- | --- |
 | D2 | GPIO3 | Addressable data to the pixel level shifter |
-| D3 | GPIO4 | DFR0457 Gravity SIG for street-lamp PWM |
+| D3 | GPIO4 | Spare |
 | D4 / SDA | GPIO5 | Reserved for optional I²C clock module data |
 | D5 / SCL | GPIO6 | Reserved for optional I²C clock module clock |
 | GND | GND | Common ground |
-| USB-C | VBUS power | Bench power and programming |
+| USB-C | VBUS and USB data | Programming with the base supply disconnected |
 
 ### Remaining S3 pins
 
@@ -88,8 +113,8 @@ XIAO, and the adjustable 5 V supply for the pixels and the HV side.
 | D10 / MOSI | GPIO9 | Spare SPI output |
 | Built-in user LED | GPIO21 | Active-low firmware heartbeat |
 | BOOT button | GPIO0 | USB download mode |
-| 3V3 | Regulated 3.3 V | Shifter LV and lamp module logic supply |
-| 5V | USB VBUS | Left open during separate-supply bench testing |
+| 3V3 | Regulated 3.3 V | Shifter LV |
+| 5V | USB VBUS | Leave open with USB power. External 5 V input uses a Schottky diode |
 
 D2/GPIO3 is also an ESP32S3 strapping pin for the JTAG signal source at
 reset; it becomes normal GPIO afterward. The shifter's pull-up or the
@@ -101,12 +126,15 @@ the BOOT button pin. These assignments assume no Sense expansion board.
 Harness connector IDs D0–D3 identify removable cable links, not MCU pads.
 The controller drives harness connector D0 through the shifter from **D2/GPIO3**.
 
-Seeed identifies the 5V pad as USB VBUS. During the bench test, USB-C powers
-the XIAO and the external 5 V supply powers the LEDs and buffer. Join the
-grounds while keeping the positive rails separate. For a single-adapter
-installation, route a dedicated branch to a proper USB-C power output,
-or use Seeed's diode-isolated 5V pad circuit. Choose and verify that path
-before assembling the controller. [Seeed pinout and power pins](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/#power-pins).
+For a **single-supply installation**, use Seeed's diode-isolated 5V pad
+connection. Run a protected 5 V feed through a removable lead and a Schottky
+diode to the XIAO 5V pad. The banded cathode faces the XIAO. Connect the
+XIAO GND to common ground. The diode is only needed for this pad-power
+option. With this option in use, leave USB-C unplugged.
+In either setup, feed shifter HV from the first cluster's fused 5 V during
+base operation, and feed LV from XIAO 3V3. For firmware uploads, disconnect
+base power and unplug the XIAO from the base harness before using computer USB.
+[Seeed pinout and power pins](https://wiki.seeedstudio.com/xiao_esp32s3_getting_started/#power-pins)
 
 For the three-pixel test, set the bench supply to 5.00 V with an initial
 0.30 A current limit. Connect LV to XIAO 3V3, HV to the bench 5 V rail,
@@ -147,39 +175,13 @@ layout JSON.
 | Centre-east | 07 → 19 → 20 → 21 → 09 → 08 | 36–53 |
 | East | 10 → 11 → 12 → 24 → 23 → 22 | 54–71 |
 
-Within each house use front, left, right in that order. Store the three pixel
+Within each house use **IN → left → front → right → OUT**. Store the three pixel
 indices against the house ID in firmware. For a connector between clusters,
 carry **data and ground** across the join. Each branch gets its +5 V only
 from its own fuse, so an adjacent feed cannot bypass that fuse. All branches
 should power up together. A disconnected or unpowered segment interrupts
 data to later segments, so keep the cluster connectors accessible.
 [Adafruit power distribution guide](https://learn.adafruit.com/adafruit-neopixel-uberguide/powering-neopixels).
-
-## Street-lamp circuit
-
-Each lamp head takes a small two-lead warm-white LED. The four lamps
-dim together from D3. Keep each current-limiting resistor in the base and
-route two fine insulated wires through the 2.2 mm post bore. Check the
-LED flange and glazing fit with one printed lamp.
-
-The **DFRobot Gravity DFR0457** is the module shown in the village drawing.
-Its published ranges include 3.3 V logic and 5 V VIN. It switches the
-positive side. Connect fused +5 V to VIN and load GND to the return bus.
-Connect VOUT to four parallel resistor-and-LED branches, each with its
-cathode to ground. Use 510 Ω per lamp from the selected kit as the bench
-starting point. Connect Gravity SIG to D3, VCC to XIAO 3V3 and GND to the
-common ground.
-The lamp fuse is a single replaceable DC fuse in the +5 V feed to VIN,
-close to the distribution block. It protects the lamp wiring from a fault.
-The four 510 Ω resistors set the normal LED current. Select the branch
-fuse and holder for the actual wiring and startup current.
-For the shopping list, a **500 mA, 5 × 20 mm DC-rated cartridge fuse**
-is a candidate for this branch. The Schurter 0001.2501 fits a matching
-5 × 20 mm inline holder or two fuse clips on a secured PCB.
-[Schurter 0001.2501 specifications](https://www.schurter.com/en/datasheet/0001.2501) ·
-[Bastelgarage fuse clips](https://www.bastelgarage.ch/bauteile/netzteile-strom/feinsicherung-halter-clip-fur-printmontage).
-[DFRobot pinout](https://wiki.dfrobot.com/dfr0457/) ·
-[Manufacturer wiring example](https://wiki.dfrobot.com/dfr0457/docs/18202).
 
 ## Optional warm-white filament accent
 
@@ -192,7 +194,7 @@ The two electrical contacts are at opposite ends. Adafruit recommends
 limiting current to at most 50 mA. On the 5 V rail, start with one
 **100 Ω, ¼ W** series resistor per filament and measure its current.
 That is roughly 20 mA at a nominal 3 V forward drop. If using several,
-wire the resistor-and-filament pairs in parallel. Use another MOSFET
+wire the resistor-and-filament pairs in parallel. Use a MOSFET
 channel if the accent needs independent dimming. Reserve up to 0.25 A
 if all five are fitted and run at the full 50 mA limit.
 [Adafruit standard filament](https://www.adafruit.com/product/5503) ·
@@ -218,7 +220,7 @@ listing shows 43.2 W/m. These correspond to approximately 2.5 A, 3.6 A
 and 4.32 A for 72 pixels at 5 V. Use **80 mA per pixel** as a provisional,
 more conservative design allowance until the reel is measured. That gives
 **5.76 A** for the houses and **1.44 A** per six-house branch. Allow another
-0.5 A for the controller, lamps and overhead.
+0.5 A for the controller and overhead.
 [BTF international listing](https://www.btf-lighting.com/en-intl/products/5v-sk6812-rgbw-addressable-led-strip) ·
 [BTF regional listing](https://www.btf-lighting.com/de-intl/products/5v-sk6812-rgbw-addressable-led-strip).
 
@@ -237,15 +239,11 @@ outside the village base.
 [RS PRO adapter specifications](https://ch.rs-online.com/web/p/steckernetzteile/2047562) ·
 [Delock 90174 specifications](https://www.delock.com/produkt/90174/merkmale.html).
 
-A 2 A fuse per house branch is a starting point
-if its wires and connectors can safely carry it and the startup current
-stays below the fuse trip curve. Include main protection sized to the feed
-cable and a separate fused lamp feed. Check branch current and far-end
-voltage under the brightest intended scene before enclosing the base.
+Confirm the [fuse sizes](#input-and-fuses) and check branch current and
+far-end voltage under the brightest intended scene before enclosing the base.
 
 The ANSMANN APS 1000 is useful for the bench. At its **5 V setting** it
-can supply **1 A (5 W)**, enough for a three-pixel house and one lamp
-with the XIAO powered over USB-C. The 12 W marking refers to the 12 V
+can supply **1 A (5 W)**, enough for the three-pixel test with the XIAO powered over USB-C. The 12 W marking refers to the 12 V
 setting. Check the interchangeable plug's polarity with a multimeter
 before connecting the strip. Use a separate regulated 5 V supply for
 the full village as designed. A deliberately limited scene might fit within
@@ -268,8 +266,7 @@ Measure the total at maximum intended brightness before relying on it.
 
 ## Firmware handoff
 
-Use the selected pixel protocol and channel order to drive D2, with a
-separate PWM output on D3. Keep pixel positions indexed by house ID and
+Use the selected pixel protocol and channel order to drive D2, and keep pixel positions indexed by house ID and
 read the Advent order from the [cluster layout](outputs/clusters/layout.json).
 After Wi-Fi time sync, calculate the current reveal from local time in
 Europe/Zurich and switch at 07:00 on December 1–24. Reconstruct the state

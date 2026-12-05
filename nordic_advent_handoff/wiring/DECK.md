@@ -1,73 +1,86 @@
-# Plywood deck and House 01 test station
+# Wood base and nested LED trays
 
-The base is a plywood deck on wood battens, with printed LED carriers,
-cable clips and a removable electronics tray. Start with one front station
-before cutting the full deck or printing the remaining mounts.
+The base is **1097 × 291 mm** with a **9 mm rear step** at Y194. Each house wall rests on the wood and its floor is raised 6 mm internally.
+The matching flat tray nests underneath, located by the outer walls of the
+house. Each house lifts off so the LEDs and
+wiring stay in place. The two small wire bores per tray are the
+only LED-related holes in the wood, unless you choose to screw the trays down.
 
-## Build the sample
+## House 01 first
 
-| Item | First sample |
+1. Pair the [65 mm tray](../outputs/base/trays/tray-65x68.stl) with the
+   [revised House 01 body](../outputs/house-bodies/house-01-body-white-oak.stl) and
+   [existing roof](../outputs/house-roofs/house-01-roof.stl).
+2. Wire **IN → left → front → right → OUT**. Point the left LED arrow to
+   the front, the front LED arrow to the right and the right LED arrow
+   toward the back. Use short insulated leads at the pads and copper tape
+   for flat runs if desired. Keep tape and screw heads clear of each other.
+   Check for a short between 5 V and GND before switching on.
+3. Print the body upright with **build-plate-only supports** under the raised
+   floor. In the sliced preview, check that support reaches the ceiling of
+   the underside pocket. Remove the supports before fitting the tray.
+4. Lift the body on and off and check solder clearance, window brightness
+   and fit with a gift in place. The two **8 × 10 mm** side openings shine
+   into the open interior.
+5. Use the tray to mark the wire bores on scrap wood or print its
+   [full-size template](../outputs/base/trays/tray-65x68-wood-template.svg).
+   Print at 100% and check the 50 mm scale line. The two nominal Ø5 mm bores
+   sit below the left IN and right OUT slots. Check actual wire bundle fit
+   before drilling. The countersunk Ø3.2 mm screw holes are optional.
+
+[Exploded assembly and orientation](../outputs/base/house-01-tray-exploded.png)
+
+[Section through the raised floor and nested tray](../outputs/base/house-01-tray-section.png)
+
+## Match the trays
+
+| House footprint | Houses | Print and drill |
+| --- | --- | --- |
+| 65 × 68 mm | All except 04, 09, 16, 21 (20 total) | [Tray](../outputs/base/trays/tray-65x68.stl) · [Template](../outputs/base/trays/tray-65x68-wood-template.svg) |
+| 68 × 68 mm | 04, 16 | [Tray](../outputs/base/trays/tray-68x68.stl) · [Template](../outputs/base/trays/tray-68x68-wood-template.svg) |
+| 69 × 68 mm | 09, 21 | [Tray](../outputs/base/trays/tray-69x68.stl) · [Template](../outputs/base/trays/tray-69x68-wood-template.svg) |
+
+The names use the house footprint. Each tray measures 3.9 mm less in width
+and depth than the body and leaves 0.35 mm of nominal clearance per side
+inside the walls. The flat plate is 2.4 mm thick and the LED guides rise
+1 mm above it. Earlier trays with corner stops use the same footprint,
+wire slots and drill template, so you can keep using the ones you've printed.
+
+## Cut and drill the village base
+
+| Part | Cut and placement |
 | --- | --- |
-| Plywood coupon | 100 × 100 × 6 mm birch plywood |
-| LED carrier | [78 × 56 × 6 mm STL](../outputs/base/house-01-led-carrier.stl), flat side on the print bed |
-| Drill pattern | [Full-scale House 01 template](../outputs/base/house-01-drill-template.svg) |
-| Mounting | Two Ø3.2 mm carrier clearance holes for nominal 3 mm screws |
-| House | [Current House 01 body](../outputs/prototype/body.stl) and [matching roof](../outputs/prototype/roof-gable-end-down.stl) |
+| Main deck B1–B3 | Three uncut 1000 × 97 × 9 mm boards side by side |
+| End extension B5a | Crosscut 291 mm from board 5 and turn it across the right end |
+| Rear terrace B4 | One uncut 1000 × 97 × 9 mm board over Y194–291 |
+| Terrace extension B5b | Cut a 97 × 97 × 9 mm piece from board 5 and place it above the rear of B5a |
+| Left crosspiece B5c | Crosscut another 291 mm from board 5 and fit it underneath, flush at X0–97 |
+| Seam crosspiece B5d | Crosscut the last 291 mm length from board 5 and center it below the extension seam at X1000. It spans X951.5–1048.5 |
 
-1. Print the template at 100% and measure the 50 mm reference line. Use the
-   house outline to preview placement. Drill one 5 mm front opening and two
-   4 mm side openings through the coupon. From the centre of the house,
-   the hole offsets are (0, −28.9), (−29.1, −6.8) and (+29.1, −6.8) mm.
-   X runs to the right and Y runs towards the back.
-2. Print one carrier in Basic PLA Beige. The two tall screw bosses face up
-   against the plywood, with the single front pixel seat towards the front
-   of the shelf. Centre the tray left to right under the coupon and place its
-   front edge 13 mm in from the coupon's front edge. Sight the hole centres
-   from above to check alignment. Mark pilot positions from the underside
-   through the carrier. Limit the screw-tip penetration into the coupon
-   to 4–5 mm and use a drill depth stop for the pilot holes.
-3. Check the widths and cut marks on the actual SK6812 tape. The open-ended
-   12.6 mm seats accept nominal 12 mm tape, with the strip length running left
-   to right. Cut one pixel per opening and centre the emitter under the hole.
-   Secure each piece with removable electrically insulating tape clear of the
-   emitter. The carrier leaves 3.4 mm from the tape seat to the plywood
-   underside. Check the actual package and solder-joint height. Use a thin
-   insulating shim under the PCB if the emitter sits too far below the deck.
-4. Follow the [one-house wiring drawing](bench-wiring.svg) and
-   [bench procedure](../ELECTRICAL.md#power-budget-and-bench-test).
-   Test front, left and right separately, then together with the diffusers
-   and a gift installed. Check for light leaking at floor level. Keep the
-   seat clear of snow material and consider a thin opaque gasket around the
-   pickups if there's a visible halo. Confirm the house can lift free and
-   the carrier can be removed from below without disturbing adjacent wiring.
+Board 5 uses **970 mm** before saw kerf. Dry-fit the deck face down on a flat
+surface. Screw B5c into each of the three long boards. At B5d, fasten each long
+board on one side of the seam and the extension on the other side, once per row.
+Use **3 × 14 mm wood screws** from underneath and test the pilot hole and screw
+depth on an offcut first. If screwing on the rear step from below, place those
+screws away from the underside crosspieces.
 
-## Full deck starting dimensions
+Mark the tray wire holes before placing screws. Drill through every layer at
+each marked hole. Over a crosspiece that means **two layers at the front**
+and **three at the rear**. The assembly drawing highlights the affected holes.
 
-| Part | Proposed size or placement |
-| --- | --- |
-| Main deck | 1100 × 320 × 6 mm birch plywood, trimmed to the actual shelf fit |
-| Timber supports | Battens or blocks supporting the deck with about 15 mm clear underneath. Mark the cable lanes and carrier positions first. Provide clearance at every crossing. |
-| Raised rear street | Separate, screw-removable 6 mm plywood skin on 12 mm spacers, with its top 18 mm above the main deck. Model break line is around Y195 mm. Fit the shallow scenic slope in front. |
-| Electronics tray | Reserve the current 137 × 70 mm service-bay footprint under the square. Make the carrier removable from below and size its standoffs and cable exits to the actual components. |
-| Delock inlet | Mock up at X593 mm on the rear edge. Verify plug insertion and cable bend with the deck in the shelf before drilling. |
+Use the [four-sheet A4 drill template](../outputs/base/village-drill-templates-a4.pdf)
+to mark all 48 bores on the assembled base. Print landscape at **actual size
+(100%)** and measure the 50 mm and 25 mm scale bars. Trim the front and rear
+strips separately at their dashed lines. Align the front strip to the front
+edge of the main deck and the rear strip to the front lip of the raised board.
+Use the printed X tick to place each strip at its distance from the left end.
+Double rings mark bores through a crosspiece. Check screw positions first.
 
-The 6 mm deck and 15 mm allowance make a **21 mm front deck height** as a
-starting point. That's 9 mm taller than the CAD's 12 mm base and leaves about
-**35 mm modeled clearance above the roof-lift and hand allowances** before
-any adjustments. Measure the populated electronics tray and tallest
-connector before setting the final batten height.
+The modeled clearance beneath the deck is **15 mm**, reduced to **6 mm** beneath
+each crosspiece. Use spacers or supports so the crosspieces sit clear of the
+shelf wherever wires pass below. Check bundle thickness in the dry fit. The main
+and rear surfaces remain at Z24 and Z33, with the floor undersides at Z30 and Z39.
+The model leaves **41 mm of overhead clearance** after the roof-lift and hand
+allowances.
 
-Keep the rear carrier immediately below the **raised plywood skin**.
-Open the main deck underneath wherever needed for carrier, connector and wire
-access. The light path should go through the rear skin once. Check that any
-openings leave adequate room for the supports.
-
-Use the [under-base drawing](base-harness.svg) and
-[72 pickup centres](pixel-centres.csv) to lay out the full deck after the sample
-passes. Start cable clips at the two planned rails (Y114 and Y206 mm).
-Leave the four fused branch connectors and the service tray screws reachable
-when the deck is lifted. Size and drill the remaining carriers after measuring
-the actual plywood, tape, connectors, and installed cable crossings.
-
-Regenerate the sample files from the workspace with
-`../.venv/bin/python -m study.base_station`.
+[Board assembly drawing](../outputs/base/board-assembly.png) · [Wire-hole coordinates for all houses](wire-holes.csv) · [Harness routes](BASE.md)

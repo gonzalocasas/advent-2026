@@ -1,6 +1,6 @@
 """COMPAS meshes shared by exports, diagrams and the ThreeJS viewer."""
 from compas.datastructures import Mesh
-from math import ceil, cos, pi, sin
+from math import ceil, cos, hypot, pi, sin
 from .model import rear_terrace
 
 
@@ -40,7 +40,7 @@ def gable(x0,y0,z0,x1,y1,height):
 
 def parts(h,p):
     x0,y0,x1,y1 = h.bounds(p)
-    floor = h.floor_z(p)
+    floor = h.body_z(p)
     z = floor+h.wall_h
     body = box(h.x-h.w/2,h.y-h.d/2,floor,h.x+h.w/2,h.y+h.d/2,z)
     roof = gable(x0,y0,z,x1,y1,h.roof_h) if h.roof == "gable" else box(x0,y0,z,x1,y1,z+h.roof_h)
@@ -68,26 +68,30 @@ def terrace_mesh(items,p):
     return Mesh.from_vertices_and_faces(vertices,faces)
 
 
-def fence_mesh(run,p):
+def fence_mesh(run):
     """Pale wood pickets with two ties, modeled as one viewer object per run."""
-    start,end,y,height = (run[key] for key in ("start_x","end_x","y","height"))
-    z = p.base_height
+    x0,y0,z = run["start"]
+    x1,y1,_ = run["end"]
+    height = run["height"]
+    length = hypot(x1-x0,y1-y0)
+    dx,dy = (x1-x0)/length,(y1-y0)/length
     vertices,faces = [],[]
-    pitch_count = ceil((end-start-4)/6)
+    pitch_count = max(1,ceil((length-4)/6))
     for i in range(pitch_count+1):
-        x = start+2+i*(end-start-4)/pitch_count
+        x = 2+i*(length-4)/pitch_count
         profile = [(x-2,z),(x+2,z),(x+2,z+height-3),(x,z+height),
                    (x-2,z+height-3)]
         offset=len(vertices)
-        vertices.extend((px,py,pz) for py in (y-1,y+1) for px,pz in profile)
+        vertices.extend((px,py,pz) for py in (-1,1) for px,pz in profile)
         faces.extend([[offset+i for i in range(5)],[offset+i for i in reversed(range(5,10))]])
         faces.extend([offset+j for j in (i,i+5,(i+1)%5+5,(i+1)%5)] for i in range(5))
     for rail_z in (z+6,z+14):
         offset=len(vertices)
-        rail_vertices,rail_faces = box_vertices_faces(start,y-1.6,rail_z,end,y-.7,rail_z+.7)
+        rail_vertices,rail_faces = box_vertices_faces(0,-1.6,rail_z,length,-.7,rail_z+.7)
         vertices.extend(rail_vertices)
         faces.extend([offset+i for i in face] for face in rail_faces)
-    return Mesh.from_vertices_and_faces(vertices,faces)
+    return Mesh.from_vertices_and_faces(
+        [(x0+dx*x-dy*y,y0+dy*x+dx*y,z) for x,y,z in vertices],faces)
 
 
 def to_trimesh(mesh):
@@ -101,3 +105,25 @@ def to_trimesh(mesh):
 
 def from_trimesh(mesh):
     return Mesh.from_vertices_and_faces(mesh.vertices.tolist(),mesh.faces.tolist())
+
+
+def base_meshes(p):
+    """Show individual 9 mm deck boards and their underside crosspieces."""
+    from .construction import boards
+    stock = [b for b in boards(p) if b['origin'][2] < p.base_height]
+    if not stock:
+        return [box(0,0,0,p.width,p.depth,p.base_height)]
+    meshes=[]
+    for b in stock:
+        x,y,z=b['origin']; w,d,t=b['size']
+        if b.get('role')=='crosspiece':
+            mesh=box(x,y,z,x+w,y+d,z+t)
+            mesh.attributes['board_role']='crosspiece'
+        else:
+            # Tiny visual seam only; cut dimensions remain exact in the board data.
+            mesh=box(x+(.15 if x else 0),y+(.15 if y else 0),z,
+                     x+w-(.15 if x+w<p.width else 0),
+                     y+d-(.15 if y+d<p.depth else 0),z+t)
+        mesh.name=b['name']
+        meshes.append(mesh)
+    return meshes

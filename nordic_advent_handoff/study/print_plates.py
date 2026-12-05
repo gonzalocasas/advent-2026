@@ -21,6 +21,8 @@ from .stall import make_stall
 BED = 180
 DEFAULT_MARGIN = 5
 DEFAULT_GAP = 8
+ROOF_BRIM = 5
+ROOF_BRIM_CLEARANCE = 1
 DEFAULT_LAYOUT = Path("outputs/clusters/layout.json")
 DEFAULT_OUTPUT = Path("outputs/print-plates")
 CORE = "http://schemas.microsoft.com/3dmanufacturing/core/2015/02"
@@ -254,27 +256,40 @@ def generate(layout_path, output, margin=DEFAULT_MARGIN, gap=DEFAULT_GAP):
     grouped, unassigned = printable_parts(layout)
     output.mkdir(parents=True, exist_ok=True)
     manifest = {"printer": "Bambu Lab A1 mini", "bed_mm": [BED] * 3, "margin_mm": margin,
-                "part_gap_mm": gap, "layout": str(layout_path), "unassigned_parts": unassigned, "plates": []}
+                "part_gap_mm": gap, "roof_brim_allowance_mm": ROOF_BRIM,
+                "layout": str(layout_path), "unassigned_parts": unassigned, "plates": []}
     with TemporaryDirectory(prefix=".build-", dir=output) as directory:
         staging = Path(directory)
         for filament_id, parts in sorted(grouped.items()):
             filament = layout["filaments"][filament_id]
             slug = filament["color"].lower().replace(" ", "-")
-            for index, plate in enumerate(pack(parts, margin, gap), start=1):
-                verify_plate(plate, margin, gap)
-                filename = f"{slug}-{index:02}.3mf"
-                write_3mf(staging / filename, plate, filament)
-                manifest["plates"].append({
-                    "file": filename, "filament_id": filament_id, "filament": filament,
-                    "parts": [{"id": slot.part.name, "xy_mm": [slot.x, slot.y],
-                               "footprint_mm": list(slot.size), "z_rotation_deg": 90 if slot.rotated else 0}
-                              for slot in plate],
-                })
+            roofs = [part for part in parts if part.name.startswith("house-") and part.name.endswith("-roof")]
+            roof_names = {part.name for part in roofs}
+            others = [part for part in parts if part.name not in roof_names]
+            batches = [(slug, others, margin, gap)]
+            if roofs:
+                brim_margin = ROOF_BRIM + ROOF_BRIM_CLEARANCE
+                batches = [(slug, roofs, max(margin, brim_margin), max(gap, 2 * brim_margin)),
+                           (f"{slug}-accessories", others, margin, gap)]
+            for label, batch, edge, spacing in batches:
+                for index, plate in enumerate(pack(batch, edge, spacing), start=1):
+                    verify_plate(plate, edge, spacing)
+                    write_plate(staging, f"{label}-{index:02}.3mf", plate, filament_id, filament, manifest)
         write_overview(staging / "plate-layouts.svg", manifest)
         for path in staging.iterdir():
             path.replace(output / path.name)
     (output / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
     return manifest
+
+
+def write_plate(staging, filename, plate, filament_id, filament, manifest):
+    write_3mf(staging / filename, plate, filament)
+    manifest["plates"].append({
+        "file": filename, "filament_id": filament_id, "filament": filament,
+        "parts": [{"id": slot.part.name, "xy_mm": [slot.x, slot.y],
+                   "footprint_mm": list(slot.size), "z_rotation_deg": 90 if slot.rotated else 0}
+                  for slot in plate],
+    })
 
 
 def main():

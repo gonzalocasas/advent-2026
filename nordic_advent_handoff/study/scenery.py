@@ -9,7 +9,7 @@ from .geometry import box, from_trimesh, radial
 from .lamp import make_lamp
 from .materials import LAMP_FILAMENTS, SCENERY_FILAMENTS, STALL_FILAMENTS, preview_color
 from .stall import make_stall
-from .model import fence_runs, rear_terrace, square_bounds, stall_position
+from .model import fence_bounds, fence_runs, rear_terrace, square_bounds, stall_position
 
 SNOW = "#f1f4f5"
 SNOW_CAP = preview_color(SCENERY_FILAMENTS["snow_caps"])
@@ -19,7 +19,7 @@ FIR = "#355b50"
 FIR_SHADE = "#244339"
 BERRY = "#943f37"
 WOOD = "#74543d"
-LANTERN_GLOW = "#ffc378"
+LANTERN_LENS = "#e8ddc8"
 
 
 def batch(parts):
@@ -70,11 +70,13 @@ def scenery(items,p):
     def ground(y):
         if terrace is None:
             return p.base_height
+        if terrace["deck_start_y"] == terrace["slope_start_y"]:
+            return p.base_height + (terrace["rise"] if y >= terrace["deck_start_y"] else 0)
         fraction=(y-terrace["slope_start_y"])/(terrace["deck_start_y"]-terrace["slope_start_y"])
         return p.base_height+terrace["rise"]*max(0,min(1,fraction))
 
     occupied=[h.bounds(p) for h in items]
-    occupied.extend((f["start_x"],f["y"]-3,f["end_x"],f["y"]+3) for f in fences)
+    occupied.extend(fence_bounds(f,half_width=3) for f in fences)
 
     def place(x,y,r):
         if x-r<2 or x+r>p.width-2 or y-r<2 or y+r>p.depth-2:
@@ -172,7 +174,7 @@ def scenery(items,p):
             for name,part in lamp_parts.items():
                 mesh=part.copy()
                 mesh.apply_translation([x,y,z])
-                yield from_trimesh(mesh),LANTERN_GLOW if name=="diffuser" else preview_color(LAMP_FILAMENTS[name])
+                yield from_trimesh(mesh),LANTERN_LENS if name=="diffuser" else preview_color(LAMP_FILAMENTS[name])
     for _ in range(44):
         x,y=rng.uniform(7,p.width-7),rng.uniform(7,p.depth-7)
         r=rng.uniform(2,5)

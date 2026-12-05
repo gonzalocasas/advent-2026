@@ -14,15 +14,17 @@ def main():
         parser.add_argument("--"+field.name.replace("_","-"),type=float,default=field.default)
     parser.add_argument("--gift",type=float,nargs=3,default=(50,50,60),metavar=("WIDTH","DEPTH","HEIGHT"))
     parser.add_argument("--rows",type=int,help="Override rows in all variants; infeasible packing is rejected")
-    parser.add_argument("--variant",choices=("all","street","clusters","terraces"),default="all")
+    parser.add_argument("--variant",choices=("all","street","clusters","terraces"),default="clusters")
     reveal = parser.add_mutually_exclusive_group()
     reveal.add_argument("--day-order",type=Path,help="JSON list of 24 house IDs in reveal order")
-    reveal.add_argument("--reveal-seed",type=int,default=2026,help="Set the repeatable shuffled reveal order")
+    reveal.add_argument("--reveal-seed",type=int,help="Generate an alternate reveal order from a repeatable seed")
     parser.add_argument("--output",type=Path,default=Path(__file__).resolve().parents[1]/"outputs")
     parser.add_argument("--view",action="store_true")
     parser.add_argument("--no-browser",action="store_true")
     parser.add_argument("--port",type=int,default=9001)
     args=parser.parse_args()
+    if args.view and args.variant not in ("all","clusters"):
+        parser.error("The viewer uses the final clusters layout")
     p=Parameters(**{f.name:tuple(args.gift) if f.name=="gift" else getattr(args,f.name) for f in fields(Parameters)})
     variants=("street","clusters","terraces") if args.variant=="all" else (args.variant,)
     try:
@@ -36,6 +38,9 @@ def main():
     from .render import render_variants,render_prototype,render_clusters,render_lamp
     from .lamp import make_lamp
     from .prototype import export_prototype
+    from .construction import render_construction
+    if (p.width,p.depth)==(1097,291):
+        render_construction(p,args.output/"base")
     render_variants(layouts,p,args.output)
     if "clusters" in layouts:
         render_clusters(layouts["clusters"],p,order,args.output/"clusters")
@@ -54,7 +59,7 @@ def main():
     print(f"Study exported to {args.output.resolve()}")
     if args.view:
         from .viewer import create_app
-        create_app(layouts,p,order,args.port,args.output/"renders").start(show=not args.no_browser)
+        create_app(layouts["clusters"],p,order,args.port,args.output/"renders").start(show=not args.no_browser)
 
 
 if __name__ == "__main__": main()

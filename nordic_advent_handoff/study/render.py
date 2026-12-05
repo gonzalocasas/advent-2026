@@ -1,4 +1,5 @@
 """Static study sheets rendered from the same COMPAS geometry as the viewer."""
+from .geometry import base_meshes
 import os
 from dataclasses import replace
 from pathlib import Path
@@ -70,6 +71,9 @@ def rasterize(scene,width=1500,height=650,direction=(.28,-1,.65),frame=None):
 def plan(ax,items,p,labels=True,variant=None):
     ax.set_facecolor(SNOW)
     ax.add_patch(Rectangle((0,0),p.width,p.depth,facecolor="#efeee7",edgecolor="#b6b6aa"))
+    if (p.width,p.depth)==(1097,291):
+        for y in (97,194): ax.plot([0,1000],[y,y],color="#b6b6aa",lw=.6,ls=":")
+        ax.plot([1000,1000],[0,p.depth],color="#b6b6aa",lw=.6,ls=":")
     terrace=rear_terrace(items,p)
     if terrace is not None:
         slope=terrace["slope_start_y"]
@@ -92,8 +96,8 @@ def plan(ax,items,p,labels=True,variant=None):
             ax.text(h.x,h.y,f"{h.id:02}",ha="center",va="center",fontsize=7,color=INK,
                     bbox=dict(facecolor=SNOW,edgecolor="none",pad=1,alpha=.8))
     for run in fence_runs(items,p,variant):
-        ax.plot([run["start_x"],run["end_x"]],[run["y"]]*2,
-                color="#8c7051",lw=2.5,solid_capstyle="butt")
+        x,y,_=zip(run["start"],run["end"])
+        ax.plot(x,y,color="#8c7051",lw=2.5,solid_capstyle="butt")
     ax.set(xlim=(-12,p.width+12),ylim=(-12,p.depth+12),aspect="equal")
     ax.set_xlabel("Width / mm",fontsize=8)
     ax.set_ylabel("Depth / mm · front below",fontsize=8)
@@ -103,11 +107,11 @@ def plan(ax,items,p,labels=True,variant=None):
 
 def perspective(ax,items,p,day=None,order=None,direction=(.28,-1,.65),frame=None,variant=None):
     ax.set_facecolor(SNOW)
-    scene=[(box(0,0,0,p.width,p.depth,p.base_height),"#faf9f5")]
+    scene=[(m,"#faf9f5") for m in base_meshes(p)]
     terrace=terrace_mesh(items,p)
     if terrace is not None:
         scene.append((terrace,"#faf9f5"))
-    scene.extend((fence_mesh(run,p),"#d9c29e") for run in fence_runs(items,p,variant))
+    scene.extend((fence_mesh(run),"#d9c29e") for run in fence_runs(items,p,variant))
     stall_xy=stall_position(square_bounds(items,p)) if variant=="clusters" else None
     if stall_xy is not None:
         from .geometry import from_trimesh
@@ -171,7 +175,7 @@ def render_clusters(items,p,order,out):
 
 def render_prototype(body,roof,h,p,out):
     from .geometry import from_trimesh
-    from .facade import BAFFLE_WALL, light_ports
+    from .facade import BAFFLE_WALL, front_divider_half_width, light_ports
     body_color=preview_color(h.body_filament)
     roof_color=preview_color(h.roof_filament)
     fig=plt.figure(figsize=(12,6),facecolor=SNOW,layout="constrained")
@@ -183,12 +187,15 @@ def render_prototype(body,roof,h,p,out):
     # Horizontal section through the gift bay, dimensions in local coordinates.
     ax.add_patch(Rectangle((-h.w/2,-h.d/2),h.w,h.d,facecolor=body_color))
     ax.add_patch(Rectangle((-h.w/2+p.wall,-h.d/2+p.wall),h.w-2*p.wall,h.d-2*p.wall,facecolor=SNOW))
-    y=-h.d/2+p.wall+p.light_channel
+    from .model import front_light_depth
+    y=-h.d/2+p.wall+front_light_depth(h,p)
     inner_x=h.w/2-p.wall-p.side_light_channel
-    ax.add_patch(Rectangle((-inner_x-BAFFLE_WALL,y-BAFFLE_WALL),
-                           2*(inner_x+BAFFLE_WALL),BAFFLE_WALL,facecolor=body_color))
-    for x in (-inner_x-BAFFLE_WALL,inner_x):
-        ax.add_patch(Rectangle((x,y),BAFFLE_WALL,h.d/2-p.wall-y,facecolor=body_color))
+    front_half=front_divider_half_width(h,p)
+    ax.add_patch(Rectangle((-front_half,y-BAFFLE_WALL),
+                           2*front_half,BAFFLE_WALL,facecolor=body_color))
+    if not h.tray_height:
+        for x in (-inner_x-BAFFLE_WALL,inner_x):
+            ax.add_patch(Rectangle((x,y),BAFFLE_WALL,h.d/2-p.wall-y,facecolor=body_color))
     for x0,y0,x1,y1 in light_ports(h,p):
         ax.add_patch(Rectangle((x0,y0),x1-x0,y1-y0,facecolor="#f4ca89"))
     ax.add_patch(Rectangle((-p.gift[0]/2,y+2),p.gift[0],p.gift[1],facecolor="#bad0c2",edgecolor="#648573"))

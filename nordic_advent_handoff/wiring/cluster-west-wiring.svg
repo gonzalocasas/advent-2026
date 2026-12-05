@@ -1,0 +1,692 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1580" height="1544" viewBox="0 0 1580 1544" role="img" aria-labelledby="title desc">
+<title id="title">West cluster bench-style wiring</title>
+<desc id="desc">The service bay feeds West cluster fuse F1 and six keyed tray connectors. Eighteen RGBW pixels run from House 01 through House 13, with D1 continuing to House 16.</desc>
+<rect x="0" y="0" width="1580" height="1544" rx="0" fill="#fbfaf7" stroke="none" stroke-width="1.6"/>
+<text x="41" y="55" fill="#1c2e39" font-family="Arial, sans-serif" font-size="35" font-weight="700" text-anchor="start">West cluster · bench-style wiring</text>
+<text x="43" y="92" fill="#506370" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">One fused power feed · six plug-in trays · 18 SK6812 RGBW pixels</text>
+<line x1="1005" y1="56" x2="1036" y2="56" stroke="#ba2e42" stroke-width="4" stroke-linecap="round"/>
+<text x="1045" y="62" fill="#ba2e42" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">5 V</text>
+<line x1="1128" y1="56" x2="1159" y2="56" stroke="#394650" stroke-width="4" stroke-linecap="round"/>
+<text x="1168" y="62" fill="#394650" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Ground</text>
+<line x1="1286" y1="56" x2="1317" y2="56" stroke="#007594" stroke-width="4" stroke-linecap="round"/>
+<text x="1326" y="62" fill="#007594" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">Data</text>
+<line x1="1410" y1="56" x2="1441" y2="56" stroke="#976100" stroke-width="4" stroke-linecap="round"/>
+<text x="1450" y="62" fill="#976100" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">3.3 V</text>
+<text x="1005" y="91" fill="#506370" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">Solid dot = splice   ·   white gap = insulated crossing</text>
+<rect x="36" y="620" width="1508" height="365" rx="14" fill="#ffffff" stroke="#d8d5cc" stroke-width="1.6"/>
+<rect x="36" y="1060" width="1508" height="365" rx="14" fill="#ffffff" stroke="#d8d5cc" stroke-width="1.6"/>
+<text x="376" y="658" fill="#1c2e39" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Front row · start at House 01</text>
+<text x="376" y="1098" fill="#1c2e39" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Rear row · continue from House 15</text>
+<rect x="36" y="127" width="1508" height="442" rx="14" fill="#f1efe9" stroke="#d8d5cc" stroke-width="1.6"/>
+<text x="58" y="162" fill="#1c2e39" font-family="Arial, sans-serif" font-size="24" font-weight="700" text-anchor="start">Service bay</text>
+<rect x="175" y="180" width="323" height="93" rx="9" fill="#e0e5e6" stroke="#a9b7ba" stroke-width="1.6"/>
+<text x="191" y="208" fill="#1c2e39" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">One regulated 5 V source</text>
+<text x="191" y="233" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Bench at 5.00 V, current limited</text>
+<text x="191" y="256" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">or RS PRO 5 V / 8 A</text>
+<line x1="245" y1="273" x2="245" y2="316" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="399" y1="273" x2="399" y2="316" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="245" cy="273" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="399" cy="273" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="175" y="316" width="323" height="78" rx="9" fill="#e0e5e6" stroke="#a9b7ba" stroke-width="1.6"/>
+<text x="191" y="345" fill="#1c2e39" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">J0 · Delock 90174 inlet</text>
+<text x="245" y="380" fill="#ba2e42" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Center +</text>
+<text x="399" y="380" fill="#394650" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">Sleeve −</text>
+<circle cx="245" cy="316" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="245" cy="394" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="399" cy="316" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="399" cy="394" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<line x1="245" y1="394" x2="245" y2="511" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="245" y1="511" x2="90" y2="511" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="90" y1="511" x2="90" y2="713" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="399" y1="394" x2="399" y2="543" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="399" y1="543" x2="142" y2="543" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="142" y1="543" x2="142" y2="967" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<rect x="232" y="420" width="26" height="49" rx="4" fill="#fff0f1" stroke="#ba2e42" stroke-width="1.6"/>
+<line x1="245" y1="420" x2="245" y2="469" stroke="#ba2e42" stroke-width="1.8" stroke-linecap="round"/>
+<text x="220" y="441" fill="#ba2e42" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="end">F0 · main DC fuse</text>
+<text x="220" y="465" fill="#506370" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">Fit close to J0.</text>
+<rect x="100" y="503" width="125" height="16" rx="4" fill="#fbfaf7" stroke="#ba2e42" stroke-width="1.6"/>
+<line x1="100" y1="511" x2="225" y2="511" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<circle cx="108" cy="511" r="3" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="217" cy="511" r="3" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<text x="102" y="497" fill="#ba2e42" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">+5 V distribution</text>
+<rect x="154" y="535" width="220" height="16" rx="4" fill="#fbfaf7" stroke="#394650" stroke-width="1.6"/>
+<line x1="154" y1="543" x2="374" y2="543" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="162" cy="543" r="3" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="366" cy="543" r="3" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<text x="424" y="529" fill="#394650" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Common GND distribution</text>
+<rect x="578" y="194" width="291" height="66" rx="9" fill="#dce5ed" stroke="#bbc7d2" stroke-width="1.6"/>
+<text x="595" y="222" fill="#1c2e39" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="start">5 V USB wall charger</text>
+<text x="595" y="245" fill="#506370" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">Existing charger, if available</text>
+<line x1="640" y1="260" x2="640" y2="301" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="667" y1="260" x2="667" y2="301" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<text x="688" y="286" fill="#506370" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">USB-C</text>
+<rect x="578" y="301" width="291" height="177" rx="12" fill="#20383c" stroke="#182c30" stroke-width="1.6"/>
+<rect x="626" y="298" width="55" height="14" rx="3" fill="#c9d2d6" stroke="#8c9ba2" stroke-width="1.6"/>
+<circle cx="640" cy="301" r="3" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="667" cy="301" r="3" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<text x="600" y="339" fill="#fbfaf7" font-family="Arial, sans-serif" font-size="25" font-weight="700" text-anchor="start">XIAO ESP32S3</text>
+<text x="848" y="374" fill="#fbfaf7" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end">3V3</text>
+<text x="848" y="413" fill="#fbfaf7" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end">D2 / GPIO3</text>
+<text x="600" y="441" fill="#fbfaf7" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">Leave the 5V pad open.</text>
+<text x="758" y="465" fill="#fbfaf7" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">GND</text>
+<rect x="1000" y="301" width="305" height="177" rx="12" fill="#254b59" stroke="#20383c" stroke-width="1.6"/>
+<text x="1153" y="336" fill="#fbfaf7" font-family="Arial, sans-serif" font-size="23" font-weight="700" text-anchor="middle">RUNCCI-YUN</text>
+<rect x="1124" y="354" width="56" height="48" rx="4" fill="#202a2e" stroke="#697a7d" stroke-width="1.6"/>
+<text x="1018" y="374" fill="#fbfaf7" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">LV</text>
+<text x="1018" y="413" fill="#fbfaf7" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">LV1</text>
+<text x="1286" y="370" fill="#fbfaf7" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end">HV</text>
+<text x="1286" y="417" fill="#fbfaf7" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end">HV1</text>
+<text x="1153" y="439" fill="#fbfaf7" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle">Channels 2–4 left open</text>
+<text x="1052" y="465" fill="#fbfaf7" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">GND</text>
+<text x="1240" y="465" fill="#fbfaf7" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="middle">GND</text>
+<line x1="869" y1="368" x2="1000" y2="368" stroke="#976100" stroke-width="3" stroke-linecap="round"/>
+<line x1="869" y1="407" x2="1000" y2="407" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<polygon points="991,407 983,403 983,411" fill="#007594"/>
+<line x1="399" y1="543" x2="1240" y2="543" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="758" y1="478" x2="758" y2="543" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="758" cy="543" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<line x1="1052" y1="478" x2="1052" y2="543" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1052" cy="543" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<line x1="1240" y1="478" x2="1240" y2="543" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1240" cy="543" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="399" cy="543" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="869" cy="368" r="5" fill="#e3bc68" stroke="#e3bc68" stroke-width="1.7"/>
+<circle cx="869" cy="407" r="5" fill="#e3bc68" stroke="#e3bc68" stroke-width="1.7"/>
+<circle cx="1000" cy="368" r="5" fill="#e3bc68" stroke="#e3bc68" stroke-width="1.7"/>
+<circle cx="1000" cy="407" r="5" fill="#e3bc68" stroke="#e3bc68" stroke-width="1.7"/>
+<circle cx="758" cy="478" r="5" fill="#e3bc68" stroke="#e3bc68" stroke-width="1.7"/>
+<circle cx="1052" cy="478" r="5" fill="#e3bc68" stroke="#e3bc68" stroke-width="1.7"/>
+<circle cx="1240" cy="478" r="5" fill="#e3bc68" stroke="#e3bc68" stroke-width="1.7"/>
+<text x="783" y="503" fill="#506370" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Both GND pads share the return.</text>
+<text x="783" y="524" fill="#506370" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">Optional XIAO power: see full diagram.</text>
+<line x1="90" y1="713" x2="1442" y2="713" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1442" y1="713" x2="1442" y2="1153" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1442" y1="1153" x2="376" y2="1153" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="90" y1="713" x2="1442" y2="713" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1442" y1="713" x2="1442" y2="1153" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1442" y1="1153" x2="376" y2="1153" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="142" y1="967" x2="1372" y2="967" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="327" y1="1407" x2="1372" y2="1407" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="352" y1="967" x2="352" y2="1407" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="352" y1="967" x2="352" y2="1407" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="142" cy="967" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="352" cy="967" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="352" cy="1407" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<text x="1368" y="702" fill="#ba2e42" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end">F1 fused +5 V</text>
+<text x="1368" y="955" fill="#394650" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">Common GND return</text>
+<text x="1368" y="1142" fill="#ba2e42" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end">F1 fused +5 V</text>
+<text x="1368" y="1395" fill="#394650" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="end">Common GND return</text>
+<circle cx="90" cy="713" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<rect x="190" y="702" width="48" height="22" rx="3" fill="#fff0f1" stroke="#ba2e42" stroke-width="1.6"/>
+<line x1="190" y1="713" x2="238" y2="713" stroke="#ba2e42" stroke-width="1.8" stroke-linecap="round"/>
+<text x="214" y="694" fill="#ba2e42" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="middle">F1</text>
+<text x="156" y="748" fill="#ba2e42" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="start">2 A candidate</text>
+<circle cx="265" cy="713" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="273" cy="713" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="265" cy="967" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="273" cy="967" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="250" y="701" fill="#ba2e42" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">P1 +</text>
+<text x="250" y="954" fill="#394650" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">P1 −</text>
+<text x="1422" y="1044" fill="#ba2e42" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end">Same fused feed for both rows</text>
+<line x1="371" y1="713" x2="371" y2="730" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="371" y1="730" x2="253" y2="730" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="253" y1="730" x2="253" y2="830" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="371" y1="713" x2="371" y2="730" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="371" y1="730" x2="253" y2="730" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="253" y1="730" x2="253" y2="830" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="253" y1="855" x2="253" y2="967" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="236" y1="830" x2="270" y2="830" stroke="#ba2e42" stroke-width="3.6" stroke-linecap="round"/>
+<line x1="236" y1="855" x2="270" y2="855" stroke="#394650" stroke-width="3.6" stroke-linecap="round"/>
+<text x="277" y="860" fill="#394650" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">−</text>
+<circle cx="371" cy="713" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="253" cy="967" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<text x="167" y="825" fill="#ba2e42" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">C1  +</text>
+<text x="167" y="854" fill="#1c2e39" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">1000 µF</text>
+<text x="167" y="880" fill="#506370" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">10 V min.</text>
+<text x="167" y="906" fill="#506370" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="start">Near J01</text>
+<line x1="1305" y1="364" x2="1411" y2="364" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1411" y1="364" x2="1411" y2="713" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1305" y1="364" x2="1411" y2="364" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1411" y1="364" x2="1411" y2="713" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1411" cy="713" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<text x="1426" y="392" fill="#ba2e42" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">HV from F1</text>
+<line x1="1305" y1="411" x2="1362" y2="411" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1362" y1="411" x2="1362" y2="580" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1362" y1="580" x2="293" y2="580" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="293" y1="580" x2="293" y2="844" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="293" y1="844" x2="376" y2="844" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1305" y1="411" x2="1362" y2="411" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="1362" y1="411" x2="1362" y2="580" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="1362" y1="580" x2="293" y2="580" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="293" y1="580" x2="293" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="293" y1="844" x2="376" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1305" cy="364" r="5" fill="#e3bc68" stroke="#e3bc68" stroke-width="1.7"/>
+<circle cx="1305" cy="411" r="5" fill="#e3bc68" stroke="#e3bc68" stroke-width="1.7"/>
+<line x1="1240" y1="543" x2="1267" y2="543" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1267" y1="543" x2="1267" y2="599" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1267" y1="599" x2="316" y2="599" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="316" y1="599" x2="316" y2="868" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="316" y1="868" x2="340" y2="868" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="340" y1="868" x2="340" y2="967" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1240" y1="543" x2="1267" y2="543" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1267" y1="543" x2="1267" y2="599" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1267" y1="599" x2="316" y2="599" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="316" y1="599" x2="316" y2="868" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="316" y1="868" x2="340" y2="868" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="340" y1="868" x2="340" y2="967" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1240" cy="543" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="340" cy="967" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="293" cy="778" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="293" cy="786" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="316" cy="778" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="316" cy="786" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="259" y="789" fill="#007594" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">D0</text>
+<rect x="329" y="834" width="33" height="20" rx="4" fill="#ffeccd" stroke="#987346" stroke-width="1.6"/>
+<text x="345" y="827" fill="#1c2e39" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">R1</text>
+<text x="345" y="807" fill="#1c2e39" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">330 Ω</text>
+<polygon points="372,844 364,840 364,848" fill="#007594"/>
+<line x1="648" y1="844" x2="716" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<polygon points="711,844 703,840 703,848" fill="#007594"/>
+<line x1="660" y1="967" x2="660" y2="868" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="660" y1="868" x2="704" y2="868" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="704" y1="868" x2="704" y2="967" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="660" cy="967" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="704" cy="967" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<line x1="988" y1="844" x2="1056" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1051,844 1043,840 1043,848" fill="#007594"/>
+<line x1="1000" y1="967" x2="1000" y2="868" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1000" y1="868" x2="1044" y2="868" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1044" y1="868" x2="1044" y2="967" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1000" cy="967" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1044" cy="967" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<line x1="648" y1="1284" x2="716" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<polygon points="711,1284 703,1280 703,1288" fill="#007594"/>
+<line x1="660" y1="1407" x2="660" y2="1308" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="660" y1="1308" x2="704" y2="1308" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="704" y1="1308" x2="704" y2="1407" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="660" cy="1407" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="704" cy="1407" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<line x1="988" y1="1284" x2="1056" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<polygon points="1051,1284 1043,1280 1043,1288" fill="#007594"/>
+<line x1="1000" y1="1407" x2="1000" y2="1308" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1000" y1="1308" x2="1044" y2="1308" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1044" y1="1308" x2="1044" y2="1407" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1000" cy="1407" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1044" cy="1407" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<line x1="1328" y1="844" x2="1466" y2="844" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1466" y1="844" x2="1466" y2="994" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1466" y1="994" x2="293" y2="994" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="293" y1="994" x2="293" y2="1284" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="293" y1="1284" x2="376" y2="1284" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1328" y1="844" x2="1466" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="1466" y1="844" x2="1466" y2="994" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="1466" y1="994" x2="293" y2="994" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="293" y1="994" x2="293" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="293" y1="1284" x2="376" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="1372" y1="967" x2="1372" y2="868" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1372" y1="868" x2="1494" y2="868" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1494" y1="868" x2="1494" y2="1019" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1494" y1="1019" x2="316" y2="1019" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="316" y1="1019" x2="316" y2="1308" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="316" y1="1308" x2="340" y2="1308" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="340" y1="1308" x2="340" y2="1407" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1372" y1="967" x2="1372" y2="868" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1372" y1="868" x2="1494" y2="868" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1494" y1="868" x2="1494" y2="1019" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1494" y1="1019" x2="316" y2="1019" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="316" y1="1019" x2="316" y2="1308" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="316" y1="1308" x2="340" y2="1308" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="340" y1="1308" x2="340" y2="1407" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1372" cy="967" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="340" cy="1407" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<polygon points="625,994 633,990 633,998" fill="#007594"/>
+<polygon points="372,1284 364,1280 364,1288" fill="#007594"/>
+<text x="630" y="985" fill="#007594" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">House 06 OUT continues to House 15 IN</text>
+<line x1="1328" y1="1284" x2="1518" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="1372" y1="1407" x2="1372" y2="1308" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1372" y1="1308" x2="1518" y2="1308" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1372" cy="1407" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1420" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1428" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1420" cy="1308" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1428" cy="1308" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1518" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1518" cy="1308" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<polygon points="1508,1284 1500,1280 1500,1288" fill="#007594"/>
+<text x="1530" y="1268" fill="#007594" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="end">D1 → House 16</text>
+<text x="1530" y="1334" fill="#506370" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="end">Data + GND only</text>
+<g id="J01" aria-label="House 01, pixels 0 to 2">
+<rect x="376" y="755" width="272" height="177" rx="9" fill="#f1f3e9" stroke="#9aa98f" stroke-width="1.6"/>
+<text x="512.0" y="782" fill="#1c2e39" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">House 01  ·  J01</text>
+<line x1="409" y1="713" x2="409" y2="801" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="409" y1="801" x2="599" y2="801" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="409" y1="888" x2="409" y2="967" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="409" y1="888" x2="599" y2="888" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="409" cy="713" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="409" cy="801" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="409" cy="888" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="409" cy="967" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<text x="420" y="747" fill="#ba2e42" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">1  +5 V</text>
+<text x="420" y="950" fill="#394650" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">2  GND</text>
+<text x="385" y="834" fill="#007594" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">3</text>
+<text x="639" y="834" fill="#007594" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end">4</text>
+<circle cx="409" cy="751" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="409" cy="759" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="409" cy="928" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="409" cy="936" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<line x1="376" y1="844" x2="396" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="454" y1="844" x2="483" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="541" y1="844" x2="570" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="628" y1="844" x2="648" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<g id="pixel-00" aria-label="SK6812 pixel 0, Left">
+<line x1="425" y1="801" x2="425" y2="817" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="425" y1="871" x2="425" y2="888" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="425" cy="801" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="425" cy="888" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="396" y="817" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="425" cy="817" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="425" cy="871" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="396" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="454" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="393,844 385,840 385,848" fill="#007594"/>
+<text x="425" y="838" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Left</text>
+<text x="425" y="859" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#00</text>
+</g>
+<g id="pixel-01" aria-label="SK6812 pixel 1, Front">
+<line x1="512" y1="801" x2="512" y2="817" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="512" y1="871" x2="512" y2="888" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="512" cy="801" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="512" cy="888" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="483" y="817" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="512" cy="817" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="512" cy="871" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="483" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="541" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="480,844 472,840 472,848" fill="#007594"/>
+<text x="512" y="838" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Front</text>
+<text x="512" y="859" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#01</text>
+</g>
+<g id="pixel-02" aria-label="SK6812 pixel 2, Right">
+<line x1="599" y1="801" x2="599" y2="817" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="599" y1="871" x2="599" y2="888" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="599" cy="801" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="599" cy="888" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="570" y="817" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="599" cy="817" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="599" cy="871" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="570" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="628" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="567,844 559,840 559,848" fill="#007594"/>
+<text x="599" y="838" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Right</text>
+<text x="599" y="859" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#02</text>
+</g>
+<circle cx="372" cy="844" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="380" cy="844" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="644" cy="844" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="652" cy="844" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<text x="512.0" y="911" fill="#506370" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">3 × SK6812 RGBW</text>
+</g>
+<g id="J02" aria-label="House 02, pixels 3 to 5">
+<rect x="716" y="755" width="272" height="177" rx="9" fill="#f1f3e9" stroke="#9aa98f" stroke-width="1.6"/>
+<text x="852.0" y="782" fill="#1c2e39" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">House 02  ·  J02</text>
+<line x1="749" y1="713" x2="749" y2="801" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="749" y1="801" x2="939" y2="801" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="749" y1="888" x2="749" y2="967" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="749" y1="888" x2="939" y2="888" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="749" cy="713" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="749" cy="801" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="749" cy="888" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="749" cy="967" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<text x="760" y="747" fill="#ba2e42" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">1  +5 V</text>
+<text x="760" y="950" fill="#394650" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">2  GND</text>
+<text x="725" y="834" fill="#007594" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">3</text>
+<text x="979" y="834" fill="#007594" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end">4</text>
+<circle cx="749" cy="751" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="749" cy="759" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="749" cy="928" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="749" cy="936" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<line x1="716" y1="844" x2="736" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="794" y1="844" x2="823" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="881" y1="844" x2="910" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="968" y1="844" x2="988" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<g id="pixel-03" aria-label="SK6812 pixel 3, Left">
+<line x1="765" y1="801" x2="765" y2="817" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="765" y1="871" x2="765" y2="888" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="765" cy="801" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="765" cy="888" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="736" y="817" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="765" cy="817" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="765" cy="871" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="736" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="794" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="733,844 725,840 725,848" fill="#007594"/>
+<text x="765" y="838" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Left</text>
+<text x="765" y="859" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#03</text>
+</g>
+<g id="pixel-04" aria-label="SK6812 pixel 4, Front">
+<line x1="852" y1="801" x2="852" y2="817" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="852" y1="871" x2="852" y2="888" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="852" cy="801" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="852" cy="888" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="823" y="817" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="852" cy="817" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="852" cy="871" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="823" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="881" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="820,844 812,840 812,848" fill="#007594"/>
+<text x="852" y="838" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Front</text>
+<text x="852" y="859" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#04</text>
+</g>
+<g id="pixel-05" aria-label="SK6812 pixel 5, Right">
+<line x1="939" y1="801" x2="939" y2="817" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="939" y1="871" x2="939" y2="888" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="939" cy="801" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="939" cy="888" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="910" y="817" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="939" cy="817" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="939" cy="871" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="910" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="968" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="907,844 899,840 899,848" fill="#007594"/>
+<text x="939" y="838" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Right</text>
+<text x="939" y="859" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#05</text>
+</g>
+<circle cx="712" cy="844" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="720" cy="844" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="984" cy="844" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="992" cy="844" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<text x="852.0" y="911" fill="#506370" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">3 × SK6812 RGBW</text>
+</g>
+<g id="J06" aria-label="House 06, pixels 6 to 8">
+<rect x="1056" y="755" width="272" height="177" rx="9" fill="#f1f3e9" stroke="#9aa98f" stroke-width="1.6"/>
+<text x="1192.0" y="782" fill="#1c2e39" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">House 06  ·  J06</text>
+<line x1="1089" y1="713" x2="1089" y2="801" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1089" y1="801" x2="1279" y2="801" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1089" y1="888" x2="1089" y2="967" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1089" y1="888" x2="1279" y2="888" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1089" cy="713" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1089" cy="801" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1089" cy="888" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1089" cy="967" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<text x="1100" y="747" fill="#ba2e42" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">1  +5 V</text>
+<text x="1100" y="950" fill="#394650" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">2  GND</text>
+<text x="1065" y="834" fill="#007594" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">3</text>
+<text x="1319" y="834" fill="#007594" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end">4</text>
+<circle cx="1089" cy="751" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1089" cy="759" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1089" cy="928" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1089" cy="936" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<line x1="1056" y1="844" x2="1076" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="1134" y1="844" x2="1163" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="1221" y1="844" x2="1250" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="1308" y1="844" x2="1328" y2="844" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<g id="pixel-06" aria-label="SK6812 pixel 6, Left">
+<line x1="1105" y1="801" x2="1105" y2="817" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1105" y1="871" x2="1105" y2="888" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1105" cy="801" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1105" cy="888" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="1076" y="817" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="1105" cy="817" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1105" cy="871" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1076" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1134" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="1073,844 1065,840 1065,848" fill="#007594"/>
+<text x="1105" y="838" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Left</text>
+<text x="1105" y="859" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#06</text>
+</g>
+<g id="pixel-07" aria-label="SK6812 pixel 7, Front">
+<line x1="1192" y1="801" x2="1192" y2="817" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1192" y1="871" x2="1192" y2="888" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1192" cy="801" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1192" cy="888" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="1163" y="817" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="1192" cy="817" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1192" cy="871" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1163" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1221" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="1160,844 1152,840 1152,848" fill="#007594"/>
+<text x="1192" y="838" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Front</text>
+<text x="1192" y="859" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#07</text>
+</g>
+<g id="pixel-08" aria-label="SK6812 pixel 8, Right">
+<line x1="1279" y1="801" x2="1279" y2="817" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1279" y1="871" x2="1279" y2="888" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1279" cy="801" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1279" cy="888" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="1250" y="817" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="1279" cy="817" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1279" cy="871" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1250" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1308" cy="844" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="1247,844 1239,840 1239,848" fill="#007594"/>
+<text x="1279" y="838" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Right</text>
+<text x="1279" y="859" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#08</text>
+</g>
+<circle cx="1052" cy="844" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1060" cy="844" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1324" cy="844" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1332" cy="844" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<text x="1192.0" y="911" fill="#506370" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">3 × SK6812 RGBW</text>
+</g>
+<g id="J15" aria-label="House 15, pixels 9 to 11">
+<rect x="376" y="1195" width="272" height="177" rx="9" fill="#f1f3e9" stroke="#9aa98f" stroke-width="1.6"/>
+<text x="512.0" y="1222" fill="#1c2e39" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">House 15  ·  J15</text>
+<line x1="409" y1="1153" x2="409" y2="1241" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="409" y1="1241" x2="599" y2="1241" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="409" y1="1328" x2="409" y2="1407" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="409" y1="1328" x2="599" y2="1328" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="409" cy="1153" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="409" cy="1241" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="409" cy="1328" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="409" cy="1407" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<text x="420" y="1187" fill="#ba2e42" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">1  +5 V</text>
+<text x="420" y="1390" fill="#394650" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">2  GND</text>
+<text x="385" y="1274" fill="#007594" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">3</text>
+<text x="639" y="1274" fill="#007594" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end">4</text>
+<circle cx="409" cy="1191" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="409" cy="1199" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="409" cy="1368" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="409" cy="1376" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<line x1="376" y1="1284" x2="396" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="454" y1="1284" x2="483" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="541" y1="1284" x2="570" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="628" y1="1284" x2="648" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<g id="pixel-09" aria-label="SK6812 pixel 9, Left">
+<line x1="425" y1="1241" x2="425" y2="1257" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="425" y1="1311" x2="425" y2="1328" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="425" cy="1241" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="425" cy="1328" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="396" y="1257" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="425" cy="1257" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="425" cy="1311" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="396" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="454" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="393,1284 385,1280 385,1288" fill="#007594"/>
+<text x="425" y="1278" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Left</text>
+<text x="425" y="1299" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#09</text>
+</g>
+<g id="pixel-10" aria-label="SK6812 pixel 10, Front">
+<line x1="512" y1="1241" x2="512" y2="1257" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="512" y1="1311" x2="512" y2="1328" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="512" cy="1241" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="512" cy="1328" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="483" y="1257" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="512" cy="1257" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="512" cy="1311" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="483" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="541" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="480,1284 472,1280 472,1288" fill="#007594"/>
+<text x="512" y="1278" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Front</text>
+<text x="512" y="1299" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#10</text>
+</g>
+<g id="pixel-11" aria-label="SK6812 pixel 11, Right">
+<line x1="599" y1="1241" x2="599" y2="1257" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="599" y1="1311" x2="599" y2="1328" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="599" cy="1241" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="599" cy="1328" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="570" y="1257" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="599" cy="1257" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="599" cy="1311" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="570" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="628" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="567,1284 559,1280 559,1288" fill="#007594"/>
+<text x="599" y="1278" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Right</text>
+<text x="599" y="1299" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#11</text>
+</g>
+<circle cx="372" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="380" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="644" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="652" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<text x="512.0" y="1351" fill="#506370" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">3 × SK6812 RGBW</text>
+</g>
+<g id="J14" aria-label="House 14, pixels 12 to 14">
+<rect x="716" y="1195" width="272" height="177" rx="9" fill="#f1f3e9" stroke="#9aa98f" stroke-width="1.6"/>
+<text x="852.0" y="1222" fill="#1c2e39" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">House 14  ·  J14</text>
+<line x1="749" y1="1153" x2="749" y2="1241" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="749" y1="1241" x2="939" y2="1241" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="749" y1="1328" x2="749" y2="1407" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="749" y1="1328" x2="939" y2="1328" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="749" cy="1153" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="749" cy="1241" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="749" cy="1328" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="749" cy="1407" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<text x="760" y="1187" fill="#ba2e42" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">1  +5 V</text>
+<text x="760" y="1390" fill="#394650" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">2  GND</text>
+<text x="725" y="1274" fill="#007594" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">3</text>
+<text x="979" y="1274" fill="#007594" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end">4</text>
+<circle cx="749" cy="1191" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="749" cy="1199" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="749" cy="1368" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="749" cy="1376" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<line x1="716" y1="1284" x2="736" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="794" y1="1284" x2="823" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="881" y1="1284" x2="910" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="968" y1="1284" x2="988" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<g id="pixel-12" aria-label="SK6812 pixel 12, Left">
+<line x1="765" y1="1241" x2="765" y2="1257" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="765" y1="1311" x2="765" y2="1328" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="765" cy="1241" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="765" cy="1328" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="736" y="1257" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="765" cy="1257" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="765" cy="1311" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="736" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="794" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="733,1284 725,1280 725,1288" fill="#007594"/>
+<text x="765" y="1278" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Left</text>
+<text x="765" y="1299" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#12</text>
+</g>
+<g id="pixel-13" aria-label="SK6812 pixel 13, Front">
+<line x1="852" y1="1241" x2="852" y2="1257" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="852" y1="1311" x2="852" y2="1328" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="852" cy="1241" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="852" cy="1328" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="823" y="1257" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="852" cy="1257" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="852" cy="1311" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="823" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="881" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="820,1284 812,1280 812,1288" fill="#007594"/>
+<text x="852" y="1278" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Front</text>
+<text x="852" y="1299" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#13</text>
+</g>
+<g id="pixel-14" aria-label="SK6812 pixel 14, Right">
+<line x1="939" y1="1241" x2="939" y2="1257" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="939" y1="1311" x2="939" y2="1328" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="939" cy="1241" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="939" cy="1328" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="910" y="1257" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="939" cy="1257" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="939" cy="1311" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="910" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="968" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="907,1284 899,1280 899,1288" fill="#007594"/>
+<text x="939" y="1278" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Right</text>
+<text x="939" y="1299" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#14</text>
+</g>
+<circle cx="712" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="720" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="984" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="992" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<text x="852.0" y="1351" fill="#506370" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">3 × SK6812 RGBW</text>
+</g>
+<g id="J13" aria-label="House 13, pixels 15 to 17">
+<rect x="1056" y="1195" width="272" height="177" rx="9" fill="#f1f3e9" stroke="#9aa98f" stroke-width="1.6"/>
+<text x="1192.0" y="1222" fill="#1c2e39" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="middle">House 13  ·  J13</text>
+<line x1="1089" y1="1153" x2="1089" y2="1241" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1089" y1="1241" x2="1279" y2="1241" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1089" y1="1328" x2="1089" y2="1407" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1089" y1="1328" x2="1279" y2="1328" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1089" cy="1153" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1089" cy="1241" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1089" cy="1328" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1089" cy="1407" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<text x="1100" y="1187" fill="#ba2e42" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">1  +5 V</text>
+<text x="1100" y="1390" fill="#394650" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">2  GND</text>
+<text x="1065" y="1274" fill="#007594" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">3</text>
+<text x="1319" y="1274" fill="#007594" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="end">4</text>
+<circle cx="1089" cy="1191" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1089" cy="1199" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1089" cy="1368" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1089" cy="1376" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<line x1="1056" y1="1284" x2="1076" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="1134" y1="1284" x2="1163" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="1221" y1="1284" x2="1250" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<line x1="1308" y1="1284" x2="1328" y2="1284" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<g id="pixel-15" aria-label="SK6812 pixel 15, Left">
+<line x1="1105" y1="1241" x2="1105" y2="1257" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1105" y1="1311" x2="1105" y2="1328" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1105" cy="1241" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1105" cy="1328" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="1076" y="1257" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="1105" cy="1257" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1105" cy="1311" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1076" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1134" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="1073,1284 1065,1280 1065,1288" fill="#007594"/>
+<text x="1105" y="1278" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Left</text>
+<text x="1105" y="1299" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#15</text>
+</g>
+<g id="pixel-16" aria-label="SK6812 pixel 16, Front">
+<line x1="1192" y1="1241" x2="1192" y2="1257" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1192" y1="1311" x2="1192" y2="1328" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1192" cy="1241" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1192" cy="1328" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="1163" y="1257" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="1192" cy="1257" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1192" cy="1311" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1163" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1221" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="1160,1284 1152,1280 1152,1288" fill="#007594"/>
+<text x="1192" y="1278" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Front</text>
+<text x="1192" y="1299" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#16</text>
+</g>
+<g id="pixel-17" aria-label="SK6812 pixel 17, Right">
+<line x1="1279" y1="1241" x2="1279" y2="1257" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1279" y1="1311" x2="1279" y2="1328" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1279" cy="1241" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1279" cy="1328" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="1250" y="1257" width="58" height="54" rx="5" fill="#303b37" stroke="#bb9e56" stroke-width="1.6"/>
+<circle cx="1279" cy="1257" r="2.4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1279" cy="1311" r="2.4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1250" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1308" cy="1284" r="2.5" fill="#007594" stroke="#007594" stroke-width="1.7"/>
+<polygon points="1247,1284 1239,1280 1239,1288" fill="#007594"/>
+<text x="1279" y="1278" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">Right</text>
+<text x="1279" y="1299" fill="#fff5d8" font-family="Arial, sans-serif" font-size="14" font-weight="400" text-anchor="middle">#17</text>
+</g>
+<circle cx="1052" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1060" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1324" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<circle cx="1332" cy="1284" r="3" fill="#ffffff" stroke="#007594" stroke-width="1.7"/>
+<text x="1192.0" y="1351" fill="#506370" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">3 × SK6812 RGBW</text>
+</g>
+<rect x="36" y="1446" width="1508" height="78" rx="11" fill="#f1efe9" stroke="#d8d5cc" stroke-width="1.6"/>
+<text x="57" y="1477" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">Each tray has one keyed plug</text>
+<text x="57" y="1504" fill="#1c2e39" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">1 +5 V   ·   2 GND   ·   3 DIN   ·   4 DOUT</text>
+<text x="546" y="1477" fill="#1c2e39" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">IN hole carries pins 1–3. OUT hole carries pin 4.</text>
+<text x="546" y="1504" fill="#506370" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">The other clusters get their own fused +5 V feeds.</text>
+<text x="1110" y="1477" fill="#1c2e39" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">When testing West on its own, leave D1 unmated.</text>
+<text x="1110" y="1504" fill="#506370" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Switch off power before plugging or unplugging trays.</text>
+</svg>

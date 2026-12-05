@@ -1,0 +1,247 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="990" viewBox="0 0 1400 990" role="img" aria-labelledby="title desc">
+<title id="title">Advent village service bay and power rails</title>
+<desc id="desc">One main fuse and four separately fused branches connect the service bay to the front and rear rails of each cluster. The lower circuit shows the temporary current-limited bench hookup for a single tray.</desc>
+<rect x="0" y="0" width="1400" height="990" rx="0" fill="#f5f8f8" stroke="none" stroke-width="1.6"/>
+<text x="36" y="55" fill="#1c2e39" font-family="Arial, sans-serif" font-size="39" font-weight="700" text-anchor="start">Service bay → cluster power rails</text>
+<text x="38" y="89" fill="#506370" font-family="Arial, sans-serif" font-size="21" font-weight="400" text-anchor="start">Lay the four cluster feeds now. Add house taps as the trays are ready.</text>
+<line x1="878" y1="51" x2="910" y2="51" stroke="#ba2e42" stroke-width="3.5" stroke-linecap="round"/>
+<text x="920" y="57" fill="#ba2e42" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">+5 V</text>
+<line x1="998" y1="51" x2="1030" y2="51" stroke="#394650" stroke-width="3.5" stroke-linecap="round"/>
+<text x="1040" y="57" fill="#394650" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">GND</text>
+<line x1="1110" y1="51" x2="1142" y2="51" stroke="#007594" stroke-width="3.5" stroke-linecap="round"/>
+<text x="1152" y="57" fill="#007594" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">Data</text>
+<line x1="1210" y1="51" x2="1242" y2="51" stroke="#976100" stroke-width="3.5" stroke-linecap="round"/>
+<text x="1252" y="57" fill="#976100" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">3.3 V</text>
+<rect x="36" y="114" width="1328" height="526" rx="12" fill="#ffffff" stroke="#bdd0d5" stroke-width="1.6"/>
+<text x="60" y="147" fill="#1c2e39" font-family="Arial, sans-serif" font-size="28" font-weight="700" text-anchor="start">Permanent base power harness</text>
+<rect x="63" y="167" width="253" height="66" rx="9" fill="#eef4f5" stroke="#b6c8d0" stroke-width="1.6"/>
+<text x="80" y="191" fill="#1c2e39" font-family="Arial, sans-serif" font-size="21" font-weight="700" text-anchor="start">J0 · 5 V DC inlet</text>
+<text x="152" y="219" fill="#ba2e42" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Centre +</text>
+<text x="255" y="219" fill="#394650" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">Sleeve −</text>
+<line x1="152" y1="233" x2="152" y2="280" stroke="#ba2e42" stroke-width="4" stroke-linecap="round"/>
+<line x1="152" y1="280" x2="1184" y2="280" stroke="#ba2e42" stroke-width="4" stroke-linecap="round"/>
+<line x1="255" y1="233" x2="255" y2="316" stroke="#ffffff" stroke-width="11" stroke-linecap="round"/>
+<line x1="255" y1="233" x2="255" y2="316" stroke="#394650" stroke-width="4" stroke-linecap="round"/>
+<line x1="219" y1="316" x2="1208" y2="316" stroke="#394650" stroke-width="4" stroke-linecap="round"/>
+<circle cx="255" cy="316" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="152" cy="233" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="255" cy="233" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="143" y="244" width="18" height="24" rx="3" fill="#fff0f1" stroke="#ba2e42" stroke-width="1.6"/>
+<line x1="152" y1="244" x2="152" y2="268" stroke="#ba2e42" stroke-width="1.6" stroke-linecap="round"/>
+<text x="130" y="262" fill="#ba2e42" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="end">F0</text>
+<text x="370" y="180" fill="#1c2e39" font-family="Arial, sans-serif" font-size="22" font-weight="700" text-anchor="start">Build with power off</text>
+<text x="370" y="210" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">J0 centre → F0 → +5 V block. J0 sleeve → common GND block.</text>
+<text x="370" y="239" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="400" text-anchor="start">Run one +5 V / GND pair from each P connector. Split it into the front and rear rails.</text>
+<text x="370" y="263" fill="#506370" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">Y is measured from the front of the base. Open circles show the loose rail ends.</text>
+<text x="1220" y="286" fill="#ba2e42" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">+5 V block</text>
+<text x="1220" y="322" fill="#394650" font-family="Arial, sans-serif" font-size="17" font-weight="700" text-anchor="start">GND block</text>
+<rect x="56" y="408" width="300" height="199" rx="10" fill="#ffffff" stroke="#bdd0d5" stroke-width="1.6"/>
+<text x="73" y="440" fill="#1c2e39" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">West</text>
+<line x1="195" y1="280" x2="195" y2="470" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="195" y1="470" x2="114" y2="470" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="114" y1="470" x2="114" y2="535" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="195" y1="280" x2="195" y2="470" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="195" y1="470" x2="114" y2="470" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="114" y1="470" x2="114" y2="535" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="195" y1="470" x2="280" y2="470" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="280" y1="470" x2="280" y2="535" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="219" y1="316" x2="219" y2="497" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="219" y1="497" x2="298" y2="497" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="298" y1="497" x2="298" y2="535" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="219" y1="316" x2="219" y2="497" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="219" y1="497" x2="298" y2="497" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="298" y1="497" x2="298" y2="535" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="219" y1="497" x2="132" y2="497" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="132" y1="497" x2="132" y2="535" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="195" cy="280" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="219" cy="316" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="195" cy="470" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="219" cy="497" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="185" y="340" width="20" height="31" rx="3" fill="#fff0f1" stroke="#ba2e42" stroke-width="1.6"/>
+<line x1="195" y1="340" x2="195" y2="371" stroke="#ba2e42" stroke-width="1.7" stroke-linecap="round"/>
+<text x="176" y="361" fill="#ba2e42" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="end">F1</text>
+<circle cx="195" cy="391" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="195" cy="399" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="219" cy="391" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="219" cy="399" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="237" y="401" fill="#1c2e39" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">P1</text>
+<circle cx="114" cy="535" r="4" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="132" cy="535" r="4" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="123" y="562" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Front rail</text>
+<text x="123" y="587" fill="#506370" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle">Y = 114 mm</text>
+<circle cx="280" cy="535" r="4" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="298" cy="535" r="4" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="289" y="562" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Rear rail</text>
+<text x="289" y="587" fill="#506370" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle">Y = 206 mm</text>
+<rect x="384" y="408" width="300" height="199" rx="10" fill="#ffffff" stroke="#bdd0d5" stroke-width="1.6"/>
+<text x="401" y="440" fill="#1c2e39" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Centre-west</text>
+<line x1="523" y1="280" x2="523" y2="470" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="523" y1="470" x2="442" y2="470" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="442" y1="470" x2="442" y2="535" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="523" y1="280" x2="523" y2="470" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="523" y1="470" x2="442" y2="470" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="442" y1="470" x2="442" y2="535" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="523" y1="470" x2="608" y2="470" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="608" y1="470" x2="608" y2="535" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="547" y1="316" x2="547" y2="497" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="547" y1="497" x2="626" y2="497" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="626" y1="497" x2="626" y2="535" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="547" y1="316" x2="547" y2="497" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="547" y1="497" x2="626" y2="497" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="626" y1="497" x2="626" y2="535" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="547" y1="497" x2="460" y2="497" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="460" y1="497" x2="460" y2="535" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="523" cy="280" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="547" cy="316" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="523" cy="470" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="547" cy="497" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="513" y="340" width="20" height="31" rx="3" fill="#fff0f1" stroke="#ba2e42" stroke-width="1.6"/>
+<line x1="523" y1="340" x2="523" y2="371" stroke="#ba2e42" stroke-width="1.7" stroke-linecap="round"/>
+<text x="504" y="361" fill="#ba2e42" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="end">F2</text>
+<circle cx="523" cy="391" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="523" cy="399" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="547" cy="391" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="547" cy="399" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="565" y="401" fill="#1c2e39" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">P2</text>
+<circle cx="442" cy="535" r="4" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="460" cy="535" r="4" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="451" y="562" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Front rail</text>
+<text x="451" y="587" fill="#506370" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle">Y = 114 mm</text>
+<circle cx="608" cy="535" r="4" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="626" cy="535" r="4" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="617" y="562" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Rear rail</text>
+<text x="617" y="587" fill="#506370" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle">Y = 206 mm</text>
+<rect x="712" y="408" width="300" height="199" rx="10" fill="#ffffff" stroke="#bdd0d5" stroke-width="1.6"/>
+<text x="729" y="440" fill="#1c2e39" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">Centre-east</text>
+<line x1="851" y1="280" x2="851" y2="470" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="851" y1="470" x2="770" y2="470" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="770" y1="470" x2="770" y2="535" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="851" y1="280" x2="851" y2="470" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="851" y1="470" x2="770" y2="470" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="770" y1="470" x2="770" y2="535" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="851" y1="470" x2="936" y2="470" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="936" y1="470" x2="936" y2="535" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="875" y1="316" x2="875" y2="497" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="875" y1="497" x2="954" y2="497" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="954" y1="497" x2="954" y2="535" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="875" y1="316" x2="875" y2="497" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="875" y1="497" x2="954" y2="497" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="954" y1="497" x2="954" y2="535" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="875" y1="497" x2="788" y2="497" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="788" y1="497" x2="788" y2="535" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="851" cy="280" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="875" cy="316" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="851" cy="470" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="875" cy="497" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="841" y="340" width="20" height="31" rx="3" fill="#fff0f1" stroke="#ba2e42" stroke-width="1.6"/>
+<line x1="851" y1="340" x2="851" y2="371" stroke="#ba2e42" stroke-width="1.7" stroke-linecap="round"/>
+<text x="832" y="361" fill="#ba2e42" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="end">F3</text>
+<circle cx="851" cy="391" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="851" cy="399" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="875" cy="391" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="875" cy="399" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="893" y="401" fill="#1c2e39" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">P3</text>
+<circle cx="770" cy="535" r="4" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="788" cy="535" r="4" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="779" y="562" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Front rail</text>
+<text x="779" y="587" fill="#506370" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle">Y = 114 mm</text>
+<circle cx="936" cy="535" r="4" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="954" cy="535" r="4" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="945" y="562" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Rear rail</text>
+<text x="945" y="587" fill="#506370" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle">Y = 206 mm</text>
+<rect x="1040" y="408" width="300" height="199" rx="10" fill="#ffffff" stroke="#bdd0d5" stroke-width="1.6"/>
+<text x="1057" y="440" fill="#1c2e39" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">East</text>
+<line x1="1179" y1="280" x2="1179" y2="470" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1179" y1="470" x2="1098" y2="470" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1098" y1="470" x2="1098" y2="535" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1179" y1="280" x2="1179" y2="470" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1179" y1="470" x2="1098" y2="470" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1098" y1="470" x2="1098" y2="535" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1179" y1="470" x2="1264" y2="470" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1264" y1="470" x2="1264" y2="535" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1203" y1="316" x2="1203" y2="497" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1203" y1="497" x2="1282" y2="497" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1282" y1="497" x2="1282" y2="535" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+<line x1="1203" y1="316" x2="1203" y2="497" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1203" y1="497" x2="1282" y2="497" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1282" y1="497" x2="1282" y2="535" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1203" y1="497" x2="1116" y2="497" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1116" y1="497" x2="1116" y2="535" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1179" cy="280" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1203" cy="316" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1179" cy="470" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1203" cy="497" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="1169" y="340" width="20" height="31" rx="3" fill="#fff0f1" stroke="#ba2e42" stroke-width="1.6"/>
+<line x1="1179" y1="340" x2="1179" y2="371" stroke="#ba2e42" stroke-width="1.7" stroke-linecap="round"/>
+<text x="1160" y="361" fill="#ba2e42" font-family="Arial, sans-serif" font-size="20" font-weight="700" text-anchor="end">F4</text>
+<circle cx="1179" cy="391" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1179" cy="399" r="3" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1203" cy="391" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<circle cx="1203" cy="399" r="3" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="1221" y="401" fill="#1c2e39" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">P4</text>
+<circle cx="1098" cy="535" r="4" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1116" cy="535" r="4" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="1107" y="562" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Front rail</text>
+<text x="1107" y="587" fill="#506370" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle">Y = 114 mm</text>
+<circle cx="1264" cy="535" r="4" fill="#ffffff" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1282" cy="535" r="4" fill="#ffffff" stroke="#394650" stroke-width="1.7"/>
+<text x="1273" y="562" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Rear rail</text>
+<text x="1273" y="587" fill="#506370" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="middle">Y = 206 mm</text>
+<text x="60" y="628" fill="#506370" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">Insulate each loose conductor separately. Label both ends. Keep the unfinished base disconnected.</text>
+<rect x="36" y="658" width="1328" height="292" rx="12" fill="#ffffff" stroke="#bdd0d5" stroke-width="1.6"/>
+<text x="60" y="692" fill="#1c2e39" font-family="Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start">Dec 1 · use the tested bench hookup for one tray</text>
+<rect x="62" y="751" width="221" height="83" rx="9" fill="#eef4f5" stroke="#b6c8d0" stroke-width="1.6"/>
+<text x="78" y="784" fill="#1c2e39" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">5.00 V bench supply</text>
+<text x="78" y="810" fill="#506370" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">Current limit engaged</text>
+<line x1="283" y1="771" x2="305" y2="771" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="305" y1="771" x2="305" y2="737" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="305" y1="737" x2="1301" y2="737" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="283" y1="813" x2="318" y2="813" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="318" y1="813" x2="318" y2="870" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="318" y1="870" x2="1301" y2="870" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="283" cy="771" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="283" cy="813" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<text x="325" y="728" fill="#ba2e42" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">+5 V</text>
+<text x="326" y="895" fill="#394650" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">Common GND</text>
+<rect x="387" y="765" width="193" height="69" rx="9" fill="#eef4f5" stroke="#b6c8d0" stroke-width="1.6"/>
+<text x="403" y="789" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="start">XIAO ESP32S3</text>
+<text x="403" y="815" fill="#506370" font-family="Arial, sans-serif" font-size="16" font-weight="400" text-anchor="start">USB-C power</text>
+<text x="484" y="851" fill="#394650" font-family="Arial, sans-serif" font-size="13" font-weight="400" text-anchor="start">GND</text>
+<line x1="580" y1="783" x2="668" y2="783" stroke="#976100" stroke-width="3" stroke-linecap="round"/>
+<line x1="580" y1="819" x2="668" y2="819" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<text x="624" y="775" fill="#976100" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">3V3</text>
+<text x="624" y="811" fill="#007594" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="middle">D2</text>
+<line x1="484" y1="834" x2="484" y2="870" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="484" cy="870" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<rect x="668" y="765" width="212" height="69" rx="9" fill="#eef4f5" stroke="#b6c8d0" stroke-width="1.6"/>
+<text x="774" y="793" fill="#1c2e39" font-family="Arial, sans-serif" font-size="18" font-weight="700" text-anchor="middle">Level shifter</text>
+<text x="684" y="784" fill="#976100" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">LV</text>
+<text x="684" y="817" fill="#007594" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">LV1</text>
+<text x="865" y="815" fill="#007594" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="end">HV1</text>
+<text x="786" y="755" fill="#ba2e42" font-family="Arial, sans-serif" font-size="14" font-weight="700" text-anchor="start">HV</text>
+<line x1="774" y1="737" x2="774" y2="765" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<circle cx="774" cy="737" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<line x1="726" y1="834" x2="726" y2="870" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="726" cy="870" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<line x1="822" y1="834" x2="822" y2="870" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="822" cy="870" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<line x1="880" y1="819" x2="1090" y2="819" stroke="#007594" stroke-width="3" stroke-linecap="round"/>
+<rect x="968" y="809" width="46" height="20" rx="4" fill="#fff2d6" stroke="#94764c" stroke-width="1.6"/>
+<text x="991" y="798" fill="#007594" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="middle">330 Ω</text>
+<polygon points="1084,819 1076,815 1076,823" fill="#007594"/>
+<rect x="1090" y="763" width="174" height="77" rx="9" fill="#eef4f5" stroke="#b6c8d0" stroke-width="1.6"/>
+<text x="1103" y="787" fill="#1c2e39" font-family="Arial, sans-serif" font-size="19" font-weight="700" text-anchor="start">House 09 tray</text>
+<text x="1103" y="822" fill="#007594" font-family="Arial, sans-serif" font-size="15" font-weight="700" text-anchor="start">DIN</text>
+<line x1="1119" y1="737" x2="1119" y2="763" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1176" y1="840" x2="1176" y2="870" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<circle cx="1119" cy="737" r="4" fill="#ba2e42" stroke="#ba2e42" stroke-width="1.7"/>
+<circle cx="1176" cy="870" r="4" fill="#394650" stroke="#394650" stroke-width="1.7"/>
+<line x1="1301" y1="737" x2="1301" y2="799" stroke="#ba2e42" stroke-width="3" stroke-linecap="round"/>
+<line x1="1301" y1="815" x2="1301" y2="870" stroke="#394650" stroke-width="3" stroke-linecap="round"/>
+<line x1="1286" y1="799" x2="1316" y2="799" stroke="#ba2e42" stroke-width="3.5" stroke-linecap="round"/>
+<line x1="1286" y1="815" x2="1316" y2="815" stroke="#394650" stroke-width="3.5" stroke-linecap="round"/>
+<text x="1322" y="799" fill="#ba2e42" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">+</text>
+<text x="1322" y="824" fill="#394650" font-family="Arial, sans-serif" font-size="16" font-weight="700" text-anchor="start">−</text>
+<text x="1301" y="892" fill="#506370" font-family="Arial, sans-serif" font-size="15" font-weight="400" text-anchor="middle">1000 µF</text>
+<text x="60" y="928" fill="#506370" font-family="Arial, sans-serif" font-size="17" font-weight="400" text-anchor="start">Keep tray OUT insulated. Switch off before swapping in House 19. The existing firmware drives three pixels.</text>
+</svg>

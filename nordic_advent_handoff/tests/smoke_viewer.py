@@ -1,7 +1,8 @@
-"""Optional live transport check: start `python -m study --view` first."""
+"""Live transport check: start `python -m study --view` first."""
 import asyncio
-import json
 from collections import Counter
+import json
+import os
 from urllib.request import urlopen
 
 import compas_pb
@@ -9,55 +10,89 @@ from websockets.asyncio.client import connect
 
 
 def decode(frame):
-    if frame[:1] != b"\x00": return [compas_pb.pb_load_bts(frame)]
-    messages=[]; offset=1
-    while offset<len(frame):
-        size=int.from_bytes(frame[offset:offset+4],"little"); offset+=4
-        messages.append(compas_pb.pb_load_bts(frame[offset:offset+size])); offset+=size
+    if frame[:1] != b"\x00":
+        return [compas_pb.pb_load_bts(frame)]
+    messages = []
+    offset = 1
+    while offset < len(frame):
+        size = int.from_bytes(frame[offset:offset+4], "little")
+        offset += 4
+        messages.append(compas_pb.pb_load_bts(frame[offset:offset+size]))
+        offset += size
     return messages
 
 
-async def receive(ws):
-    messages=decode(await asyncio.wait_for(ws.recv(),5))
-    while True:
-        try: messages.extend(decode(await asyncio.wait_for(ws.recv(),.2)))
-        except asyncio.TimeoutError: return messages
+async def receive(ws, *, duration=.3):
+    messages = []
+    loop = asyncio.get_running_loop()
+    deadline = loop.time() + duration
+    while loop.time() < deadline:
+        try:
+            messages.extend(decode(await asyncio.wait_for(ws.recv(),deadline-loop.time())))
+        except asyncio.TimeoutError:
+            break
+    return [m for m in messages if isinstance(m,dict)]
 
 
 async def main():
-    with urlopen("http://127.0.0.1:9001/scene-generation",timeout=5) as response:
+    address=f"127.0.0.1:{int(os.environ.get('ADVENT_VIEWER_PORT', '9001'))}"
+    with urlopen(f"http://{address}/scene-generation",timeout=5) as response:
         generation=response.read()
         assert len(generation)==32
         assert response.headers["Cache-Control"]=="no-store"
-    with urlopen("http://127.0.0.1:9001",timeout=5) as response:
-        assert response.status==200
+    with urlopen(f"http://{address}",timeout=5) as response:
         html=response.read()
         assert b'<meta name="village-scene" content="'+generation+b'">' in html
         assert b'<script defer src="/reload-scene.js"></script>' in html
-    async with connect("ws://127.0.0.1:9001/ws?workspace=main") as ws:
-        messages=await receive(ws)
-        ui=[m for m in messages if isinstance(m,dict) and m.get("dispatch")=="ui"]
-        assert len(ui)==11,ui
-        assert any(m.get("text")=="Render in Blender" for m in ui)
-        slider=next(m for m in ui if m.get("type")=="slider")
+    async with connect(f"ws://{address}/ws?workspace=main",max_size=4*1024*1024) as ws:
+        messages=await receive(ws,duration=2)
+        ui=[m for m in messages if m.get("dispatch")=="ui"]
+        buttons={m["text"]:m["guid"] for m in ui if m.get("type")=="button"}
+        assert len(ui)==15 and {"Live calendar","Base underside"}<=buttons.keys(),ui
+        assert not set(buttons).intersection({"Street","Terraces","Clusters"})
+        slider=next(m["guid"] for m in ui if m.get("type")=="slider")
+
+        async def press(label):
+            await ws.send(json.dumps({"dispatch":"ui_callback","action":buttons[label]}))
+
+        async def select(day):
+            await ws.send(json.dumps({"dispatch":"ui_callback","action":slider,"value":day}))
+            return await receive(ws)
+
+        def levels(messages):
+            return [m.get("emissive_intensity",0) for m in messages if m.get("dispatch")=="material"]
+
         for day in (0,1,12,24):
-            await ws.send(json.dumps({"dispatch":"ui_callback","action":slider["guid"],"value":day}))
-            changed=await receive(ws)
-            materials=[m for m in changed if isinstance(m,dict) and m.get("dispatch")=="material"]
-            counts=Counter(m.get("emissive_intensity",0) for m in materials)
-            expected=Counter({0.0:(24-day)*5})
-            if day: expected.update({.25:(day-1)*5,1.0:5})
-            assert counts==+expected,(day,counts,expected)
-        for name in ("Street","Terraces","Clusters"):
-            button=next(m for m in ui if m.get("text")==name)
-            await ws.send(json.dumps({"dispatch":"ui_callback","action":button["guid"]}))
-            changed=await receive(ws)
-            visibility=[m for m in changed if isinstance(m,dict) and m.get("type")=="set_visibility"]
-            assert len(visibility)>268,len(visibility)
-            assert sum(bool(m["visible"]) for m in visibility)==(len(visibility)-192 if name=="Clusters" else 96)
-        await ws.send(json.dumps({"dispatch":"ui_callback","action":slider["guid"],"value":12}))
+            counts=Counter(level==0 for level in levels(await select(day)))
+            assert counts[True]==(24-day)*3 and counts[False]==day*3,counts
+        await press("Explode houses")
+        exploded=await receive(ws)
+        assert sum(m.get("type")=="camera_position" for m in exploded)==1
+        await press("Show LED trays")
+        hidden=await receive(ws)
+        assert sum(m.get("type")=="set_visibility" and m.get("visible") is False for m in hidden)==120
+        await press("Overview")
+        restored=await receive(ws)
+        assert sum(m.get("type")=="set_visibility" and m.get("visible") is True for m in restored)==120
+        await press("Base underside")
+        below=await receive(ws)
+        assert sum(m.get("type")=="camera_position" for m in below)==1
+        await press("Overview")
         await receive(ws)
-    print("HTTP + WebSocket passed: 11 controls, all three layouts, days 0/1/12/24. Restored clusters/day 12.")
+        await select(12)
+        await press("Play daily lights")
+        animated=levels(await receive(ws,duration=.9))
+        assert len(animated)>72 and len(set(animated))>4,animated
+        await press("Pause lights")
+        await receive(ws)
+        assert not levels(await receive(ws))
+        await select(0)
+        await press("Christmas finale")
+        finale=levels(await receive(ws,duration=.5))
+        assert len(finale)>=72 and min(finale)>0,finale
+        await select(12)
+    print("HTTP + WebSocket passed: single village, exploded roofs, trays and animated lighting.")
 
 
-if __name__=="__main__": asyncio.run(main())
+if __name__=="__main__":
+    asyncio.run(main())
