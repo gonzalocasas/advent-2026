@@ -76,7 +76,7 @@ parts["C1"] = place("Capacitor_THT", "CP_Radial_D10.0mm_P5.00mm", "C1", "1000uF 
 # Buffer: SN74AHCT125N. Inputs 1A/2A/3A/4A from the XIAO, Y outputs to the chains.
 U1_PINS = {"1": "GND", "2": "DA", "3": "YA", "4": "GND", "5": "DB", "6": "YB", "7": "GND",
            "8": "YC", "9": "DC", "10": "GND", "11": "YD", "12": "DD", "13": "GND", "14": "+5V"}
-parts["U1"] = place("Package_DIP", "DIP-14_W7.62mm_Socket", "U1", "SN74AHCT125N", 60, 9, 0, U1_PINS)
+parts["U1"] = place("Package_DIP", "DIP-14_W7.62mm", "U1", "SN74AHCT125N", 60, 9, 0, U1_PINS)
 parts["C6"] = place("Capacitor_THT", "C_Disc_D5.0mm_W2.5mm_P5.00mm", "C6", "100nF", 54, 30, 0,
                     {"1": "+5V", "2": "GND"})
 
@@ -108,7 +108,7 @@ for i, ch in enumerate("ABCD"):
     parts[f"C{i + 2}"] = place("Capacitor_THT", "CP_Radial_D8.0mm_P3.50mm", f"C{i + 2}", "470uF 10V",
                                cx + 6, 49, 0, {"1": f"V{ch}", "2": "GND"})
     parts[f"J{i + 2}"] = place("village", "Phoenix_PTSA_1,5-3-3,5-F", f"J{i + 2}", f"CHAIN {ch}",
-                               cx, 63, 180, {"1": f"V{ch}", "2": "GND", "3": f"OUT{ch}"})
+                               cx, 62, 180, {"1": f"V{ch}", "2": "GND", "3": f"OUT{ch}"})
 
 for i, (x, y) in enumerate([(4, 34), (106, 40), (4, 66), (106, 66)], start=1):
     parts[f"H{i}"] = place("MountingHole", "MountingHole_3.2mm_M3", f"H{i}", "M3", x, y)

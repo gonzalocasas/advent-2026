@@ -125,7 +125,7 @@ and the netlist was checked against the circuit below.
 | Reverse polarity | D1, **Littelfuse MBR1045**, two-lead TO-220AC | Reversed across the rail after the fuse. A reversed supply is shorted, so the fuse or the adapter cuts off. No loss in normal use |
 | Voltage spikes | D2, SA5.0A TVS | |
 | Bulk | C1, 1000 µF 10 V | |
-| Buffer | U1, SN74AHCT125N in a socket, C6 100 nF | 3.3 V data to 5 V, one channel per chain, all enables tied low |
+| Buffer | U1, SN74AHCT125N soldered directly (no socket), C6 100 nF | 3.3 V data to 5 V, one channel per chain, all enables tied low |
 | Boot safety | R1–R4, 10 kΩ pull-downs on the buffer inputs | Chains stay dark while the XIAO boots |
 | Data damping | R5–R8, 100 Ω in series with each output | |
 | Chain fuses | F2–F5, Bourns MF-RHT200 (2.0 A hold, 3.8 A trip) | A chain draws at most 0.73 A; still holds about 1.8 A at 40 °C |
@@ -144,9 +144,10 @@ The MBR1045 name is also used for three-pin parts with a different pinout
 board marks **K** and **A** at D1. Check the diode with a meter's diode
 setting before soldering: it conducts with red on A and black on K.
 
-The PTSA terminal footprint is built from distributor data (3.5 mm pitch,
-1.1 mm holes, 12 × 12 mm housing). Phoenix's drawing could not be
-downloaded. Check one terminal against the footprint before soldering.
+The PTSA terminal footprint follows Phoenix's drilling plan for 1984976:
+3.5 mm pitch, 1.0 mm holes, and a pin row 4.7 mm from the wire-entry face
+and 7.3 mm from the back of the 12 × 12 mm housing. It takes 0.2–1.5 mm²
+(AWG 24–16) wire stripped 9 mm, at 8 A.
 
 The power input stays the RS PRO 5 V / 8 A adapter through the Delock inlet.
 
@@ -226,5 +227,5 @@ trays one at a time.
 1. JLCPCB stock for C5378724. The [stock script](jlc_stock.py) needs an
    `AppId` line in `jlcpcb_api.env`.
 2. Measure a JST-SM plug before fixing the deck hole size.
-3. Confirm the resettable fuse and Phoenix terminal ratings in their datasheets.
+3. Confirm the resettable fuse rating in its datasheet.
 4. Confirm the exact fuse-holder part.

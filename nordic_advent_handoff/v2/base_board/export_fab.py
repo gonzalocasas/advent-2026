@@ -31,7 +31,7 @@ PARTS = {
     "1000uF 10V": "Aluminium electrolytic 1000 uF, >= 10 V, radial, 10 mm diameter, 5.0 mm pitch",
     "470uF 10V": "Aluminium electrolytic 470 uF, >= 10 V, radial, 8 mm diameter, 3.5 mm pitch",
     "100nF": "Ceramic capacitor 100 nF, 50 V, 5.0 mm pitch",
-    "SN74AHCT125N": "Texas Instruments SN74AHCT125N (DIP-14) + 14-pin DIP socket",
+    "SN74AHCT125N": "Texas Instruments SN74AHCT125N (DIP-14), soldered directly",
     "10k": "Resistor 10 kOhm, 0.25 W, axial (DIN0207)",
     "100": "Resistor 100 Ohm, 0.25 W, axial (DIN0207)",
     "1N5819": "1N5819 Schottky diode, DO-41",

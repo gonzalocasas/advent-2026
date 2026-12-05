@@ -13,4 +13,4 @@ Qty,References,Part
 2,J7 J8,"Female header 1x7, 2.54 mm (male headers soldered to the XIAO)"
 4,R1 R2 R3 R4,"Resistor 10 kOhm, 0.25 W, axial (DIN0207)"
 4,R5 R6 R7 R8,"Resistor 100 Ohm, 0.25 W, axial (DIN0207)"
-1,U1,Texas Instruments SN74AHCT125N (DIP-14) + 14-pin DIP socket
+1,U1,"Texas Instruments SN74AHCT125N (DIP-14), soldered directly"
