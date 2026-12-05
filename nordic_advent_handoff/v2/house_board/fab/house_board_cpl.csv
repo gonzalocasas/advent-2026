@@ -1,0 +1,10 @@
+Designator,Mid X,Mid Y,Layer,Rotation
+C1,127.000mm,-102.600mm,Top,0
+C2,150.000mm,-128.700mm,Top,0
+C3,173.000mm,-111.000mm,Top,0
+C4,137.000mm,-94.500mm,Top,90
+LED1,127.000mm,-106.800mm,Top,0
+LED2,150.000mm,-124.500mm,Top,180
+LED3,173.000mm,-106.800mm,Top,180
+R1,132.000mm,-94.500mm,Top,90
+R2,168.000mm,-94.500mm,Top,90

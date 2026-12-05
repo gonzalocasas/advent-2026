@@ -76,6 +76,35 @@ joint. The bottom of the board stays flat on the wood.
 Each board gets one **10 cm JST-SM 3-pin lead pair**: male at IN and female
 at OUT. Six solder joints per board.
 
+### Ordering at JLCPCB
+
+[export_jlcpcb.py](house_board/export_jlcpcb.py) checks the design rules and
+writes the order files to `house_board/fab/`:
+
+| File | Upload as |
+| --- | --- |
+| `house_board_gerbers.zip` | Gerber file (board and drill) |
+| `house_board_bom.csv` | BOM |
+| `house_board_cpl.csv` | Pick-and-place (CPL) |
+
+Order settings:
+
+| Setting | Value |
+| --- | --- |
+| Layers | 2 |
+| Dimensions | 61.1 × 64.1 mm (read from the Gerbers) |
+| Quantity | 30 (24 houses plus spares) |
+| Thickness | 1.6 mm |
+| Solder mask | **White** |
+| Silkscreen | Black (automatic with white) |
+| Surface finish | HASL lead-free |
+| Assembly | Top side, Economic if offered for all parts |
+| Assembly quantity | 30, or fewer if some stay bare as spares |
+
+In the assembly preview, check that every LED's pin-1 corner (the chamfer)
+sits on the **GND** pad, the pad nearest the small dot on the silkscreen.
+LED2 and LED3 are rotated 180°.
+
 ## Base board
 
 One board, all through-hole, soldered by hand. JLCPCB supplies it as a bare
