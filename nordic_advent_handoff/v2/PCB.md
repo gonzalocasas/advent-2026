@@ -218,14 +218,17 @@ house the pixel order stays left, front, right.
 
 ## Schedule
 
-The boards can be ordered within a few days and should arrive around
+The JLCPCB order (30 assembled house boards and 5 bare base boards) was
+placed on 2026-12-06. All 90 LEDs were available. JLCPCB may email a small
+extra charge for handling the moisture-sensitive LED. The files sent are in
+[order/](order/ORDER.md).
+
+They should arrive around
 December 18–20. Until then the v1 trays continue. The new boards then replace
 trays one at a time.
 
 ## Open points
 
-1. JLCPCB stock for C5378724. The [stock script](jlc_stock.py) needs an
-   `AppId` line in `jlcpcb_api.env`.
-2. Measure a JST-SM plug before fixing the deck hole size.
-3. Confirm the resettable fuse rating in its datasheet.
-4. Confirm the exact fuse-holder part.
+1. Measure a JST-SM plug before fixing the deck hole size.
+2. Confirm the resettable fuse rating in its datasheet.
+3. Confirm the exact fuse-holder part.
