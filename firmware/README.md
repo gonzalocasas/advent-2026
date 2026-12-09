@@ -10,13 +10,30 @@ the board's flash and PSRAM. All libraries come with the Arduino framework.
 
 ## Village firmware
 
-For the two-tray bench setup, use this data order:
-**level shifter → House 09 DIN → House 09 DOUT → House 19 DIN**. Insulate
-House 19 DOUT. Within each tray, the pixels run left → front → right. When
-adding trays, edit `kConnectedHouses` in [village_config.h](src/village_config.h)
-to match the physical chain from the controller, then reflash. Omit any
-bypassed socket. The build reads reveal dates and left-to-right sweep positions
-from the [village layout](../nordic_advent_handoff/outputs/clusters/layout.json).
+The village build drives the v2 base board's **four chains**, one per output:
+
+| Chain | Pin | Houses in data order |
+| --- | --- | --- |
+| A | D0 / GPIO1 | 13 → 14 → 15 → 16 → 17 → 18 |
+| B | D1 / GPIO2 | 01 → 02 → 06 → 03 → 04 → 05 |
+| C | D2 / GPIO3 | 07 → 19 → 20 → 21 → 22 → 23 |
+| D | D3 / GPIO4 | 08 → 09 → 10 → 11 → 12 → 24 |
+
+Within each house the pixels run left → front → right. The chains are listed
+in [village_config.h](src/village_config.h). To skip houses that are not
+installed yet, end a chain early with `0`. The build stops with an error if a
+house appears twice or a chain has a gap. One RMT transmitter sends the
+chains one after another, about 0.7 ms each; idle outputs stay low.
+
+The v1 harness runs a single strip on D2, the same pin as chain C. To keep
+using it, list its houses as chain C and leave the others empty; the config
+file has an example. A chain may hold all 24 houses.
+
+The bit timing gives a 0.7 µs high time for a one. The SKC6812 LEDs on the v2
+house boards need at least 0.65 µs. The v1 SK6812 strip works with both.
+
+The build reads reveal dates and left-to-right sweep positions from the
+[village layout](../nordic_advent_handoff/outputs/clusters/layout.json).
 
 From the repository root, copy the Wi-Fi template once:
 
@@ -53,7 +70,35 @@ glow with alternating cranberry, gold and pine sweeps every 36 seconds until
 midnight at the start of December 1 the following year. The brightness cap is
 the same as the December 1 build.
 
-For the current two-tray setup, see the [bench wiring notes](../nordic_advent_handoff/ELECTRICAL.md#two-tray-village-bench-setup).
+### Test page
+
+The village firmware serves a small test page on the local network at
+**http://village.local/**. If `.local` names don't resolve, the serial monitor
+prints the IP address. The page lists every chain in data order. Start test mode
+there and give any house its own light, or set all of them at once:
+
+| Mode | What the house shows |
+| --- | --- |
+| Calendar | What the Advent calendar shows now (the default) |
+| Off | Dark |
+| Warm white, Red, Green, Blue | One LED channel at the normal brightness cap, to check each colour |
+| Reveal cycle | The bright 12-second reveal-day animation |
+| Ember glow | The slow glow of an earlier day |
+| Finale | The Christmas finale sweeps |
+| Identify | Left, front and right light in turn, then flash together, to find a house and check its pixel order |
+
+Test mode also works before the first time sync. Houses left on Calendar then
+stay dark. **End test mode** returns every house to the calendar, and test
+mode ends by itself 30 minutes after the last change. The page has no
+password: anyone on the same network can open it.
+
+Without Wi-Fi settings, the controller opens its own network, **Nordic
+Village**, with the password `julbyen-2026`. Join it and open
+http://village.local/ or http://192.168.4.1/. To change the password, add
+`#define VILLAGE_AP_PASSWORD "..."` (8 characters or more) to
+`village_wifi.local.h`.
+
+For the v1 two-tray bench setup, see the [bench wiring notes](../nordic_advent_handoff/ELECTRICAL.md#two-tray-village-bench-setup).
 
 ## Build and upload
 
@@ -143,8 +188,10 @@ the controller is running, with a faster blink if LED data output fails.
 
 | Function | Arduino pin | ESP32S3 GPIO |
 | --- | --- | --- |
-| Pixel data to level shifter | `D2` | GPIO3 |
-| Spare | `D3` | GPIO4 |
+| Chain A data to the buffer | `D0` | GPIO1 |
+| Chain B data to the buffer | `D1` | GPIO2 |
+| Chain C data to the buffer (v1 strip) | `D2` | GPIO3 |
+| Chain D data to the buffer | `D3` | GPIO4 |
 | Optional I²C clock module SDA | `D4` | GPIO5 |
 | Optional I²C clock module SCL | `D5` | GPIO6 |
 | Onboard heartbeat LED (active-low) | `LED_BUILTIN` | GPIO21 |

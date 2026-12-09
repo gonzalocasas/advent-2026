@@ -108,6 +108,40 @@ Rgbw todaysPixel(uint32_t elapsedMs, size_t pixel) {
   return output(color, blend(start.level, end->level, weight));
 }
 
+const char* testModeName(TestMode mode) {
+  switch (mode) {
+    case TestMode::kCalendar: return "calendar";
+    case TestMode::kOff: return "off";
+    case TestMode::kWarmWhite: return "white";
+    case TestMode::kRed: return "red";
+    case TestMode::kGreen: return "green";
+    case TestMode::kBlue: return "blue";
+    case TestMode::kReveal: return "reveal";
+    case TestMode::kEmber: return "ember";
+    case TestMode::kFinale: return "finale";
+    case TestMode::kIdentify: return "identify";
+    default: return "";
+  }
+}
+
+Rgbw testPixel(TestMode mode, int houseId, float position, size_t pixel, uint32_t ms) {
+  const float seconds = ms / 1000.0f;
+  switch (mode) {
+    case TestMode::kWarmWhite: return output(kWarmWhite, kPeakLevel);
+    case TestMode::kRed: return output({1, 0, 0, 0}, kPeakLevel);
+    case TestMode::kGreen: return output({0, 1, 0, 0}, kPeakLevel);
+    case TestMode::kBlue: return output({0, 0, 1, 0}, kPeakLevel);
+    case TestMode::kReveal: return todaysPixel(ms, pixel);
+    case TestMode::kEmber: return emberPixel(houseId, pixel, seconds);
+    case TestMode::kFinale: return finalePixel(position, pixel, seconds);
+    case TestMode::kIdentify:
+      // Left, front, right light in turn, then all three flash together.
+      return (ms / 250) % 4 == pixel || (ms / 250) % 8 == 7 ? output(kWarmWhite, kPeakLevel)
+                                                             : Rgbw{};
+    default: return {};
+  }
+}
+
 Rgbw housePixel(const LightingTime& time, int revealDay, int houseId,
                 float position, size_t pixel) {
   if (time.finale) return finalePixel(position, pixel, time.seconds);

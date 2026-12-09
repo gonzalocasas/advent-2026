@@ -3,6 +3,7 @@
 #include "village_layout.h"
 #include "village_lighting.h"
 #include "village_strip.h"
+#include "village_web.h"
 
 #include <Arduino.h>
 #include <WiFi.h>
@@ -17,32 +18,58 @@
 #define VILLAGE_WIFI_SSID ""
 #define VILLAGE_WIFI_PASSWORD ""
 #endif
+#ifndef VILLAGE_AP_PASSWORD
+// Password of the village's own network, used when no Wi-Fi is configured.
+#define VILLAGE_AP_PASSWORD "julbyen-2026"
+#endif
 
 namespace {
 constexpr char kSsid[] = VILLAGE_WIFI_SSID;
 constexpr char kPassword[] = VILLAGE_WIFI_PASSWORD;
-constexpr size_t kHouseCount = sizeof(kConnectedHouses) / sizeof(kConnectedHouses[0]);
 constexpr size_t kLayoutCount = sizeof(kHouses) / sizeof(kHouses[0]);
 constexpr size_t kPixelsPerHouse = three_pixel::kPixelCount;
 constexpr uint32_t kFrameMs = 33;
 constexpr uint32_t kBootMs = 1000;
 constexpr uint32_t kReconnectMs = 30000;
 
-constexpr bool uniqueBefore(uint8_t id, size_t count) {
-  return count == 0 ||
-         (kConnectedHouses[count - 1] != id && uniqueBefore(id, count - 1));
+constexpr size_t chainLength(size_t chain, size_t slot = 0) {
+  return slot < kMaxChainHouses && kChains[chain][slot] != 0
+             ? chainLength(chain, slot + 1)
+             : slot;
 }
 
-constexpr bool validChain(size_t count) {
-  return count == 0 ||
-         (kConnectedHouses[count - 1] >= 1 && kConnectedHouses[count - 1] <= kLayoutCount &&
-          uniqueBefore(kConnectedHouses[count - 1], count - 1) && validChain(count - 1));
+// Every slot after the first 0 must also be 0.
+constexpr bool tailEmpty(size_t chain, size_t slot) {
+  return slot >= kMaxChainHouses || (kChains[chain][slot] == 0 && tailEmpty(chain, slot + 1));
 }
 
-static_assert(kHouseCount > 0 && kHouseCount <= kLayoutCount && validChain(kHouseCount),
-              "List unique house IDs from 1 to 24 in village_config.h.");
+constexpr size_t occurrences(uint8_t id, size_t chain = 0, size_t slot = 0) {
+  return chain >= village::kChainCount ? 0
+         : slot >= kMaxChainHouses     ? occurrences(id, chain + 1, 0)
+                                       : (kChains[chain][slot] == id) + occurrences(id, chain, slot + 1);
+}
 
-village::Rgbw pixels[kHouseCount * kPixelsPerHouse]{};
+constexpr bool validSlots(size_t chain = 0, size_t slot = 0) {
+  return chain >= village::kChainCount ? true
+         : slot >= kMaxChainHouses     ? validSlots(chain + 1, 0)
+         : kChains[chain][slot] == 0   ? tailEmpty(chain, slot) && validSlots(chain + 1, 0)
+                                       : kChains[chain][slot] <= kLayoutCount &&
+                                             occurrences(kChains[chain][slot]) == 1 &&
+                                             validSlots(chain, slot + 1);
+}
+
+constexpr size_t longestChain(size_t chain = 0) {
+  return chain >= village::kChainCount
+             ? 0
+             : (chainLength(chain) > longestChain(chain + 1) ? chainLength(chain)
+                                                             : longestChain(chain + 1));
+}
+
+static_assert(validSlots(), "List each house ID from 1 to 24 at most once in village_config.h, "
+                            "with no gaps inside a chain.");
+static_assert(longestChain() > 0, "Connect at least one house in village_config.h.");
+
+village::Rgbw pixels[longestChain() * kPixelsPerHouse]{};
 std::atomic<bool> clockSynced{false};
 std::atomic<uint8_t> disconnectReason{0};
 bool stripReady = false;
@@ -76,9 +103,21 @@ const char* wifiFailure(uint8_t reason) {
   }
 }
 
+void startAccessPoint() {
+  // Without a home network the village opens its own, so the test page still works.
+  if (!WiFi.mode(WIFI_AP) || !WiFi.softAP("Nordic Village", VILLAGE_AP_PASSWORD)) {
+    Serial.println("Wi-Fi access point could not start.");
+    return;
+  }
+  Serial.println("Wi-Fi is unset; join the \"Nordic Village\" network for the test page.");
+  village::web::start();
+  village::web::announce();
+}
+
 void startWifi() {
   if (kSsid[0] == '\0') {
     Serial.println("Wi-Fi is unset. Create firmware/src/village_wifi.local.h and rebuild.");
+    startAccessPoint();
     return;
   }
   WiFi.persistent(false);
@@ -97,6 +136,7 @@ void startWifi() {
   if (WiFi.begin(kSsid, kPassword) == WL_CONNECT_FAILED) {
     Serial.println("Wi-Fi could not start connecting. Check the network settings.");
   }
+  village::web::start();
   lastConnect = millis();
 }
 
@@ -111,6 +151,7 @@ void updateClock(uint32_t now, bool connected) {
       ntpStarted = true;
       Serial.println("Wi-Fi connected; waiting for time sync.");
     }
+    village::web::announce();
   } else if (now - lastConnect >= kReconnectMs) {
     lastConnect = now;
     Serial.println("Retrying Wi-Fi...");
@@ -138,15 +179,24 @@ void updateStatusLed(uint32_t now, bool connected) {
 }
 
 void paint(const village::LightingTime& time) {
-  for (size_t slot = 0; slot < kHouseCount; ++slot) {
-    const auto id = kConnectedHouses[slot];
-    const auto& house = kHouses[id - 1];
-    for (size_t pixel = 0; pixel < kPixelsPerHouse; ++pixel) {
-      pixels[slot * kPixelsPerHouse + pixel] =
-          village::housePixel(time, house.revealDay, id, house.position, pixel);
+  bool ok = true;
+  for (size_t chain = 0; chain < village::kChainCount; ++chain) {
+    const size_t count = chainLength(chain);
+    if (count == 0) continue;
+    for (size_t slot = 0; slot < count; ++slot) {
+      const auto id = kChains[chain][slot];
+      const auto& house = kHouses[id - 1];
+      const auto mode = village::web::houseMode(id);
+      for (size_t pixel = 0; pixel < kPixelsPerHouse; ++pixel) {
+        pixels[slot * kPixelsPerHouse + pixel] =
+            mode == village::TestMode::kCalendar
+                ? village::housePixel(time, house.revealDay, id, house.position, pixel)
+                : village::testPixel(mode, id, house.position, pixel, millis());
+      }
     }
+    ok = village::showStrip(chain, pixels, count * kPixelsPerHouse) && ok;
   }
-  stripReady = village::showStrip(pixels, kHouseCount * kPixelsPerHouse);
+  stripReady = ok;
 }
 }  // namespace
 
@@ -175,11 +225,18 @@ void loop() {
     reportedSync = true;
     Serial.println("Time synchronized. Village calendar active.");
   }
-  if (synced && stripReady && now - lastFrame >= kFrameMs) {
+  village::web::serve(now);
+  // Test mode also runs before the clock is set; calendar houses then stay dark.
+  if ((synced || village::web::testing()) && stripReady && now - lastFrame >= kFrameMs) {
     lastFrame = now;
-    timeval time{};
-    gettimeofday(&time, nullptr);
-    paint(village::scheduledLighting(time));
+    village::LightingTime lighting{};
+    if (synced) {
+      timeval time{};
+      gettimeofday(&time, nullptr);
+      lighting = village::scheduledLighting(time);
+    }
+    village::web::report(lighting, synced);
+    paint(lighting);
   }
   delay(1);
 }
