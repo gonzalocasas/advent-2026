@@ -40,7 +40,8 @@
     "window_center_z": 38,
     "body_filament": "bambu-pla-wood-white-oak",
     "roof_filament": "bambu-pla-matte-ivory-white",
-    "tray_height": 6.0
+    "tray_height": 6.0,
+    "spire_h": 0
   },
   "filaments": {
     "bambu-pla-matte-ivory-white": {

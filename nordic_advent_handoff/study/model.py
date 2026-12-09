@@ -16,6 +16,17 @@ SIDE_PICKUP_SIZE = (8, 10)
 WIRE_SLOT_Y = 1.7
 WIRE_HOLE_DIAMETER = 5.0
 
+# v2 house board (nordic_advent_handoff/v2/house_board): one outline for all
+# houses. Wider houses centre it with ribs and move their side pickups inward.
+PCB_SIZE = (61.1, 64.1)
+PCB_SIDE_LED_X = 23.0
+PCB_CLEARANCE = .35
+
+# House 23 opens on December 24 and gets a taller body, a star window and a
+# separately printed lantern tower with a spire on its ridge.
+FINALE_HOUSE = 23
+SPIRE_HEIGHT = 53.0
+
 
 def tray_inset(p):
     return p.wall + TRAY_CLEARANCE
@@ -70,7 +81,7 @@ HOUSE_PROFILES = (
     (61, 64, 82, 25, "gable"),  # 20
     (69, 62, 82, 5, "flat"),  # 21
     (55, 60, 112, 30, "gable"),  # 22
-    (62, 65, 82, 25, "gable"),  # 23
+    (62, 65, 96, 30, "gable"),  # 23, the December 24 finale house
     (58, 58, 68, 29, "gable"),  # 24
 )
 
@@ -126,6 +137,7 @@ class House:
     body_filament: str = WHITE_OAK
     roof_filament: str = IVORY_WHITE
     tray_height: float = 0  # Height of the floor pocket above the wood.
+    spire_h: float = 0  # Lantern tower and spire above the ridge.
 
     def body_z(self, p):
         return p.base_height + self.elevation
@@ -215,6 +227,9 @@ def make_layout(p=Parameters(), variant="clusters", rows=None):
                     h = replace(h,wall_h=max(minimum_wall,h.wall_h+height_variation))
                 if row == 1:
                     h = replace(h,window_center_z=round(h.wall_h*.65))
+                if h.id == FINALE_HOUSE:
+                    # Lower windows leave room for the star window under the collar.
+                    h = replace(h,window_center_z=round(h.wall_h*.55),spire_h=SPIRE_HEIGHT)
             rise = p.rear_rise if four_clusters and row == 1 else 0
             items.append(replace(h, x=x+p.eave+h.w/2, y=y+offset, elevation=rise,
                                  tray_height=TRAY_HEIGHT if four_clusters else 0))
@@ -337,7 +352,7 @@ def validate(items, p, day_order=None):
             errors.append(f"House {h.id}: negative elevation")
         if not 8 < h.window_center_z < h.wall_h-8:
             errors.append(f"House {h.id}: windows must fit below the roof")
-        top = h.body_z(p)+h.wall_h+h.roof_h
+        top = h.body_z(p)+h.wall_h+h.roof_h+h.spire_h
         if top+p.lift+p.hand_above > p.height:
             errors.append(f"House {h.id}: insufficient roof lifting/headroom")
         if any(c < g+p.retrieval for c,g in zip(h.cavity(p),p.gift)):
@@ -358,7 +373,7 @@ def report(items,p):
     return {
         "house_count": len(items),
         "minimum_reserved_cavity_mm": [round(min(h.cavity(p)[i] for h in items),2) for i in range(3)],
-        "minimum_headroom_after_lift_and_hand_mm": round(min(p.height-h.body_z(p)-h.wall_h-h.roof_h-p.lift-p.hand_above for h in items),2),
+        "minimum_headroom_after_lift_and_hand_mm": round(min(p.height-h.body_z(p)-h.wall_h-h.roof_h-h.spire_h-p.lift-p.hand_above for h in items),2),
         "roof_coverage_percent": round(100*sum((h.w+2*p.eave)*(h.d+2*p.eave) for h in items)/(p.width*p.depth),1),
         "maximum_reach_to_house_center_mm": round(max(h.y for h in items),1),
         "access_note": "Envelope checks pass; hand reach, rear visibility and removal path need physical validation.",
