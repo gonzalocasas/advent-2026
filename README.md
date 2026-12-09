@@ -16,6 +16,7 @@ uses four quiet clusters, a raised rear street and an open public square.
 | Build the base | [Wood base and House 01 tray](nordic_advent_handoff/wiring/DECK.md) |
 | Wire the village | [Electrical guide](nordic_advent_handoff/ELECTRICAL.md) · [Whole-village diagram](nordic_advent_handoff/wiring/village-wiring.svg) |
 | Route the cables | [Under-base harness plan](nordic_advent_handoff/wiring/BASE.md) · [Underside drawing](nordic_advent_handoff/wiring/base-harness.svg) |
+| Build and wire v2 | [PCBs](nordic_advent_handoff/v2/PCB.md) · [v2 wiring guide](nordic_advent_handoff/v2/wiring/WIRING.md) · [Chains plan](nordic_advent_handoff/v2/wiring/chains-plan.svg) · [v2 print files](nordic_advent_handoff/v2/prints) |
 
 With the project environment installed, run from the repository root:
 

@@ -1,0 +1,25 @@
+chain,step,from,to,run_mm,cut_mm,made_from
+A,0,Base board A (D0),House 13 IN,616,800,"800 mm 3-core cable, female lead half spliced on at the house end"
+A,1,House 13 OUT,House 14 IN,84,,House leads plug together directly
+A,2,House 14 OUT,House 15 IN,87,,House leads plug together directly
+A,3,House 15 OUT,House 16 IN,87,,House leads plug together directly
+A,4,House 16 OUT,House 17 IN,89,,House leads plug together directly
+A,5,House 17 OUT,House 18 IN,88,,House leads plug together directly
+B,0,Base board B (D1),House 01 IN,818,1000,"1000 mm 3-core cable, female lead half spliced on at the house end"
+B,1,House 01 OUT,House 02 IN,88,,House leads plug together directly
+B,2,House 02 OUT,House 06 IN,85,,House leads plug together directly
+B,3,House 06 OUT,House 03 IN,95,,House leads plug together directly
+B,4,House 03 OUT,House 04 IN,93,,House leads plug together directly
+B,5,House 04 OUT,House 05 IN,88,,House leads plug together directly
+C,0,Base board C (D2),House 07 IN,167,350,"350 mm 3-core cable, female lead half spliced on at the house end"
+C,1,House 07 OUT,House 19 IN,83,,House leads plug together directly
+C,2,House 19 OUT,House 20 IN,84,,House leads plug together directly
+C,3,House 20 OUT,House 21 IN,82,,House leads plug together directly
+C,4,House 21 OUT,House 22 IN,87,,House leads plug together directly
+C,5,House 22 OUT,House 23 IN,82,,House leads plug together directly
+D,0,Base board D (D3),House 08 IN,293,500,"500 mm 3-core cable, female lead half spliced on at the house end"
+D,1,House 08 OUT,House 09 IN,93,,House leads plug together directly
+D,2,House 09 OUT,House 10 IN,103,,House leads plug together directly
+D,3,House 10 OUT,House 11 IN,92,,House leads plug together directly
+D,4,House 11 OUT,House 12 IN,85,,House leads plug together directly
+D,5,House 12 OUT,House 24 IN,268,,House leads plus one spare lead pair as an extension

@@ -62,6 +62,10 @@ Add a second PCB to the same cart:
 
 ## 3. Base board parts (Mouser / Digikey)
 
+Upload [3_mouser_base_board.csv](3_mouser_base_board.csv) to Mouser's
+BOM Tool (mouser.com/bom). Map *Mfr Part Number* and *Quantity*; the other
+columns are notes. Check every matched line before adding it to the cart.
+
 The quantities include spares where parts are cheap or easy to lose.
 
 | Qty | Ref | Part |
@@ -86,19 +90,25 @@ The quantities include spares where parts are cheap or easy to lose.
 The XIAO ESP32S3 comes with its own male headers. The full list with
 references is in [base_board_parts.csv](../base_board/fab/base_board_parts.csv).
 
-## 4. Plug-in leads (JST-SM 3-pin, 22 AWG)
+## 4. Plug-in leads (in the Mouser order)
 
-Each house uses one male/female lead pair. Each chain feed uses one female
-half at the base board (its free end goes into the push-in terminal) plus an
-extension.
+**30 × SparkFun CAB-14575** (Mouser 474-CAB-14575), LED Strip Pigtail
+Connector: a JST SM 3-pin male/female pair on short leads. 24 go to the houses,
+4 to the chain feeds and 2 are spares. Spare pairs plugged together make an
+extension, for example for the 268 mm link from house 12 to 24.
 
-| Qty | Item | For |
-| ---: | --- | --- |
-| 30 pairs | JST-SM 3-pin pigtail pair, 10 cm, male + female | 24 houses, 4 feeds, 2 spares |
-| 4 | JST-SM 3-pin extension, **50 cm**, male to female | Feeds A–D to the box behind the base |
-| 2 | JST-SM 3-pin extension, **20 cm**, male to female | Link 12 → 24, plus a spare |
+Four female halves go on the chain feeds: each is spliced onto a length of
+3-core cable whose other end goes into the base board's push-in terminal. See
+[the wiring guide](../wiring/WIRING.md) for the cut lengths and steps.
 
-Before buying, check that each lead has three wires and that the pair's pin
-order matches: the wire on the male's pin 1 must arrive on the female's pin 1.
-Some LED-strip leads swap red and black between suppliers, so buy all the
-leads from one listing.
+The leads have red, yellow and green wires. Before soldering, plug one pair
+together, find which colour is on which pin with a meter, and write the
+mapping down. Then solder every board the same way:
+
+| Board pad | Wire |
+| --- | --- |
+| 5V | ? |
+| G | ? |
+| D | ? |
+
+The Mouser basket came to 73.07 CHF with free shipping (DDP).

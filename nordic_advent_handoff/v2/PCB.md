@@ -171,18 +171,23 @@ The old cluster names no longer constrain the order. [chains.py](chains.py)
 groups the houses to minimize cable. The service bay sits at X521–658,
 Y88–158.
 
-| Chain | Houses in data order | Feed from the base board | Links |
+| Chain | Houses in data order | Feed cable from the box | Links |
 | --- | --- | ---: | --- |
-| A | 13 → 14 → 15 → 16 → 17 → 18 | ~600 mm | all short |
-| B | 01 → 02 → 06 → 03 → 04 → 05 | ~550 mm | all short |
-| C | 07 → 19 → 20 → 21 → 22 → 23 | ~100 mm | all short |
-| D | 08 → 09 → 10 → 11 → 12 → 24 | ~50 mm | 12 → 24 is 268 mm |
+| A | 13 → 14 → 15 → 16 → 17 → 18 | 800 mm | all short |
+| B | 01 → 02 → 06 → 03 → 04 → 05 | 1000 mm | all short |
+| C | 07 → 19 → 20 → 21 → 22 → 23 | 350 mm | all short |
+| D | 08 → 09 → 10 → 11 → 12 → 24 | 500 mm | 12 → 24 is 268 mm |
+
+The feed lengths are cut lengths from the box behind the rear edge, with slack.
+The [wiring guide](wiring/WIRING.md) has the drawings, the cable list and the
+build and test steps.
 
 Total cable drops from about 4.5 m with the old cluster order to about 3.2 m.
 Short links measure 82–103 mm, including the drop through the deck, so two
-10 cm leads plug together directly. The 12 → 24 link needs a 20 cm JST-SM
-extension lead. The feeds use ready-made extension leads, plugged into one
-lead half; the base board end goes into the Phoenix push-in terminals.
+10 cm leads plug together directly. The 12 → 24 link gets a spare lead pair
+plugged in between as an extension. Each feed is 3-core cable with a female
+lead half spliced on at the house end; the box end goes into the Phoenix
+push-in terminals.
 
 Wire 5 V, GND and data in every lead. Each chain's 5 V is separate and fed
 only from its own fuse.
@@ -200,21 +205,79 @@ pull the leads up through the holes. A replacement goes in the same way.
 
 ## Changes to the houses
 
-All houses use the same board. Only the four wider houses need new bodies.
+All houses use the same board. Twenty houses keep their current bodies. The
+four wider houses need new bodies, made by
+[build_prints.py](prints/build_prints.py) in `prints/house-bodies/`:
 
 | Houses | Width | Change |
 | --- | --- | --- |
-| 04, 16 | 68 mm | Side openings 1.5 mm inward, centring ribs inside the walls |
-| 09, 21 | 69 mm | Side openings 2 mm inward, centring ribs inside the walls |
+| 04, 16 | 68 mm | Side light openings 1.5 mm inward, 1.5 mm centring ribs on the pocket walls |
+| 09, 21 | 69 mm | Side light openings 2 mm inward, 2 mm centring ribs on the pocket walls |
 
-Their deck holes at x = ±26.5 and ±27 mm still fall under the board's wire
-entries at ±25 mm once enlarged to Ø12 mm.
+The ribs hold the board within its 0.35 mm clearance, like the walls of the
+65 mm houses. A test checks that the board fits every pocket and that each
+side opening sits over its LED. Their deck holes at x = ±26.5 and ±27 mm
+still fall under the board's wire entries at ±25 mm once enlarged to Ø12 mm.
+
+Print the bodies like the others: upright, with build-plate-only supports
+under the raised floor.
+
+### House 23, the December 24 house
+
+House 23 opens on Christmas Eve and becomes a small Nordic chapel. It keeps
+the 65 × 68 mm footprint, so the standard board fits, but everything above
+the floor is new. The files are in `prints/finale/`.
+
+- **Body**, 93 mm tall instead of 79: tall lancet windows, an eight-pointed
+  Nordic star window under the roof, a taller double door and a raised wreath
+  on the door. Beige, like the current House 23.
+- **Roof**, 30 mm high: crossed bargeboards that rise past the front gable
+  apex, and a 14 × 14 mm opening at the ridge that lets the house light into
+  the tower. Print it front gable down, like the other roofs; the crossed
+  boards lie flat on the plate.
+- **Lantern tower and spire**, a separate 22 × 22 × 64 mm print: a hollow
+  tower with four arched windows, a pyramid spire and an eight-pointed star on
+  top. It needs no glue. Its foot is shaped to the roof slopes, and a hollow
+  13.4 mm square spigot underneath drops into the ridge opening with 0.3 mm
+  play per side. The tower rests on the roof and the spigot stops it sliding
+  off. Light rises through the spigot. Print it upright, standing on the
+  spigot, with supports touching the build plate under the sloped foot. A
+  gold or ivory filament suits it.
+
+The spire adds 53 mm. House 23 is now the tallest point of the village, with
+9 mm headroom left under the 250 mm shelf after the 12 mm roof lift and the
+20 mm hand allowance. The tower lifts with the roof. Check the lift under the
+shelf with the tower seated. If the tower wobbles, a small dab of
+removable putty in the opening holds it.
+
+### Base board box
+
+`prints/base-box/` has a box and lid for the base board, 117 × 77 × 33 mm
+plus a 2 mm lid. It stands on the shelf behind the base, with the chain
+terminals facing the village.
+
+- Four standoffs for M3 × 8 self-tapping screws through the board's corner
+  holes.
+- Four notches in the front wall for the chain feeds, one per terminal.
+- A 14 × 12 mm window in the rear wall for the XIAO's USB-C plug.
+- A Ø7 mm hole in the left wall for the power leads from the Delock inlet.
+- Two tabs with Ø4.2 mm holes for screwing the box to the shelf.
+- A friction-fit lid with an engraved eight-pointed star. Print the lid star
+  side down and the box upright; neither needs supports. Lift the lid off to
+  change the fuse or reach the XIAO's buttons.
 
 ## Firmware
 
-The firmware needs four data outputs instead of one, one per chain, and the
-new house order above. The ESP32-S3 has four RMT transmit channels. Inside a
-house the pixel order stays left, front, right.
+The village firmware drives the four chains from D0–D3 in the order above.
+See the [firmware guide](../../firmware/README.md#village-firmware). The
+chains are listed in `firmware/src/village_config.h`; end a chain early with
+0 for houses that are not installed yet. The v1 strip on D2 can still be
+listed as chain C during the changeover. Inside a house the pixel order stays
+left, front, right.
+
+The [test page](../../firmware/README.md#test-page) at http://village.local/
+forces any house to a colour, animation or identify blink, for checking boards
+as they go in.
 
 ## Schedule
 
@@ -223,9 +286,12 @@ placed on 2026-12-06. All 90 LEDs were available. JLCPCB may email a small
 extra charge for handling the moisture-sensitive LED. The files sent are in
 [order/](order/ORDER.md).
 
-They should arrive around
-December 18–20. Until then the v1 trays continue. The new boards then replace
-trays one at a time.
+The Mouser order (base board parts and 30 SparkFun CAB-14575 lead pairs,
+73.07 CHF) was placed the same day.
+
+JLCPCB expects to ship on December 9. With 3–4 days in transit, the boards
+should arrive around December 12–13, plus any customs delay. Until then the
+v1 trays continue. The new boards then replace trays one at a time.
 
 ## Open points
 

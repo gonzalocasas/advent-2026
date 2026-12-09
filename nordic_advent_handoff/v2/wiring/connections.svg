@@ -1,0 +1,305 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1010" viewBox="0 0 1660 1010" role="img" aria-labelledby="title desc">
+<title id="title">Nordic Advent Village v2: connections</title>
+<desc id="desc">Power adapter, Delock inlet and base board box, then four chains of six house boards joined by JST-SM leads.</desc>
+<rect width="1660" height="1010" fill="#f4f6f5"/>
+<text x="50.0" y="54.0" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#1c2e39" text-anchor="start">Nordic Advent Village v2 · connections</text>
+<text x="50.0" y="82.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#5a6b75" text-anchor="start">Each chain is a 3-wire run: +5 V, GND and DATA. Male JST-SM at every house IN, female at every OUT. Nothing joins one chain to another.</text>
+<rect x="50.0" y="130.0" width="170.0" height="70.0" rx="4" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<text x="135.0" y="160.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#1c2e39" text-anchor="middle">RS PRO adapter</text>
+<text x="135.0" y="180.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#5a6b75" text-anchor="middle">5 V · 8 A</text>
+<polyline points="220.0,165.0 270.0,165.0" fill="none" stroke="#ba2e42" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="270.0" y="130.0" width="150.0" height="70.0" rx="4" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<text x="345.0" y="160.0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="700" fill="#1c2e39" text-anchor="middle">Delock 90174</text>
+<text x="345.0" y="180.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#5a6b75" text-anchor="middle">panel inlet</text>
+<polyline points="420.0,165.0 470.0,165.0" fill="none" stroke="#ba2e42" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="445.0" y="155.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#5a6b75" text-anchor="middle">2 wires</text>
+<rect x="470.0" y="110.0" width="380.0" height="850.0" rx="8" fill="#fff" stroke="#1c2e39" stroke-width="2"/>
+<text x="490.0" y="140.0" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#1c2e39" text-anchor="start">Base board box</text>
+<text x="490.0" y="175.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="start">J1</text>
+<text x="560.0" y="175.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#1c2e39" text-anchor="start">screw terminal, + and −</text>
+<text x="490.0" y="209.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="start">F1</text>
+<text x="560.0" y="209.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#1c2e39" text-anchor="start">T5A slow-blow fuse</text>
+<text x="490.0" y="243.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="start">D1</text>
+<text x="560.0" y="243.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#1c2e39" text-anchor="start">reverse-polarity diode</text>
+<text x="490.0" y="277.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="start">D2 · C1</text>
+<text x="560.0" y="277.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#1c2e39" text-anchor="start">TVS · 1000 µF</text>
+<text x="490.0" y="311.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="start">XIAO</text>
+<text x="560.0" y="311.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#1c2e39" text-anchor="start">ESP32S3, USB-C to the back</text>
+<text x="490.0" y="345.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="start">U1</text>
+<text x="560.0" y="345.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#1c2e39" text-anchor="start">74AHCT125, 3.3 V → 5 V data</text>
+<text x="490.0" y="395.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#5a6b75" text-anchor="start">Per chain: own fuse F2–F5 (MF-RHT200),</text>
+<text x="490.0" y="413.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#5a6b75" text-anchor="start">470 µF, 100 Ω data resistor</text>
+<rect x="760.0" y="410.0" width="90.0" height="80.0" rx="4" fill="#176e90" stroke="#176e90" stroke-width="1.4"/>
+<text x="805.0" y="436.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">J2 · A</text>
+<text x="805.0" y="454.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#fff" text-anchor="middle">GPIO D0</text>
+<text x="781.0" y="478.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">5V</text>
+<text x="805.0" y="478.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">G</text>
+<text x="829.0" y="478.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">D</text>
+<polyline points="850.0,450.0 960.0,450.0" fill="none" stroke="#176e90" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="905.0" y="438.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#176e90" text-anchor="middle">cut 800 mm</text>
+<text x="905.0" y="472.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#5a6b75" text-anchor="middle">3-core cable</text>
+<rect x="956.0" y="441.0" width="14.0" height="18.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<text x="963.0" y="476.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#5a6b75" text-anchor="middle">F</text>
+<rect x="1000.0" y="416.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#176e90" stroke-width="2"/>
+<text x="1041.0" y="438.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 13</text>
+<circle cx="1022.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1041.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1060.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1041.0" y="476.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="988.0" y="443.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1082.0" y="443.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1100.0" y="416.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#176e90" stroke-width="2"/>
+<text x="1141.0" y="438.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 14</text>
+<circle cx="1122.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1141.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1160.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1141.0" y="476.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1088.0" y="443.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1182.0" y="443.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1200.0" y="416.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#176e90" stroke-width="2"/>
+<text x="1241.0" y="438.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 15</text>
+<circle cx="1222.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1241.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1260.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1241.0" y="476.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1188.0" y="443.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1282.0" y="443.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1300.0" y="416.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#176e90" stroke-width="2"/>
+<text x="1341.0" y="438.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 16</text>
+<circle cx="1322.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1341.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1360.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1341.0" y="476.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1288.0" y="443.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1382.0" y="443.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1400.0" y="416.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#176e90" stroke-width="2"/>
+<text x="1441.0" y="438.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 17</text>
+<circle cx="1422.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1441.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1460.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1441.0" y="476.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1388.0" y="443.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1482.0" y="443.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1500.0" y="416.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#176e90" stroke-width="2"/>
+<text x="1541.0" y="438.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 18</text>
+<circle cx="1522.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1541.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1560.0" cy="456.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1541.0" y="476.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1488.0" y="443.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1582.0" y="443.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<text x="1588.0" y="436.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">end</text>
+<text x="1588.0" y="476.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">tape</text>
+<rect x="760.0" y="535.0" width="90.0" height="80.0" rx="4" fill="#bd3d48" stroke="#bd3d48" stroke-width="1.4"/>
+<text x="805.0" y="561.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">J3 · B</text>
+<text x="805.0" y="579.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#fff" text-anchor="middle">GPIO D1</text>
+<text x="781.0" y="603.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">5V</text>
+<text x="805.0" y="603.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">G</text>
+<text x="829.0" y="603.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">D</text>
+<polyline points="850.0,575.0 960.0,575.0" fill="none" stroke="#bd3d48" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="905.0" y="563.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#bd3d48" text-anchor="middle">cut 1000 mm</text>
+<text x="905.0" y="597.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#5a6b75" text-anchor="middle">3-core cable</text>
+<rect x="956.0" y="566.0" width="14.0" height="18.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<text x="963.0" y="601.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#5a6b75" text-anchor="middle">F</text>
+<rect x="1000.0" y="541.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#bd3d48" stroke-width="2"/>
+<text x="1041.0" y="563.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 01</text>
+<circle cx="1022.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1041.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1060.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1041.0" y="601.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="988.0" y="568.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1082.0" y="568.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1100.0" y="541.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#bd3d48" stroke-width="2"/>
+<text x="1141.0" y="563.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 02</text>
+<circle cx="1122.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1141.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1160.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1141.0" y="601.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1088.0" y="568.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1182.0" y="568.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1200.0" y="541.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#bd3d48" stroke-width="2"/>
+<text x="1241.0" y="563.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 06</text>
+<circle cx="1222.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1241.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1260.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1241.0" y="601.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1188.0" y="568.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1282.0" y="568.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1300.0" y="541.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#bd3d48" stroke-width="2"/>
+<text x="1341.0" y="563.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 03</text>
+<circle cx="1322.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1341.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1360.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1341.0" y="601.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1288.0" y="568.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1382.0" y="568.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1400.0" y="541.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#bd3d48" stroke-width="2"/>
+<text x="1441.0" y="563.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 04</text>
+<circle cx="1422.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1441.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1460.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1441.0" y="601.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1388.0" y="568.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1482.0" y="568.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1500.0" y="541.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#bd3d48" stroke-width="2"/>
+<text x="1541.0" y="563.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 05</text>
+<circle cx="1522.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1541.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1560.0" cy="581.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1541.0" y="601.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1488.0" y="568.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1582.0" y="568.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<text x="1588.0" y="561.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">end</text>
+<text x="1588.0" y="601.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">tape</text>
+<rect x="760.0" y="660.0" width="90.0" height="80.0" rx="4" fill="#7550a6" stroke="#7550a6" stroke-width="1.4"/>
+<text x="805.0" y="686.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">J4 · C</text>
+<text x="805.0" y="704.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#fff" text-anchor="middle">GPIO D2</text>
+<text x="781.0" y="728.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">5V</text>
+<text x="805.0" y="728.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">G</text>
+<text x="829.0" y="728.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">D</text>
+<polyline points="850.0,700.0 960.0,700.0" fill="none" stroke="#7550a6" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="905.0" y="688.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#7550a6" text-anchor="middle">cut 350 mm</text>
+<text x="905.0" y="722.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#5a6b75" text-anchor="middle">3-core cable</text>
+<rect x="956.0" y="691.0" width="14.0" height="18.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<text x="963.0" y="726.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#5a6b75" text-anchor="middle">F</text>
+<rect x="1000.0" y="666.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#7550a6" stroke-width="2"/>
+<text x="1041.0" y="688.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 07</text>
+<circle cx="1022.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1041.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1060.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1041.0" y="726.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="988.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1082.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1100.0" y="666.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#7550a6" stroke-width="2"/>
+<text x="1141.0" y="688.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 19</text>
+<circle cx="1122.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1141.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1160.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1141.0" y="726.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1088.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1182.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1200.0" y="666.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#7550a6" stroke-width="2"/>
+<text x="1241.0" y="688.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 20</text>
+<circle cx="1222.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1241.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1260.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1241.0" y="726.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1188.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1282.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1300.0" y="666.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#7550a6" stroke-width="2"/>
+<text x="1341.0" y="688.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 21</text>
+<circle cx="1322.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1341.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1360.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1341.0" y="726.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1288.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1382.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1400.0" y="666.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#7550a6" stroke-width="2"/>
+<text x="1441.0" y="688.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 22</text>
+<circle cx="1422.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1441.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1460.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1441.0" y="726.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1388.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1482.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1500.0" y="666.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#7550a6" stroke-width="2"/>
+<text x="1541.0" y="688.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 23</text>
+<circle cx="1522.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1541.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1560.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1541.0" y="726.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1488.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1582.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<text x="1588.0" y="686.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">end</text>
+<text x="1588.0" y="726.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">tape</text>
+<rect x="760.0" y="785.0" width="90.0" height="80.0" rx="4" fill="#b07a12" stroke="#b07a12" stroke-width="1.4"/>
+<text x="805.0" y="811.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">J5 · D</text>
+<text x="805.0" y="829.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#fff" text-anchor="middle">GPIO D3</text>
+<text x="781.0" y="853.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">5V</text>
+<text x="805.0" y="853.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">G</text>
+<text x="829.0" y="853.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#fff" text-anchor="middle">D</text>
+<polyline points="850.0,825.0 960.0,825.0" fill="none" stroke="#b07a12" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="905.0" y="813.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#b07a12" text-anchor="middle">cut 500 mm</text>
+<text x="905.0" y="847.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" fill="#5a6b75" text-anchor="middle">3-core cable</text>
+<rect x="956.0" y="816.0" width="14.0" height="18.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<text x="963.0" y="851.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="700" fill="#5a6b75" text-anchor="middle">F</text>
+<rect x="1000.0" y="791.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#b07a12" stroke-width="2"/>
+<text x="1041.0" y="813.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 08</text>
+<circle cx="1022.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1041.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1060.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1041.0" y="851.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="988.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1082.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1100.0" y="791.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#b07a12" stroke-width="2"/>
+<text x="1141.0" y="813.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 09</text>
+<circle cx="1122.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1141.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1160.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1141.0" y="851.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1088.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1182.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1200.0" y="791.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#b07a12" stroke-width="2"/>
+<text x="1241.0" y="813.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 10</text>
+<circle cx="1222.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1241.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1260.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1241.0" y="851.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1188.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1282.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1300.0" y="791.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#b07a12" stroke-width="2"/>
+<text x="1341.0" y="813.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 11</text>
+<circle cx="1322.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1341.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1360.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1341.0" y="851.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1288.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1382.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1400.0" y="791.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#b07a12" stroke-width="2"/>
+<text x="1441.0" y="813.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 12</text>
+<circle cx="1422.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1441.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1460.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1441.0" y="851.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1388.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1482.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<polyline points="1488.0,865.0 1488.0,877.0" fill="none" stroke="#b07a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1488.0" y="889.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#b07a12" text-anchor="middle">268 mm: add a spare pair</text>
+<rect x="1500.0" y="791.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#b07a12" stroke-width="2"/>
+<text x="1541.0" y="813.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 24</text>
+<circle cx="1522.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1541.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1560.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1541.0" y="851.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1488.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1582.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<text x="1588.0" y="811.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">end</text>
+<text x="1588.0" y="851.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">tape</text>
+<rect x="900.0" y="125.0" width="650.0" height="255.0" rx="8" fill="#fff" stroke="#b7c6c6" stroke-width="1.4"/>
+<text x="920.0" y="153.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1c2e39" text-anchor="start">House board, top view: one lead pair per board</text>
+<rect x="1010.0" y="185.0" width="430.0" height="150.0" rx="6" fill="#f9f9f6" stroke="#9aa7a7" stroke-width="1.6"/>
+<text x="1225.0" y="263.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#5a6b75" text-anchor="middle">IN → left → front → right → OUT</text>
+<rect x="1034.0" y="209.0" width="28.0" height="20.0" rx="2" fill="#e8c66a" stroke="#b18a28" stroke-width="1.4"/>
+<text x="1072.0" y="224.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1c2e39" text-anchor="start">+5V</text>
+<polyline points="1034.0,219.0 968.0,219.0" fill="none" stroke="#c4302b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1034.0" y="247.0" width="28.0" height="20.0" rx="2" fill="#e8c66a" stroke="#b18a28" stroke-width="1.4"/>
+<text x="1072.0" y="262.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1c2e39" text-anchor="start">GND</text>
+<polyline points="1034.0,257.0 968.0,257.0" fill="none" stroke="#2f8a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1034.0" y="285.0" width="28.0" height="20.0" rx="2" fill="#e8c66a" stroke="#b18a28" stroke-width="1.4"/>
+<text x="1072.0" y="300.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1c2e39" text-anchor="start">DATA</text>
+<polyline points="1034.0,295.0 968.0,295.0" fill="none" stroke="#d6b316" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="968.0" y="177.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1c2e39" text-anchor="start">IN: male JST-SM</text>
+<rect x="1388.0" y="209.0" width="28.0" height="20.0" rx="2" fill="#e8c66a" stroke="#b18a28" stroke-width="1.4"/>
+<text x="1378.0" y="224.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1c2e39" text-anchor="end">+5V</text>
+<polyline points="1416.0,219.0 1482.0,219.0" fill="none" stroke="#c4302b" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1388.0" y="247.0" width="28.0" height="20.0" rx="2" fill="#e8c66a" stroke="#b18a28" stroke-width="1.4"/>
+<text x="1378.0" y="262.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1c2e39" text-anchor="end">GND</text>
+<polyline points="1416.0,257.0 1482.0,257.0" fill="none" stroke="#2f8a3a" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<rect x="1388.0" y="285.0" width="28.0" height="20.0" rx="2" fill="#e8c66a" stroke="#b18a28" stroke-width="1.4"/>
+<text x="1378.0" y="300.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#1c2e39" text-anchor="end">DATA</text>
+<polyline points="1416.0,295.0 1482.0,295.0" fill="none" stroke="#d6b316" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="1482.0" y="177.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="700" fill="#1c2e39" text-anchor="end">OUT: female JST-SM</text>
+<text x="920.0" y="359.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#5a6b75" text-anchor="start">Wire colours are an example. Check which colour lands on which plug pin</text>
+<text x="920.0" y="375.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#5a6b75" text-anchor="start">before soldering, and solder all 24 boards the same way.</text>
+<text x="50.0" y="990.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" fill="#5a6b75" text-anchor="start">The diagram is not to scale. Lengths come from the deck hole positions; see cables.csv and chains-plan.svg.</text>
+</svg>
