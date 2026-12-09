@@ -155,9 +155,9 @@ class SpatialChecks(unittest.TestCase):
             self.assertEqual(to_trimesh(body).bounds[0,2],mesh.bounds[1,2])
             self.assertAlmostEqual(to_trimesh(windows[0]).centroid[2],h.body_z(p)+h.window_center_z)
         flat=replace(p,rear_rise=0)
-        validate(make_layout(flat),replace(flat,height=205))
+        validate(make_layout(flat),replace(flat,height=235))
         with self.assertRaisesRegex(ValueError,"lifting/headroom"):
-            validate(self.items,replace(p,height=205))
+            validate(self.items,replace(p,height=235))
 
     def test_fence_wraps_three_edges_and_follows_the_rear_step(self):
         p=self.p
@@ -339,24 +339,39 @@ class ViewerChecks(unittest.TestCase):
                         self.assertGreater(depth,.1)
                         self.assertLess(depth,1000)
         check_camera()
-        self.assertEqual(len(callbacks),15)
+        # Slider, Explode checkbox, six views, four light controls and Blender.
+        self.assertEqual(len(callbacks),13)
         for day in (0,1,12,24):
             callbacks[0](day)
         snapshots=lambda:{key:min(mesh.vertices_attribute("z"))
                           for key,mesh in app.inbox.geometry_registry.items()}
         seated=snapshots()
-        callbacks[7]()  # Explode houses.
+
+        def settle():
+            for _ in range(60):
+                app.loop(None)
+
+        callbacks[1](True)  # Explode: animated over the next loop ticks.
+        app.loop(None)
+        partway=snapshots()
+        settle()
         raised=snapshots()
-        self.assertEqual(sum(raised[key]>z+.01 for key,z in seated.items()),24)
+        moved=[key for key,z in seated.items() if raised[key]>z+.01]
+        # 24 bodies, 24 roofs, 72 window panes, house boards, LEDs, base board parts and lid.
+        self.assertGreaterEqual(len(moved),24*5+3)
+        self.assertTrue(any(seated[k]<partway[k]<raised[k]-.01 for k in moved))
         check_camera()
-        callbacks[7]()
+        settle()
         self.assertEqual(snapshots(),raised)
-        callbacks[5]()  # Overview reassembles the houses.
+        callbacks[1](False)
+        settle()
         for key,z in snapshots().items():
             self.assertAlmostEqual(z,seated[key])
-        for i in (4,6,8,9,10,11,10,13):
+        for i in range(2,7):
             callbacks[i]()
-        callbacks[14]()  # Base underside.
+            if i in (2,3):  # Whole-village views; the others are close-ups.
+                check_camera()
+        callbacks[7]()  # Wiring underneath.
         self.assertLess(app.camera_position.z,0)
         check_camera()
 

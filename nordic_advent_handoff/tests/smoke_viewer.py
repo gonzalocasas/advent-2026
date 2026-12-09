@@ -48,9 +48,10 @@ async def main():
         messages=await receive(ws,duration=2)
         ui=[m for m in messages if m.get("dispatch")=="ui"]
         buttons={m["text"]:m["guid"] for m in ui if m.get("type")=="button"}
-        assert len(ui)==15 and {"Live calendar","Base underside"}<=buttons.keys(),ui
-        assert not set(buttons).intersection({"Street","Terraces","Clusters"})
+        assert len(ui)==13 and {"Live calendar","Wiring underneath","Base board box"}<=buttons.keys(),ui
+        assert not set(buttons).intersection({"Explode houses","Show LED trays","December 1"})
         slider=next(m["guid"] for m in ui if m.get("type")=="slider")
+        explode=next(m["guid"] for m in ui if m.get("type")=="checkbox")
 
         async def press(label):
             await ws.send(json.dumps({"dispatch":"ui_callback","action":buttons[label]}))
@@ -65,16 +66,17 @@ async def main():
         for day in (0,1,12,24):
             counts=Counter(level==0 for level in levels(await select(day)))
             assert counts[True]==(24-day)*3 and counts[False]==day*3,counts
-        await press("Explode houses")
-        exploded=await receive(ws)
+        # Start assembled: another tab may have left the village exploded.
+        await ws.send(json.dumps({"dispatch":"ui_callback","action":explode,"value":False}))
+        await receive(ws,duration=1.5)
+        await ws.send(json.dumps({"dispatch":"ui_callback","action":explode,"value":True}))
+        exploded=await receive(ws,duration=1.5)
+        moves=[m for m in exploded if m.get("type")=="apply_transform"]
         assert sum(m.get("type")=="camera_position" for m in exploded)==1
-        await press("Show LED trays")
-        hidden=await receive(ws)
-        assert sum(m.get("type")=="set_visibility" and m.get("visible") is False for m in hidden)==120
-        await press("Overview")
-        restored=await receive(ws)
-        assert sum(m.get("type")=="set_visibility" and m.get("visible") is True for m in restored)==120
-        await press("Base underside")
+        assert len(moves)>=24*5*10,len(moves)  # several animation frames
+        await ws.send(json.dumps({"dispatch":"ui_callback","action":explode,"value":False}))
+        assert any(m.get("type")=="apply_transform" for m in await receive(ws,duration=1.5))
+        await press("Wiring underneath")
         below=await receive(ws)
         assert sum(m.get("type")=="camera_position" for m in below)==1
         await press("Overview")
@@ -91,7 +93,7 @@ async def main():
         finale=levels(await receive(ws,duration=.5))
         assert len(finale)>=72 and min(finale)>0,finale
         await select(12)
-    print("HTTP + WebSocket passed: single village, exploded roofs, trays and animated lighting.")
+    print("HTTP + WebSocket passed: single village, animated explode and animated lighting.")
 
 
 if __name__=="__main__":

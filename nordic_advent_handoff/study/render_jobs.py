@@ -16,6 +16,9 @@ VIEWS = {
     "village-at-dusk.png": "Whole village",
     "village-close-up.png": "Village close-up",
     "facade-detail.png": "Facade detail",
+    "village-exploded.png": "Exploded",
+    "base-board-box.png": "Base board box",
+    "wiring-underneath.png": "Wiring underneath",
 }
 
 
@@ -51,7 +54,7 @@ def install_render_routes(app, layouts, parameters, order, selection, output):
                     result=subprocess.run(
                         [executable,"--factory-startup","-b","-t","6","--python-exit-code","1",
                          "-P",str(script),"--",str(source),str(images)],
-                        env=env,stdout=log,stderr=subprocess.STDOUT,timeout=240,check=False,
+                        env=env,stdout=log,stderr=subprocess.STDOUT,timeout=480,check=False,
                     )
                     if result.returncode or not all((images/name).is_file() for name in VIEWS):
                         log.seek(0)
@@ -60,7 +63,7 @@ def install_render_routes(app, layouts, parameters, order, selection, output):
                 images.rename(output/job_id)
         except subprocess.TimeoutExpired:
             with lock:
-                job.update(status="error",message="Blender took more than four minutes.")
+                job.update(status="error",message="Blender took more than eight minutes.")
         except Exception as error:
             print(f"Village render failed: {error}",flush=True)
             with lock:

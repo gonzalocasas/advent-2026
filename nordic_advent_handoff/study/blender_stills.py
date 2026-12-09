@@ -60,6 +60,8 @@ def main():
         obj=bpy.data.objects.new(entry.get("part_id",mesh.name),mesh)
         if "filament_id" in entry:
             obj["filament_id"]=entry["filament_id"]
+        if "explode" in entry:
+            obj["explode"]=[v/1000 for v in entry["explode"]]
         group=entry.get("group","Scenery")
         if group not in collections:
             collections[group]=bpy.data.collections.new(group)
@@ -112,15 +114,36 @@ def main():
             bpy.context.preferences.filepaths.save_version=0
             bpy.ops.wm.save_as_mainfile(filepath=str(output/"village.blend"))
         bpy.ops.render.render(write_still=True)
-    if "LED trays" in collections:
-        collections["Lift-off houses"].hide_render=True
-        camera.location=(width/2,-depth*.6,.9)
-        aim(camera,(width/2,depth/2,.035))
-        camera.data.ortho_scale=width*1.12
-        scene.render.resolution_x,scene.render.resolution_y=1650,625
-        scene.render.filepath=str(output/"led-trays.png")
+
+    def shoot(name,position,target,scale,resolution):
+        camera.location=position
+        aim(camera,target)
+        camera.data.ortho_scale=scale
+        scene.render.resolution_x,scene.render.resolution_y=resolution
+        scene.render.filepath=str(output/(name+".png"))
         bpy.ops.render.render(write_still=True)
 
+    def explode(direction):
+        for obj in scene.objects:
+            if "explode" in obj:
+                obj.location=tuple(a+direction*b for a,b in zip(obj.location,obj["explode"]))
+
+    # Exploded: roofs clear, bodies raised over the house boards, base board out of its box.
+    explode(1)
+    shoot("village-exploded",(width/2,-.72,1.1),(width/2,depth/2+.02,.12),width*1.12,(1700,1050))
+    box=collections.get("Base board box")
+    if box is not None:
+        corners=[obj.matrix_world@Vector(c) for obj in box.objects for c in obj.bound_box]
+        low=Vector([min(c[i] for c in corners) for i in range(3)])
+        high=Vector([max(c[i] for c in corners) for i in range(3)])
+        middle=(low+high)/2
+        shoot("base-board-box",(middle.x+.22,middle.y+.3,middle.z+.3),middle,.24,(1300,950))
+    explode(-1)
+
+    # Underneath: the four chains below the deck, seen from below.
+    floor.hide_render=True
+    area("Underside light",(width/2,depth/2,-.9),(width/2,depth/2,0),40,1.4,(1,.97,.93))
+    shoot("wiring-underneath",(width/2,depth*.35,-1.2),(width/2,depth/2,0),width*1.12,(1700,620))
 
 if __name__ == "__main__":
     main()

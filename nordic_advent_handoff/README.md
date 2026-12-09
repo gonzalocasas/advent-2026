@@ -18,9 +18,14 @@ cd nordic_advent_handoff
 ```
 
 Open [the local viewer](http://127.0.0.1:9001/) to see the final village.
-**Explode houses** moves the roofs away to expose the dividers and floors.
-**Overview** reassembles the houses, and **Show LED trays** exposes the hardware.
-**Base underside** shows the two screw-on wooden crosspieces and wire bores.
+The viewer shows the v2 build: house boards under every body, the base board in
+its box behind the base, and the four chain cables under the deck.
+**Explode** animates the village apart: roofs move clear, bodies rise and the
+house boards lift off the deck, and the base board rises out of its box. Untick
+it to reassemble. The view buttons keep the current explode state:
+**December 24 house** looks into the finale house and its neighbours,
+**Base board box** looks at the box from behind, and **Wiring underneath** looks up
+at the colour-coded chains.
 The viewer opens in **Live calendar** mode. Each house is revealed at 07:00
 Zurich time. On December 24 at 22:00 CET, the finale takes over until midnight
 at the start of December 1 the following year.
