@@ -63,6 +63,15 @@ class FinaleHouse(unittest.TestCase):
             self.assertEqual(len(mesh.split()), 1)
             self.assertLessEqual(max(mesh.extents), 180)
 
+    def test_ornamented_parts_survive_stl_export(self):
+        # STL stores float32 vertices: tiny slivers between ornaments can tear the mesh.
+        import io
+        for mesh in (self.roof, self.spire):
+            data = trimesh.exchange.stl.export_stl(mesh)
+            loaded = trimesh.load(io.BytesIO(data), file_type="stl")
+            self.assertTrue(loaded.is_watertight)
+            self.assertEqual(len(loaded.split()), 1)
+
     def test_spire_sits_on_the_ridge_within_its_allowance(self):
         ridge = self.h.wall_h + self.h.roof_h
         self.assertLess(overlap(self.roof, self.spire), 1e-2)

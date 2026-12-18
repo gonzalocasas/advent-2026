@@ -231,18 +231,24 @@ the floor is new. The files are in `prints/finale/`.
 - **Body**, 93 mm tall instead of 79: tall lancet windows, an eight-pointed
   Nordic star window under the roof, a taller double door and a raised wreath
   on the door. Beige, like the current House 23.
-- **Roof**, 30 mm high: crossed bargeboards that rise past the front gable
-  apex, and a 14 × 14 mm opening at the ridge that lets the house light into
-  the tower. Print it front gable down, like the other roofs; the crossed
-  boards lie flat on the plate.
+- **Roof**, 30 mm high: fish-scale shingles on both slopes, a rolled ridge,
+  crossed bargeboards that rise past the front gable apex, and a small flower
+  of holes in the front gable that glows from inside. A 14 × 14 mm opening at
+  the ridge lets the house light into the tower. The shingles stop short of a
+  flat seat for the tower and leave a 1.6 mm plain verge under the crossed
+  boards. Print it front gable down, like the other roofs. The crossed boards
+  lie flat on the plate and the shingles stand on edge.
 - **Lantern tower and spire**, a separate 22 × 22 × 64 mm print: a hollow
-  tower with four arched windows, a pyramid spire and an eight-pointed star on
-  top. It needs no glue. Its foot is shaped to the roof slopes, and a hollow
+  tower with corner pilasters, four framed arched windows with sills and a
+  band of little blocks under the cornice. Above it, a flared skirt with
+  pinnacles at its four corners, a fish-scale spire, a bead and an
+  eight-pointed star. It needs no glue. Its foot is shaped to the roof slopes, and a hollow
   13.4 mm square spigot underneath drops into the ridge opening with 0.3 mm
   play per side. The tower rests on the roof and the spigot stops it sliding
   off. Light rises through the spigot. Print it upright, standing on the
   spigot, with supports touching the build plate under the sloped foot. A
-  gold or ivory filament suits it.
+  gold or ivory filament suits it. Use 0.12 mm layers to bring out the
+  shingles. [Preview](prints/finale/chapel-preview.png)
 
 The spire adds 53 mm. House 23 is now the tallest point of the village, with
 9 mm headroom left under the 250 mm shelf after the 12 mm roof lift and the

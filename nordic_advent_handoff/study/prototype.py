@@ -5,11 +5,13 @@ import math
 from pathlib import Path
 
 import compas
+import numpy as np
 import trimesh
 
-from .geometry import box, gable, to_trimesh, from_trimesh
+from .geometry import box, gable, radial, to_trimesh, from_trimesh
 from .facade import arch, hollow_body, light_ports, profile_prism, side_window, star_profile, star_window
 from .lamp import export_lamp
+from .ornament import fish_scales
 from .materials import FILAMENTS, house_body_filename, part_record
 from .model import House, Parameters
 
@@ -27,6 +29,11 @@ LIGHT_SHAFT_HALF = 7.0
 SPIGOT_FIT = .3        # Clearance per side in the ridge opening.
 SPIGOT_WALL = 1.6
 SPIGOT_DEPTH = 4.0     # Below the roof's underside at the opening's sides.
+KICK_RISE = 2.6        # Flared skirt at the foot of the spire.
+KICK_HALF = 8.2
+PILASTER = .6          # Corner pilasters stand this far proud of the tower walls.
+TOWER_PAD = TOWER_HALF + 1.2  # Shingle-free seat for the tower on the ridge.
+VERGE = 1.6            # Plain strip along the front gable under the crossed boards.
 
 
 def solid_box(*bounds):
@@ -89,10 +96,12 @@ def make_hollow_roof(h, p, fit):
         if h.roof != "gable":
             raise ValueError("The lantern tower sits on a gable ridge")
         pieces.extend(gable_crosses(h, p))
+        pieces.append(chapel_roof_ornament(h, p))
         # Let the house light up into the tower; the tower hides the opening.
         ridge = z + h.roof_h
         cutters.append(solid_box(-LIGHT_SHAFT_HALF, -LIGHT_SHAFT_HALF, ridge - 12,
                                  LIGHT_SHAFT_HALF, LIGHT_SHAFT_HALF, ridge + 1))
+        cutters.extend(rose_window(h, p))
     blank = trimesh.boolean.union(pieces, engine="manifold")
     return trimesh.boolean.difference([blank, *cutters], engine="manifold")
 
@@ -125,6 +134,105 @@ def gable_crosses(h, p):
     return boards
 
 
+def chapel_roof_ornament(h, p):
+    """Fish-scale shingles and a rolled ridge, clear of the tower seat and the front verge."""
+    x, y = h.w / 2 + p.eave, h.d / 2 + p.eave
+    apex = h.wall_h + h.roof_h
+    angle = math.atan(roof_slope(h, p))
+    c, s = math.cos(angle), math.sin(angle)
+    slope_length = math.hypot(x, h.roof_h)
+    sides = []
+    for sign in (1, -1):
+        tiles = fish_scales((0, 0, apex), (0, 1, 0), (sign * c, 0, -s), (sign * s, 0, c),
+                            (-y, y), slope_length, width=5.0, course=4.0, t0=.2, t1=1.0)
+        keep = solid_box(min(0, sign * (x + 3)), -y + VERGE, h.wall_h,
+                         max(0, sign * (x + 3)), y, apex + 5)
+        sides.append(trimesh.boolean.intersection(
+            [trimesh.boolean.union(tiles, engine="manifold"), keep], engine="manifold"))
+    ridge_roll = [(1.5 * math.cos(a), apex - .5 + 1.5 * math.sin(a))
+                  for a in (i * math.pi / 4 for i in range(8))]
+    sides.append(to_trimesh(profile_prism(ridge_roll, -y + VERGE, y)))
+    pad = solid_box(-TOWER_PAD, -TOWER_PAD, h.wall_h, TOWER_PAD, TOWER_PAD, apex + 10)
+    return trimesh.boolean.difference(
+        [trimesh.boolean.union(sides, engine="manifold"), pad], engine="manifold")
+
+
+def rose_window(h, p):
+    """A small flower of holes through the front gable that glows from inside."""
+    front = -(h.d / 2 + p.eave)
+    centre = h.wall_h + 11
+    holes = [(0, 0, 1.5)] + [(3.4 * math.cos(a), 3.4 * math.sin(a), 1.15)
+                              for a in (i * math.pi / 4 for i in range(8))]
+    cutters = []
+    for dx, dz, r in holes:
+        circle = [(dx + r * math.cos(a), centre + dz + r * math.sin(a))
+                  for a in (i * math.pi / 8 for i in range(16))]
+        cutters.append(to_trimesh(profile_prism(circle, front - 1, front + 8)))
+    return cutters
+
+
+def tower_trim(low, top):
+    """Pilasters, window frames, sills and a dentil band, for all four faces."""
+    out = TOWER_HALF + PILASTER
+    pieces = []
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            x0, x1 = sorted((sx * (TOWER_HALF - .8), sx * out))
+            y0, y1 = sorted((sy * (TOWER_HALF - .8), sy * out))
+            pieces.append(solid_box(x0, y0, low, x1, y1, top))
+    face = []
+    face.append(to_trimesh(profile_prism(arch(0, top - 13.6, 7.4, 12.2, 3.6, 1.4),
+                                         -TOWER_HALF - .7, -TOWER_HALF + .5)))
+    face.append(solid_box(-4.2, -TOWER_HALF - 1.1, top - 14.6, 4.2, -TOWER_HALF + .5, top - 13.6))
+    for i in range(8):
+        dx = -7.7 + i * 2.2
+        face.append(solid_box(dx - .45, -TOWER_HALF - .6, top - 1.2, dx + .45, -TOWER_HALF + .5, top))
+    for quarter in range(4):
+        turn = trimesh.transformations.rotation_matrix(quarter * math.pi / 2, [0, 0, 1])
+        for part in face:
+            turned = part.copy()
+            turned.apply_transform(turn)
+            pieces.append(turned)
+    return pieces
+
+
+def spire_skin(top, apex):
+    """A flared skirt, a steep shingled spire, corner pinnacles and a bead under the star."""
+    base = top + CORNICE
+    flare = TOWER_HALF + CORNICE
+    kick = base + KICK_RISE
+    skirt = trimesh.convex.convex_hull(
+        [(sx * r, sy * r, z) for r, z in ((flare, base), (KICK_HALF, kick))
+         for sx in (-1, 1) for sy in (-1, 1)])
+    spire = trimesh.convex.convex_hull(
+        [(sx * KICK_HALF, sy * KICK_HALF, kick) for sx in (-1, 1) for sy in (-1, 1)] + [(0, 0, apex)])
+    slant = math.hypot(KICK_HALF, apex - kick)
+    down = np.array((0, -KICK_HALF, -(apex - kick))) / slant
+    out = np.array((0, -(apex - kick), KICK_HALF)) / slant
+    wedge = trimesh.convex.convex_hull(
+        [(0, 0, kick - .01), (0, 0, apex + 1)]
+        # Slightly wider than a quarter, so neighbouring faces overlap at the hips.
+        + [(sx * 31, -30, z) for sx in (-1, 1) for z in (kick - .01, apex + 1)])
+    tiles = fish_scales((0, 0, apex), (1, 0, 0), down, out, (-KICK_HALF, KICK_HALF),
+                        slant, width=2.8, course=2.2, t0=.15, t1=.7, min_tip=4.0)
+    face = trimesh.boolean.intersection(
+        [trimesh.boolean.union(tiles, engine="manifold"), wedge], engine="manifold")
+    pieces = [skirt, spire]
+    for quarter in range(4):
+        turned = face.copy()
+        turned.apply_transform(trimesh.transformations.rotation_matrix(quarter * math.pi / 2, [0, 0, 1]))
+        pieces.append(turned)
+    corner = flare - 1.1
+    for sx in (-1, 1):
+        for sy in (-1, 1):
+            pieces.append(trimesh.convex.convex_hull(
+                [(sx * corner + dx, sy * corner + dy, base - .2) for dx in (-1.1, 1.1) for dy in (-1.1, 1.1)]
+                + [(sx * corner, sy * corner, base + 3.6)]))
+    pieces.append(to_trimesh(radial(0, 0, [(apex - .8, .5, .5), (apex + 1.2, 1.9, 1.9),
+                                           (apex + 3.0, .5, .5)], 12)))
+    return pieces
+
+
 def make_spire(h, p):
     """Hollow lantern tower with arched windows, a spire and an eight-pointed star.
 
@@ -140,16 +248,15 @@ def make_spire(h, p):
     cornice = trimesh.convex.convex_hull(
         [(sx * r, sy * r, z) for r, z in ((TOWER_HALF, top - .01), (flare, top + CORNICE))
          for sx in (-1, 1) for sy in (-1, 1)])
-    spire = trimesh.convex.convex_hull(
-        [(sx * flare, sy * flare, top + CORNICE) for sx in (-1, 1) for sy in (-1, 1)]
-        + [(0, 0, apex)])
     star_center = apex + 6
     star = to_trimesh(profile_prism(star_profile(star_center, FINIAL_RADIUS, 8, .45), -.9, .9))
     stem = solid_box(-.9, -.9, apex - 3, .9, .9, star_center)
     spigot_half = LIGHT_SHAFT_HALF - SPIGOT_FIT
     spigot_bottom = spigot_floor(h, p)
     spigot = solid_box(-spigot_half, -spigot_half, spigot_bottom, spigot_half, spigot_half, ridge)
-    solid = trimesh.boolean.union([tower, cornice, spire, star, stem], engine="manifold")
+    solid = trimesh.boolean.union([tower, cornice, *spire_skin(top, apex), star, stem,
+                                   *tower_trim(low, top)],
+                                  engine="manifold")
 
     roof_outer = to_trimesh(gable(-(h.w / 2 + p.eave), -TOWER_HALF - 1, h.wall_h,
                                   h.w / 2 + p.eave, TOWER_HALF + 1, h.roof_h))
