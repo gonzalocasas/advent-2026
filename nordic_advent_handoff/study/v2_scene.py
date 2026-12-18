@@ -7,8 +7,8 @@ import trimesh
 from .geometry import from_trimesh
 from .model import PCB_SIDE_LED_X, PCB_SIZE, wire_slots
 
-from v2.prints.build_prints import (BOARD, FLOOR, LID, PCB_T, STANDOFF, base_box, base_lid,
-                                    board_to_box)
+from v2.prints.build_prints import (BOARD, FLOOR, INLET_BODY, INLET_HOLE, INLET_Z, LID, PCB_T,
+                                    STANDOFF, WALL, base_box, base_lid, board_to_box, inlet_y)
 from v2.wiring.build_wiring import CHAINS, COLOURS, box_geometry, feed_route, link_route
 
 PCB_WHITE = "#f1f1ea"
@@ -16,6 +16,7 @@ HOUSE_PCB = "#c9d6de"   # Cooler than the white deck so the boards read in the v
 LED_GLOW = "#ffc93c"
 BOX_COLOR = "#59636b"
 LID_COLOR = "#6b757d"
+INLET_COLOR = "#c9c9c4"
 CABLE_Z = 3.0         # Cables lie on the shelf under the deck.
 CABLE_RADIUS = 2.2
 FRONT_LED_Y = -24.5
@@ -111,12 +112,26 @@ def base_station(depth):
             u, v, r, height = values
             px, py = at(u, v)
             board.append((_cylinder(px, py, top, top + height, r), colour))
-    static = [(from_trimesh(body), BOX_COLOR)]
+    static = [(from_trimesh(body), BOX_COLOR), (from_trimesh(_inlet(x0, y0)), INLET_COLOR)]
     by_colour = {}
     for mesh, colour in board:
         by_colour.setdefault(colour, []).append(mesh)
     board = [(_join(meshes), colour) for colour, meshes in by_colour.items()]
     return static, board, [(from_trimesh(lid), LID_COLOR)]
+
+
+def _inlet(x0, y0):
+    """The Delock inlet: body inside the left wall, thread and nut outside."""
+    y, z = y0 + inlet_y(), INLET_Z
+    diameter, length = INLET_BODY
+    parts = [
+        trimesh.creation.cylinder(radius=diameter / 2, segment=((x0 + WALL, y, z), (x0 + WALL + length, y, z)),
+                                  sections=24),
+        trimesh.creation.cylinder(radius=INLET_HOLE / 2 - .3, segment=((x0 - 6.5, y, z), (x0 + WALL, y, z)),
+                                  sections=24),
+        trimesh.creation.cylinder(radius=6.2, segment=((x0 - 2.5, y, z), (x0, y, z)), sections=6),
+    ]
+    return trimesh.util.concatenate(parts)
 
 
 def _pipe(points, radius=CABLE_RADIUS):

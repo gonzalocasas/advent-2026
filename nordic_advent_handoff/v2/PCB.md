@@ -258,15 +258,19 @@ removable putty in the opening holds it.
 
 ### Base board box
 
-`prints/base-box/` has a box and lid for the base board, 117 × 77 × 33 mm
+`prints/base-box/` has a box and lid for the base board, 147 × 77 × 33 mm
 plus a 2 mm lid. It stands on the shelf behind the base, with the chain
-terminals facing the village.
+terminals facing the village. The board sits at the right end; a 30 mm pocket
+at the left end holds the power inlet.
 
 - Four standoffs for M3 × 8 self-tapping screws through the board's corner
   holes.
 - Four notches in the front wall for the chain feeds, one per terminal.
 - A 14 × 12 mm window in the rear wall for the XIAO's USB-C plug.
-- A Ø7 mm hole in the left wall for the power leads from the Delock inlet.
+- A Ø8.4 mm hole in the left wall, 10 mm above the shelf and level with J1,
+  for the Delock barrel inlet (M8 × 0.75). The nut and lock washer go
+  outside. The inlet's body and tabs (Ø10.3 × 17 mm) sit in the pocket,
+  and about 6 cm of red and black wire runs from them to J1.
 - Two tabs with Ø4.2 mm holes for screwing the box to the shelf.
 - A friction-fit lid with an engraved eight-pointed star. Print the lid star
   side down and the box upright; neither needs supports. Lift the lid off to

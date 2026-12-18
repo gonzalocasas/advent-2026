@@ -109,6 +109,22 @@ class BaseBoardBox(unittest.TestCase):
         lower = to_trimesh(box(x0, y0, bottom - .3, x1, y1, bottom + prints.PCB_T))
         self.assertGreater(overlap(self.body, lower), 1)  # resting on the standoffs
 
+    def test_inlet_screws_through_the_left_wall_into_a_clear_pocket(self):
+        diameter, length = prints.INLET_BODY
+        y, z = prints.inlet_y(), prints.INLET_Z
+        inlet = trimesh.creation.cylinder(radius=diameter / 2 + .3, sections=40, segment=(
+            (prints.WALL + .01, y, z), (prints.WALL + length, y, z)))
+        self.assertLess(overlap(self.body, inlet), 1e-3)
+        thread = trimesh.creation.cylinder(radius=prints.INLET_HOLE / 2 - .05, sections=40, segment=(
+            (-1, y, z), (prints.WALL + 1, y, z)))
+        self.assertLess(overlap(self.body, thread), 1e-3)
+        # Room to bend the leads between the inlet's terminals and J1 at the board edge.
+        board_x, _ = prints.board_to_box(0, 0)
+        self.assertGreaterEqual(board_x - (prints.WALL + length), 8)
+        self.assertGreater(z - diameter / 2, prints.FLOOR)
+        self.assertGreater(z, 6.5)  # nut outside clears the shelf
+        self.assertLessEqual(self.body.extents[0], 170)  # A1 mini plate with margin
+
     def test_lid_lip_fits_inside_the_walls(self):
         lid = prints.base_lid(self.size)
         flipped = lid.copy()

@@ -14,7 +14,7 @@ from html import escape
 from itertools import pairwise
 from pathlib import Path
 
-from v2.prints.build_prints import BOARD, CHAIN_X, CLEAR, WALL, base_box
+from v2.prints.build_prints import CHAIN_X, base_box, board_to_box
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -34,7 +34,7 @@ INK, MUTED, PAPER, LINE = "#1c2e39", "#5a6b75", "#f4f6f5", "#b7c6c6"
 LEAD = 100            # SparkFun CAB-14575: each half is about 10 cm of 20 AWG.
 DROP = 25             # Down through the 9 mm deck into the 15 mm wiring space.
 BOX_GAP = 10          # Box front wall behind the base's rear edge.
-BOX_CENTRE_X = 590    # Behind the old service bay (X521-658).
+BOX_CENTRE_X = 575    # Board centred on X590 behind the old service bay (X521-658); the inlet pocket extends left.
 FEED_EXTRA = 60 + 100  # Inside the box to the terminal, plus slack.
 # Lanes under the deck for each feed: Y of the cross run, chosen to keep them apart.
 FEED_LANES = {"A": 282, "B": 150, "C": 266, "D": 120}
@@ -52,7 +52,7 @@ def box_geometry(layout):
     _, (w, d, _) = base_box()
     x0 = BOX_CENTRE_X - w / 2
     y0 = layout["base"]["depth"] + BOX_GAP
-    terminals = {c: x0 + WALL + CLEAR + x for c, x in zip(CHAINS, CHAIN_X)}
+    terminals = {c: x0 + board_to_box(x, 0)[0] for c, x in zip(CHAINS, CHAIN_X)}
     return (x0, y0, w, d), terminals
 
 

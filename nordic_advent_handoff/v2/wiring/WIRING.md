@@ -30,8 +30,8 @@ three wires, **+5 V, GND and DATA**, from its own fused terminal. Nothing
 connects one chain to another, and the last house in each chain has its OUT
 lead left free.
 
-The drawings place the box behind the rear edge, centred on X590, behind
-the old service bay. The cut lengths include about 6 cm inside the box and
+The drawings place the base board behind the rear edge, centred on X590,
+behind the old service bay. The box extends further left for the power inlet. The cut lengths include about 6 cm inside the box and
 10 cm slack. Recalculate them if the box ends up elsewhere: change
 `BOX_CENTRE_X` in [build_wiring.py](build_wiring.py) and rerun it.
 

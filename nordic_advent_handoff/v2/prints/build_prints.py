@@ -35,6 +35,16 @@ POWER_Y = 13.5                       # J1 screw terminal, left edge.
 WALL, CLEAR, FLOOR, STANDOFF, PCB_T = 2.0, 1.5, 2.0, 5.0, 1.6
 ABOVE = 24.0                         # Tallest part: the vertical TO-220 diode, about 19 mm.
 LID, LIP, LIP_DEPTH, LID_FIT = 2.0, 1.2, 3.0, .3
+TAB = 10.0                           # Shelf screw tabs, keeping the box within the 170 mm plate.
+
+# Delock barrel inlet (drawing 90170), panel-mounted through the left wall:
+# M8 x 0.75 thread 8.5 mm long, 2 mm nut and 1 mm lock washer outside. Behind
+# the wall the Ø10.3 body runs 9.5 mm and the solder tabs reach 17.1 mm, in a
+# pocket left of the board, pointing at J1.
+INLET_HOLE = 8.4
+INLET_BODY = (10.3, 17.1)
+INLET_POCKET = 30.0                  # Pocket between the left wall and the board clearance.
+INLET_Z = FLOOR + 8.0                # Axis height: clears the floor inside and the shelf under the nut.
 
 
 def solid(*bounds):
@@ -86,11 +96,15 @@ def export_finale(p, items, out):
 
 def board_to_box(x, y):
     """Board coordinates (Y down) to box coordinates: terminals face -Y (the village)."""
-    return WALL + CLEAR + x, WALL + CLEAR + (BOARD[1] - y)
+    return WALL + INLET_POCKET + CLEAR + x, WALL + CLEAR + (BOARD[1] - y)
+
+
+def inlet_y():
+    return board_to_box(0, POWER_Y)[1]
 
 
 def base_box():
-    inner_w, inner_d = BOARD[0] + 2 * CLEAR, BOARD[1] + 2 * CLEAR
+    inner_w, inner_d = INLET_POCKET + BOARD[0] + 2 * CLEAR, BOARD[1] + 2 * CLEAR
     outer_w, outer_d = inner_w + 2 * WALL, inner_d + 2 * WALL
     board_bottom = FLOOR + STANDOFF
     board_top = board_bottom + PCB_T
@@ -107,10 +121,10 @@ def base_box():
         pieces.append(cylinder(bx, by, FLOOR - .5, board_bottom, 3.25))
         pilots.append(cylinder(bx, by, FLOOR + .6, board_bottom + 1, 1.3))  # M3 self-tapping
     # Screw tabs for fixing the box to the shelf.
-    for x0 in (-12, outer_w):
-        tab = solid(x0, outer_d / 2 - 8, 0, x0 + 12, outer_d / 2 + 8, 3)
+    for x0 in (-TAB, outer_w):
+        tab = solid(x0, outer_d / 2 - 8, 0, x0 + TAB, outer_d / 2 + 8, 3)
         pieces.append(tab)
-        pilots.append(cylinder(x0 + 6, outer_d / 2, -1, 4, 2.1))
+        pilots.append(cylinder(x0 + TAB / 2, outer_d / 2, -1, 4, 2.1))
 
     cuts = list(pilots)
     # Feed wires leave the push-in terminals towards the village.
@@ -120,11 +134,10 @@ def base_box():
     # USB-C plug overmold to the XIAO, with room for header height tolerances.
     ux, _ = board_to_box(XIAO_X, 0)
     cuts.append(solid(ux - 7, outer_d - WALL - 1, board_top + 7.5, ux + 7, outer_d + 1, board_top + 19.5))
-    # Power leads from the Delock inlet to J1.
-    _, py = board_to_box(0, POWER_Y)
-    hole = trimesh.creation.cylinder(radius=3.5, height=WALL + 2, sections=40)
+    # Delock inlet through the left wall, level with J1.
+    hole = trimesh.creation.cylinder(radius=INLET_HOLE / 2, height=WALL + 2, sections=48)
     hole.apply_transform(trimesh.transformations.rotation_matrix(pi / 2, [0, 1, 0]))
-    hole.apply_translation((WALL / 2, py, board_top + 6))
+    hole.apply_translation((WALL / 2, inlet_y(), INLET_Z))
     cuts.append(hole)
 
     body = trimesh.boolean.difference([trimesh.boolean.union(pieces, engine="manifold"), *cuts],
