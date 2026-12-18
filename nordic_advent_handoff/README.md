@@ -8,11 +8,13 @@ coordinates, dimensions, Advent order and material assignments.
 ## Setup and viewer
 
 The tested environment is Python 3.13 on macOS arm64, with COMPAS 2.16.0,
-COMPAS ThreeJS 2.0.0, Trimesh 5.2.2 and Manifold3D 3.5.5. From the repository root:
+COMPAS ThreeJS 2.0.0, Trimesh 5.2.2 and Manifold3D 3.5.5. Set it up with
+[uv](https://docs.astral.sh/uv/), which downloads its own Python 3.13, so
+Homebrew Python upgrades cannot break the environment. From the repository root:
 
 ```bash
-python3.13 -m venv .venv
-.venv/bin/python -m pip install -r nordic_advent_handoff/requirements-study.lock.txt
+uv venv --python 3.13 --seed .venv
+uv pip install --python .venv/bin/python -r nordic_advent_handoff/requirements-study.lock.txt
 cd nordic_advent_handoff
 ../.venv/bin/python -m study --view
 ```
