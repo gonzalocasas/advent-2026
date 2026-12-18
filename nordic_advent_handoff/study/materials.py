@@ -15,6 +15,7 @@ FILAMENTS = {
 BEIGE_HOUSES = frozenset((6, 9, 17, 23))
 STALL_FILAMENTS = {"body": OCHRE_YELLOW, "roof": IVORY_WHITE}
 LAMP_FILAMENTS = {"post": BEIGE, "diffuser": None, "cage": BEIGE, "cap": IVORY_WHITE}
+PAVING_FILAMENT = IVORY_WHITE
 SCENERY_FILAMENTS = {"bench": WHITE_OAK, "snow_caps": IVORY_WHITE}
 
 

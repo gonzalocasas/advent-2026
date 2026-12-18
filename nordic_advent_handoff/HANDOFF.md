@@ -13,7 +13,9 @@ and the [current village at dusk](outputs/clusters/village-at-dusk.png).
 - **Four quiet clusters**, with **11 houses in front and 13 behind**. The
   entrance to the public square occupies the former two central front-row
   sites. The rear street rises **9 mm** above a **24 mm** modeled main surface (9 mm board plus provisional 15 mm wiring space).
-- The square is about 149 × 194 mm. Furniture, firs, figures, a market stall,
+- The square is about 149 × 194 mm. A printed 136.6 × 169 × 2 mm
+  [paving tile](outputs/clusters/square-paving) covers its floor, with a planter
+  in the middle for a model tree. Furniture, firs, figures, a market stall,
   and four lamps frame the open area. The picket fence wraps along both sides
   and the front, with a 149 mm opening at the square and the back open. Each
   side steps up 9 mm at the rear board. The modeled runs total about 1.51 m,

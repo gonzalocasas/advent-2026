@@ -507,6 +507,11 @@
       "component": "cap"
     },
     {
+      "part_id": "public-square-paving",
+      "filament_id": "bambu-pla-matte-ivory-white",
+      "quantity": 1
+    },
+    {
       "part_id": "market-stall-body",
       "filament_id": "bambu-pla-wood-ochre-yellow",
       "quantity": 1,
@@ -543,6 +548,12 @@
     0,
     662.9835572907314,
     194
+  ],
+  "public_square_paving_mm": [
+    520.3441693717283,
+    21,
+    656.9835572907314,
+    190
   ],
   "market_stall_xy_mm": [
     619.9835572907314,

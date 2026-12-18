@@ -17,6 +17,7 @@ from study.facade import hollow_body, light_ports, side_window, star_window
 from study.lamp import make_lamp
 from study.materials import BEIGE, IVORY_WHITE, OCHRE_YELLOW, WHITE_OAK
 from study.stall import make_stall
+from study.paving import HOLE_BOTTOM, HOLE_FLOOR, HOLE_TOP, PLANTER_TOP, make_paving, planter_center
 
 
 class SpatialChecks(unittest.TestCase):
@@ -99,6 +100,36 @@ class SpatialChecks(unittest.TestCase):
         self.assertTrue(all(light_state(i,0,order)=="future" for i in order))
         self.assertEqual(light_state(1,24,order),"today")
         with self.assertRaises(ValueError): validate(self.items,self.p,[1]*24)
+
+    def test_square_paving_print_carries_the_square_props(self):
+        data = serialize(self.items, self.p, "clusters")
+        parts = {part["part_id"]: part for part in data["print_parts"]}
+        self.assertEqual(parts["public-square-paving"]["filament_id"], IVORY_WHITE)
+        px0, py0, px1, py1 = data["public_square_paving_mm"]
+        sx0, sy0, sx1, sy1 = data["public_square_bounds_mm"]
+        self.assertTrue(sx0 < px0 < px1 < sx1 and sy0 < py0 < py1 < sy1)
+        tile = make_paving(data["public_square_paving_mm"])
+        self.assertTrue(tile.is_volume)
+        self.assertEqual(len(tile.split()), 1)
+        self.assertAlmostEqual(tile.extents[2], PLANTER_TOP)
+        # The planter hole tapers from HOLE_TOP down to HOLE_BOTTOM above a solid floor.
+        px, py = planter_center(data["public_square_paving_mm"])
+        radius = ((tile.vertices[:, 0]-px)**2+(tile.vertices[:, 1]-py)**2)**.5
+        hole = tile.vertices[radius < HOLE_TOP/2+.3]
+        self.assertAlmostEqual(hole[:, 2].min(), HOLE_FLOOR, places=4)
+        self.assertAlmostEqual(2*radius[radius < HOLE_TOP/2+.3][hole[:, 2] > PLANTER_TOP-.01].mean(), HOLE_TOP, places=2)
+        self.assertAlmostEqual(2*radius[radius < HOLE_TOP/2+.3][hole[:, 2] < HOLE_FLOOR+.01].mean(), HOLE_BOTTOM, places=2)
+        self.assertLessEqual(max(tile.extents[:2]), 170)  # A1 mini bed less its 5 mm margins
+        # The stall and both square lamps stand wholly on the tile, not across its edge.
+        x, y = data["market_stall_xy_mm"]
+        stall = make_stall()["body"].bounds
+        lamp = make_lamp()["post"].bounds
+        footprints = [(x, y, stall), (sx0+12, 28, lamp), (sx1-12, 28, lamp)]
+        for cx, cy, bounds in footprints:
+            self.assertGreater(cx + bounds[0, 0], px0)
+            self.assertLess(cx + bounds[1, 0], px1)
+            self.assertGreater(cy + bounds[0, 1], py0)
+            self.assertLess(cy + bounds[1, 1], py1)
 
     def test_cluster_filaments_and_stall(self):
         data = serialize(self.items, self.p, "clusters")

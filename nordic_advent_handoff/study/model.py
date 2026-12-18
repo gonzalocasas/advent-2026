@@ -3,7 +3,7 @@ from dataclasses import asdict, dataclass, replace
 import math
 import random
 
-from .materials import (BEIGE, BEIGE_HOUSES, FILAMENTS, IVORY_WHITE, LAMP_FILAMENTS,
+from .materials import (BEIGE, BEIGE_HOUSES, FILAMENTS, IVORY_WHITE, LAMP_FILAMENTS, PAVING_FILAMENT,
                         SCENERY_FILAMENTS, STALL_FILAMENTS, WHITE_OAK, part_record)
 
 TRAY_HEIGHT = 6.0
@@ -293,6 +293,14 @@ def square_bounds(items,p):
     return front[5].bounds(p)[2],0,front[6].bounds(p)[0],limit
 
 
+def paving_bounds(square):
+    """Printed paving inside the square: clear of the side houses and the terrace foot."""
+    if square is None:
+        return None
+    x0, y0, x1, y1 = square
+    return [x0 + 6, y0 + 21, x1 - 6, y1 - 4]
+
+
 def fence_runs(items, p, variant):
     """Front and side pickets, with an open square entrance and back."""
     square = square_bounds(items,p) if variant=="clusters" else None
@@ -405,6 +413,8 @@ def serialize(items,p,variant,day_order=None):
                         **({"material_note": "Translucent diffuser material to select"} if filament is None else {}))
             for name, filament in LAMP_FILAMENTS.items()
         )
+    if square is not None:
+        parts.append(part_record("public-square-paving", PAVING_FILAMENT))
     if stall_xy is not None:
         parts.extend(
             part_record(f"market-stall-{name}", filament, component=name)
@@ -418,6 +428,7 @@ def serialize(items,p,variant,day_order=None):
             "base":{"width":p.width,"depth":p.depth,"height":p.base_height},
             "rear_terrace":rear_terrace(items,p),
             "public_square_bounds_mm":square,
+            "public_square_paving_mm":paving_bounds(square),
             "market_stall_xy_mm":stall_xy,
             "fence_runs":fence_runs(items,p,variant),
             "parameters":asdict(p), "day_order":order,

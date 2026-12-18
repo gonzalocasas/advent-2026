@@ -16,6 +16,7 @@ import trimesh
 from .lamp import make_lamp
 from .model import House, Parameters
 from .prototype import make_house_parts, orient_house_roof
+from .paving import make_paving
 from .stall import make_stall
 
 BED = 180
@@ -65,6 +66,8 @@ def printable_parts(layout):
         meshes[f"house-{house.id:02}-roof"] = orient_house_roof(roof, house.roof)
     if any(row["part_id"].startswith("street-lamp-") for row in layout["print_parts"]):
         meshes.update({f"street-lamp-{name}": mesh for name, mesh in make_lamp().items()})
+    if layout.get("public_square_paving_mm"):
+        meshes["public-square-paving"] = make_paving(layout["public_square_paving_mm"])
     if any(row["part_id"].startswith("market-stall-") for row in layout["print_parts"]):
         meshes.update({f"market-stall-{name}": mesh for name, mesh in make_stall().items()})
 

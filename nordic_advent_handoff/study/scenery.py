@@ -4,12 +4,15 @@ from math import cos, sin
 from random import Random
 
 from compas.datastructures import Mesh
+import trimesh
 
 from .geometry import box, from_trimesh, radial
 from .lamp import make_lamp
 from .materials import LAMP_FILAMENTS, SCENERY_FILAMENTS, STALL_FILAMENTS, preview_color
 from .stall import make_stall
-from .model import fence_bounds, fence_runs, rear_terrace, square_bounds, stall_position
+from .model import fence_bounds, fence_runs, paving_bounds, rear_terrace, square_bounds, stall_position
+from .paving import (HEIGHT as PAVING_HEIGHT, HOLE_FLOOR, PLANTER_TOP_HALF, RIM_OVERHANG,
+                     SLAB as PAVING_SLAB, make_planter, paver_cells, planter_center)
 
 SNOW = "#f1f4f5"
 SNOW_CAP = preview_color(SCENERY_FILAMENTS["snow_caps"])
@@ -104,27 +107,33 @@ def scenery(items,p):
         vertices.extend((x,yy,ground(yy)+.15) for yy in (y-half,y+half))
     yield Mesh.from_vertices_and_faces(vertices,[[2*i,2*i+2,2*i+3,2*i+1] for i in range(steps)]),"#d7d9d6"
 
-    # Snow-dusted pavers open directly onto the lane. Props stay at the edges.
-    x0,x1=square[0]+8,square[2]-8
-    y0,y1=17,min(square[3]-4,lane_y+8)
-    if x1>x0 and y1>y0:
-        rows=10
-        for row in range(rows):
-            ya=y0+(y1-y0)*row/rows
-            yb=y0+(y1-y0)*(row+1)/rows
-            pitch=(x1-x0)/8
-            joints=[x0]+[x0+(i+(.5 if row%2 else 0))*pitch
-                         for i in range(1 if row%2==0 else 0,8)]+[x1]
-            for xa,xb in zip(joints,joints[1:]):
-                color=rng.choice(("#d8d8d0","#deddd5","#e3e1d9","#dcdad3"))
-                yield box(xa+.32,ya+.32,p.base_height,xb-.32,yb-.32,p.base_height+.35),color
+    # The printed paving tile: snow-dusted pavers on a thin slab. Props stay at the edges.
+    paving=paving_bounds(square)
+    yield box(paving[0],paving[1],p.base_height,paving[2],paving[3],p.base_height+PAVING_SLAB),SNOW_CAP
+    for xa,ya,xb,yb in paver_cells(paving):
+        color=rng.choice(("#d8d8d0","#deddd5","#e3e1d9","#dcdad3"))
+        yield box(xa,ya,p.base_height+PAVING_SLAB,xb,yb,p.base_height+PAVING_HEIGHT),color
+
+    def on_paving(x,y):
+        return paving[0]<x<paving[2] and paving[1]<y<paving[3]
+
+    def floor(x,y):
+        return ground(y)+(PAVING_HEIGHT if on_paving(x,y) else 0)
+
+    # The printed planter in the middle of the square, with a stand-in for the model tree.
+    px,py=planter_center(paving)
+    planter,hole=make_planter(px,py,p.base_height)
+    yield from_trimesh(trimesh.boolean.difference([planter,hole],engine="manifold")),SNOW_CAP
+    yield from tree(px,py,p.base_height+HOLE_FLOOR,62,1.3)
+    reach=PLANTER_TOP_HALF+RIM_OVERHANG
+    occupied.append((px-reach,py-reach,px+reach,py+reach))
 
     stall_xy = stall_position(square)
     if stall_xy is not None:
         x,y = stall_xy
         occupied.append((x-17,y-11,x+17,y+11))
         for name,part in make_stall().items():
-            part.apply_translation([x,y,ground(y)+.35])
+            part.apply_translation([x,y,floor(x,y)])
             yield from_trimesh(part),preview_color(STALL_FILAMENTS[name])
 
     square_west,square_east=square[0],square[2]
@@ -136,7 +145,7 @@ def scenery(items,p):
         (p.width*.025,lane_y+5,42),(p.width*.974,lane_y+4,46),
     ]):
         if place(x,y,height*.235+1):
-            yield from tree(x,y,ground(y),height,i*.6)
+            yield from tree(x,y,floor(x,y),height,i*.6)
 
     for x,y,coat,hat,height in [
         (courts[0]-10,43,BERRY,"#c2ad81",24),
@@ -147,11 +156,11 @@ def scenery(items,p):
         (p.width*.665,lane_y-1,"#6b4141","#c6b078",22),
     ]:
         if place(x,y,height*.22+1):
-            yield from villager(x,y,ground(y),coat,hat,height)
+            yield from villager(x,y,floor(x,y),coat,hat,height)
 
     x,y=square_east-21,75
     if place(x,y,8):
-        z=ground(y)
+        z=floor(x,y)
         for lower,r,upper in ((0,5.8,10),(8,4.5,16),(15,3.4,22)):
             yield radial(x,y,[(z+lower,r*.43,r*.43),(z+(lower+upper)/2,r,r),
                               (z+upper,r*.4,r*.4)]),SNOW
@@ -160,7 +169,7 @@ def scenery(items,p):
         yield box(x-3.8,y-3.3,z+14.4,x+3.8,y+.5,z+15.6),BERRY
     x,y=square_west+31,lane_y-9
     if place(x,y,10):
-        z=ground(y)
+        z=floor(x,y)
         for dx in (-7,7):
             yield box(x+dx-1,y-2,z,x+dx+1,y+2,z+5),WOOD
             yield box(x+dx-1,y+1,z,x+dx+1,y+2,z+10),WOOD
@@ -170,7 +179,7 @@ def scenery(items,p):
     for x,y in ((square_west+12,28),(square_east-12,28),
                 (p.width*.26,lane_y+11),(p.width*.80,lane_y+11)):
         if place(x,y,5.5):
-            z=ground(y)+(.35 if square_west<x<square_east else 0)
+            z=floor(x,y)
             for name,part in lamp_parts.items():
                 mesh=part.copy()
                 mesh.apply_translation([x,y,z])

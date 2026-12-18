@@ -87,11 +87,14 @@ and [floor section](outputs/base/house-01-tray-section.png).
   The other 20, including House 02, are White Oak. Each filename includes its color.
   Print upright with build-plate-only supports
   beneath the raised floor. Check the underside pocket in the slicer preview.
+  For houses 04, 09, 16 and 21, print the [v2 bodies](v2/prints/house-bodies) instead. House 23 is the
+  [finale chapel](v2/prints/finale).
 - [24 hollow roof STLs](outputs/house-roofs). Use Ivory White and try a 5 mm
   outer brim with a 0 mm gap for the gable roofs.
 - [Three tray STLs and drill templates](outputs/base/trays). Match the size
   using the [build guide](wiring/DECK.md#match-the-trays).
-- [Decorative lamp STLs](outputs/prototype/led-street-lamp) and [market stall STLs](outputs/clusters/market-stall).
+- [Decorative lamp STLs](outputs/prototype/led-street-lamp), [market stall STLs](outputs/clusters/market-stall)
+  and the [public square paving tile](outputs/clusters/square-paving).
 
 The [root archive](../_archive) contains the earlier carrier versions and old
 3MF plates. To generate new 3MF plates if needed, run
@@ -103,7 +106,7 @@ The [root archive](../_archive) contains the earlier carrier versions and old
 | --- | --- |
 | `study/model.py`, `materials.py` | Layout, checks, stable house profiles and spool assignments |
 | `study/geometry.py`, `facade.py`, `scenery.py` | Shared geometry, hollow house bodies and scene props |
-| `study/prototype.py`, `lamp.py`, `stall.py`, `print_plates.py` | Printable geometry and plate packing |
+| `study/prototype.py`, `lamp.py`, `stall.py`, `paving.py`, `print_plates.py` | Printable geometry and plate packing |
 | `study/base_station.py`, [`wiring/DECK.md`](wiring/DECK.md) | Tray and body STL export, wire-hole templates |
 | `study/viewer.py`, `render_jobs.py`, `scene_export.py`, `blender_stills.py` | Local viewer and Blender rendering |
 | `study/harness.py`, `wiring/` | Under-base cable routes, wiring diagrams and coordinate tables |

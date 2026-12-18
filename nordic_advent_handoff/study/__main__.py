@@ -47,6 +47,9 @@ def main():
         if data["clusters"]["market_stall_xy_mm"] is not None:
             from .stall import export_stall
             export_stall(args.output/"clusters"/"market-stall")
+        if data["clusters"]["public_square_paving_mm"] is not None:
+            from .paving import export_paving
+            export_paving(data["clusters"]["public_square_paving_mm"],args.output/"clusters"/"square-paving")
     for variant,value in data.items():
         (args.output/variant/"layout.json").write_text(json.dumps(value,indent=2)+"\n")
         print(variant,json.dumps(value["validation"]))
