@@ -209,10 +209,12 @@ void announce() {
   Serial.printf("Test page: http://village.local/ or http://%s/\n", address.toString().c_str());
 }
 
-void serve(uint32_t now) {
+void serve() {
   if (!started) return;
   server.handleClient();
-  if (testActive && now - lastRequest >= kTestTimeoutMs) {
+  // Read the clock after handleClient(): a request just handled sets lastRequest,
+  // and a time taken before it would make the unsigned difference wrap around.
+  if (testActive && millis() - lastRequest >= kTestTimeoutMs) {
     endTest();
     Serial.println("Test mode timed out; back to the calendar.");
   }

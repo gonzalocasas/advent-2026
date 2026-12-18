@@ -225,7 +225,7 @@ void loop() {
     reportedSync = true;
     Serial.println("Time synchronized. Village calendar active.");
   }
-  village::web::serve(now);
+  village::web::serve();
   // Test mode also runs before the clock is set; calendar houses then stay dark.
   if ((synced || village::web::testing()) && stripReady && now - lastFrame >= kFrameMs) {
     lastFrame = now;

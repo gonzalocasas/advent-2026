@@ -13,7 +13,7 @@ void start();
 // Announces http://village.local/ once the network is up. Safe to call repeatedly.
 void announce();
 // Handles requests and ends test mode after 30 minutes without a request.
-void serve(uint32_t now);
+void serve();
 // What the calendar is showing, for the status line on the page.
 void report(const LightingTime& time, bool synced);
 
