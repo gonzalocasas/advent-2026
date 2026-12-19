@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1660" height="1010" viewBox="0 0 1660 1010" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="1740" height="1010" viewBox="0 0 1740 1010" role="img" aria-labelledby="title desc">
 <title id="title">Nordic Advent Village v2: connections</title>
-<desc id="desc">Power adapter, Delock inlet and base board box, then four chains of six house boards joined by JST-SM leads.</desc>
-<rect width="1660" height="1010" fill="#f4f6f5"/>
+<desc id="desc">Power adapter, Delock inlet and base board box, then four chains of house boards joined by JST-SM leads.</desc>
+<rect width="1740" height="1010" fill="#f4f6f5"/>
 <text x="50.0" y="54.0" font-family="Arial, Helvetica, sans-serif" font-size="28" font-weight="700" fill="#1c2e39" text-anchor="start">Nordic Advent Village v2 · connections</text>
 <text x="50.0" y="82.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="400" fill="#5a6b75" text-anchor="start">Each chain is a 3-wire run: +5 V, GND and DATA. Male JST-SM at every house IN, female at every OUT. Nothing joins one chain to another.</text>
 <rect x="50.0" y="130.0" width="170.0" height="70.0" rx="4" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
@@ -210,8 +210,16 @@
 <text x="1541.0" y="726.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
 <rect x="1488.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
 <rect x="1582.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
-<text x="1588.0" y="686.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">end</text>
-<text x="1588.0" y="726.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">tape</text>
+<rect x="1600.0" y="666.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#7550a6" stroke-width="2"/>
+<text x="1641.0" y="688.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 24</text>
+<circle cx="1622.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1641.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<circle cx="1660.0" cy="706.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
+<text x="1641.0" y="726.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
+<rect x="1588.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
+<rect x="1682.0" y="693.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
+<text x="1688.0" y="686.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">end</text>
+<text x="1688.0" y="726.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">tape</text>
 <rect x="760.0" y="785.0" width="90.0" height="80.0" rx="4" fill="#b07a12" stroke="#b07a12" stroke-width="1.4"/>
 <text x="805.0" y="811.0" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#fff" text-anchor="middle">J5 · D</text>
 <text x="805.0" y="829.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" fill="#fff" text-anchor="middle">GPIO D3</text>
@@ -263,18 +271,8 @@
 <text x="1441.0" y="851.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
 <rect x="1388.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
 <rect x="1482.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
-<polyline points="1488.0,865.0 1488.0,877.0" fill="none" stroke="#b07a12" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
-<text x="1488.0" y="889.0" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" fill="#b07a12" text-anchor="middle">268 mm: add a spare pair</text>
-<rect x="1500.0" y="791.0" width="82.0" height="68.0" rx="5" fill="#fff" stroke="#b07a12" stroke-width="2"/>
-<text x="1541.0" y="813.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" fill="#1c2e39" text-anchor="middle">House 24</text>
-<circle cx="1522.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
-<circle cx="1541.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
-<circle cx="1560.0" cy="831.0" r="5" fill="#fff3c4" stroke="#c79a2a" stroke-width="1.4"/>
-<text x="1541.0" y="851.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">L  F  R</text>
-<rect x="1488.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#1c2e39" stroke="#1c2e39" stroke-width="1.4"/>
-<rect x="1582.0" y="818.0" width="12.0" height="14.0" rx="2" fill="#fff" stroke="#1c2e39" stroke-width="1.4"/>
-<text x="1588.0" y="811.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">end</text>
-<text x="1588.0" y="851.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">tape</text>
+<text x="1488.0" y="811.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">end</text>
+<text x="1488.0" y="851.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" fill="#5a6b75" text-anchor="middle">tape</text>
 <rect x="900.0" y="125.0" width="650.0" height="255.0" rx="8" fill="#fff" stroke="#b7c6c6" stroke-width="1.4"/>
 <text x="920.0" y="153.0" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="700" fill="#1c2e39" text-anchor="start">House board, top view: one lead pair per board</text>
 <rect x="1010.0" y="185.0" width="430.0" height="150.0" rx="6" fill="#f9f9f6" stroke="#9aa7a7" stroke-width="1.6"/>

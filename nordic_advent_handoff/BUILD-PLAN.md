@@ -212,8 +212,8 @@ table before it goes under the deck. Expect about 10 minutes per board.
 | --- | --- | --- | --- |
 | A | 13 → 14 → 15 → 16 → 17 → 18 | 800 mm | 18 |
 | B | 01 → 02 → 06 → 03 → 04 → 05 | 1000 mm | 05 |
-| C | 07 → 19 → 20 → 21 → 22 → 23 | 350 mm | 23 |
-| D | 08 → 09 → 10 → 11 → 12 → 24 | 500 mm | 24 |
+| C | 07 → 19 → 20 → 21 → 22 → 23 → 24 | 350 mm | 24 |
+| D | 08 → 09 → 10 → 11 → 12 | 500 mm | 12 |
 
 For each board:
 
@@ -227,7 +227,7 @@ For each board:
    board, because it lies on the wood.
 4. [ ] Check with the meter: IN 5V to G is above 100 Ω, and 5V and G connect from IN to OUT.
 
-After each chain, plug its six boards together on the table in data order, with
+After each chain, plug its boards together on the table in data order, with
 the feed at the first board. List only that chain in `village_config.h`, flash,
 and check every house with **Identify** and the four colours. Then add the
 next chain to the list.
@@ -249,10 +249,9 @@ be fixed before 07:00.
 4. [ ] Seat each house in turn: plug its IN onto the plug that comes up through
    the hole, push both leads down, set the board flat in the pocket with the
    FRONT label to the front, and put the body on.
-5. [ ] For House 12 → 24 (268 mm), plug a spare lead pair in between.
-6. [ ] Tape the last house's free OUT plug.
-7. [ ] Power up, check the chain on the test page, then do the next one.
-8. [ ] With all four chains listed, set **Live calendar** and check that the
+5. [ ] Tape the last house's free OUT plug.
+6. [ ] Power up, check the chain on the test page, then do the next one.
+7. [ ] With all four chains listed, set **Live calendar** and check that the
    days so far show as soft embers and today's house runs its animation.
 
 **Houses without a final body.** The chain must be complete, so every board goes in even if its body is not printed yet.

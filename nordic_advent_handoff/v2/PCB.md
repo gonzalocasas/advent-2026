@@ -46,8 +46,8 @@ The SKC6812 pinout differs from the classic SK6812: **1 GND, 2 DIN, 3 VDD,
 (OSK-SPC-SKC6812RGBX-XX rev A/3, the datasheet JLCPCB links for
 C5378724: 1.6 × 1.1 mm pads). Its pad centres match JLCPCB's own EasyEDA
 footprint within 0.05 mm, with the same pin numbers and orientation. Each LED draws at most
-8 mA per colour and 16.5 mA for white, about 40 mA in total. A chain of six
-houses therefore draws at most about 0.73 A, half the earlier allowance.
+8 mA per colour and 16.5 mA for white, about 40 mA in total. The longest chain,
+seven houses, therefore draws at most about 0.85 A, well within the earlier allowance.
 White output is 1800–2525 mcd at 2800–3200 K. The data order is GRBW, as
 before.
 
@@ -128,7 +128,7 @@ and the netlist was checked against the circuit below.
 | Buffer | U1, SN74AHCT125N soldered directly (no socket), C6 100 nF | 3.3 V data to 5 V, one channel per chain, all enables tied low |
 | Boot safety | R1–R4, 10 kΩ pull-downs on the buffer inputs | Chains stay dark while the XIAO boots |
 | Data damping | R5–R8, 100 Ω in series with each output | |
-| Chain fuses | F2–F5, Bourns MF-RHT200 (2.0 A hold, 3.8 A trip) | A chain draws at most 0.73 A; still holds about 1.8 A at 40 °C |
+| Chain fuses | F2–F5, Bourns MF-RHT200 (2.0 A hold, 3.8 A trip) | A chain draws at most 0.85 A; still holds about 1.8 A at 40 °C |
 | Chain bulk | C2–C5, 470 µF 10 V | |
 | Chain outputs | J2–J5, Phoenix PTSA 1,5/3-3,5-F (1984976), labelled A–D and 5V / G / D | Push-in, no tools |
 | Controller | XIAO ESP32S3 in two 1×7 female headers (J7, J8), USB-C at the wall-side edge | |
@@ -162,7 +162,7 @@ HASL lead-free, quantity 5 (the minimum). No assembly.
 ## Chains under the deck
 
 Every house's OUT plugs into the next house's IN. The village splits into
-**four chains of six houses**. Power cannot run through all 24 houses: the
+**four chains of five to seven houses**. Power cannot run through all 24 houses: the
 first link would carry up to 5.76 A, almost twice the plug's 3 A rating.
 
 Each chain gets its own fused 5 V, GND and **its own data line** from the base
@@ -175,8 +175,8 @@ Y88–158.
 | --- | --- | ---: | --- |
 | A | 13 → 14 → 15 → 16 → 17 → 18 | 800 mm | all short |
 | B | 01 → 02 → 06 → 03 → 04 → 05 | 1000 mm | all short |
-| C | 07 → 19 → 20 → 21 → 22 → 23 | 350 mm | all short |
-| D | 08 → 09 → 10 → 11 → 12 → 24 | 500 mm | 12 → 24 is 268 mm |
+| C | 07 → 19 → 20 → 21 → 22 → 23 → 24 | 350 mm | all short |
+| D | 08 → 09 → 10 → 11 → 12 | 500 mm | all short |
 
 The feed lengths are cut lengths from the box behind the rear edge, with slack.
 The [wiring guide](wiring/WIRING.md) has the drawings, the cable list and the
@@ -184,8 +184,8 @@ build and test steps.
 
 Total cable drops from about 4.5 m with the old cluster order to about 3.2 m.
 Short links measure 82–103 mm, including the drop through the deck, so two
-10 cm leads plug together directly. The 12 → 24 link gets a spare lead pair
-plugged in between as an extension. Each feed is 3-core cable with a female
+10 cm leads plug together directly. House 24 hangs off House 23 at the end of
+chain C, so no link needs an extension. Each feed is 3-core cable with a female
 lead half spliced on at the house end; the box end goes into the Phoenix
 push-in terminals.
 

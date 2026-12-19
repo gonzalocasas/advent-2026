@@ -16,8 +16,8 @@ The village build drives the v2 base board's **four chains**, one per output:
 | --- | --- | --- |
 | A | D0 / GPIO1 | 13 → 14 → 15 → 16 → 17 → 18 |
 | B | D1 / GPIO2 | 01 → 02 → 06 → 03 → 04 → 05 |
-| C | D2 / GPIO3 | 07 → 19 → 20 → 21 → 22 → 23 |
-| D | D3 / GPIO4 | 08 → 09 → 10 → 11 → 12 → 24 |
+| C | D2 / GPIO3 | 07 → 19 → 20 → 21 → 22 → 23 → 24 |
+| D | D3 / GPIO4 | 08 → 09 → 10 → 11 → 12 |
 
 Within each house the pixels run left → front → right. The chains are listed
 in [village_config.h](src/village_config.h). To skip houses that are not

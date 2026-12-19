@@ -17,9 +17,9 @@ C,2,House 19 OUT,House 20 IN,84,,House leads plug together directly
 C,3,House 20 OUT,House 21 IN,82,,House leads plug together directly
 C,4,House 21 OUT,House 22 IN,87,,House leads plug together directly
 C,5,House 22 OUT,House 23 IN,82,,House leads plug together directly
+C,6,House 23 OUT,House 24 IN,83,,House leads plug together directly
 D,0,Base board D (D3),House 08 IN,293,500,"500 mm 3-core cable, female lead half spliced on at the house end"
 D,1,House 08 OUT,House 09 IN,93,,House leads plug together directly
 D,2,House 09 OUT,House 10 IN,103,,House leads plug together directly
 D,3,House 10 OUT,House 11 IN,92,,House leads plug together directly
 D,4,House 11 OUT,House 12 IN,85,,House leads plug together directly
-D,5,House 12 OUT,House 24 IN,268,,House leads plus one spare lead pair as an extension

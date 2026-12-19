@@ -24,8 +24,8 @@ HOLES = ROOT / "wiring/wire-holes.csv"
 CHAINS = {
     "A": (13, 14, 15, 16, 17, 18),
     "B": (1, 2, 6, 3, 4, 5),
-    "C": (7, 19, 20, 21, 22, 23),
-    "D": (8, 9, 10, 11, 12, 24),
+    "C": (7, 19, 20, 21, 22, 23, 24),
+    "D": (8, 9, 10, 11, 12),
 }
 PINS = {"A": "D0", "B": "D1", "C": "D2", "D": "D3"}
 COLOURS = {"A": "#176e90", "B": "#bd3d48", "C": "#7550a6", "D": "#b07a12"}
@@ -137,7 +137,7 @@ def plan_svg(layout, holes, box, terminals, rows):
     width, depth = layout["base"]["width"], layout["base"]["depth"]
     scale, ox, oy = 1.2, 60, 170
     svg = Svg(1440, 800, "Nordic Advent Village v2: chains under the deck",
-              "Plan view through the deck. Four chains of six house boards, each fed from "
+              "Plan view through the deck. Four chains of house boards, each fed from "
               "its own terminal on the base board box behind the base.")
 
     def p(x, y):  # Plan coordinates: Y towards the back, drawn upwards.
@@ -218,8 +218,11 @@ def plan_svg(layout, holes, box, terminals, rows):
 
 
 def connections_svg(rows):
-    svg = Svg(1660, 1010, "Nordic Advent Village v2: connections",
-              "Power adapter, Delock inlet and base board box, then four chains of six "
+    hx0, hw, hgap = 1000, 82, 18
+    longest = max(len(houses) for houses in CHAINS.values())
+    width = max(1660, hx0 + longest * (hw + hgap) + 40)
+    svg = Svg(width, 1010, "Nordic Advent Village v2: connections",
+              "Power adapter, Delock inlet and base board box, then four chains of "
               "house boards joined by JST-SM leads.")
     svg.text(50, 54, "Nordic Advent Village v2 · connections", 28, weight=700)
     svg.text(50, 82, "Each chain is a 3-wire run: +5 V, GND and DATA. Male JST-SM at every house IN, "
@@ -251,7 +254,6 @@ def connections_svg(rows):
     feeds = {r["chain"]: r for r in rows if r["step"] == 0}
     links = {(r["chain"], r["step"]): r for r in rows if r["step"]}
     top, pitch = 450, 125
-    hx0, hw, hgap = 1000, 82, 18
     for i, (chain, houses) in enumerate(CHAINS.items()):
         y = top + i * pitch
         colour = COLOURS[chain]

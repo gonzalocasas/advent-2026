@@ -6,7 +6,7 @@ boards joined by plug-in leads. The design behind it is in [PCB.md](../PCB.md).
 | File | What it shows |
 | --- | --- |
 | [chains-plan.svg](chains-plan.svg) | Plan view through the deck: every chain, feed and deck hole |
-| [connections.svg](connections.svg) | Adapter → inlet → base board → four chains of six houses, and how a lead pair goes on a house board |
+| [connections.svg](connections.svg) | Adapter → inlet → base board → four chains, and how a lead pair goes on a house board |
 | [cables.csv](cables.csv) | Every cable run with its length and what it is made from |
 
 Regenerate all three after any layout change, from `nordic_advent_handoff`:
@@ -21,8 +21,8 @@ Regenerate all three after any layout change, from `nordic_advent_handoff`:
 | --- | --- | --- | --- | ---: |
 | A | J2 | D0 | 13 → 14 → 15 → 16 → 17 → 18 | 800 mm |
 | B | J3 | D1 | 01 → 02 → 06 → 03 → 04 → 05 | 1000 mm |
-| C | J4 | D2 | 07 → 19 → 20 → 21 → 22 → 23 | 350 mm |
-| D | J5 | D3 | 08 → 09 → 10 → 11 → 12 → 24 | 500 mm |
+| C | J4 | D2 | 07 → 19 → 20 → 21 → 22 → 23 → 24 | 350 mm |
+| D | J5 | D3 | 08 → 09 → 10 → 11 → 12 | 500 mm |
 
 The firmware lists the same order in
 [village_config.h](../../../firmware/src/village_config.h). Each chain is
@@ -41,7 +41,7 @@ behind the old service bay. The box extends further left for the power inlet. Th
   and a female JST-SM 3-pin plug, each on about 10 cm of 20 AWG wire.
 - About 2.7 m of 3-core cable for the four feeds, 0.5 mm² (AWG 20) or
   thicker. The push-in terminals take 0.2–1.5 mm² stripped 9 mm. A chain draws
-  at most 0.73 A, so the drop over 1 m of 0.5 mm² cable is about 0.05 V.
+  at most 0.85 A, so the drop over 1 m of 0.5 mm² cable is about 0.06 V.
 - Heat-shrink for the four feed splices, and labels for the feed cables.
 
 The leads are used like this:
@@ -50,8 +50,7 @@ The leads are used like this:
 | --- | --- |
 | 24 house boards | 24 pairs: male at IN, female at OUT |
 | 4 feeds | 4 female halves, one spliced onto each feed cable |
-| House 12 → 24 extension | 1 pair plugged in between |
-| Left over | 1 spare pair and 4 male halves |
+| Left over | 2 spare pairs and 4 male halves |
 
 ## 1. Map the lead colours
 
@@ -100,10 +99,9 @@ Work one chain at a time and follow [chains-plan.svg](chains-plan.svg).
    the female plug up through the hole.
 3. Seat each house: plug its IN lead into the previous plug, push both leads
    down through the holes, and set the board in its pocket.
-4. For House 12 → 24 (268 mm), plug a spare lead pair in between.
-5. Tape the free OUT plug of the last house (18, 05, 23 and 24) so its pins
+4. Tape the free OUT plug of the last house (18, 05, 24 and 12) so its pins
    cannot touch anything.
-6. Press the feed cable through its notch in the box's front wall.
+5. Press the feed cable through its notch in the box's front wall.
 
 Unplugged house leads can hang under the deck. Lift a house, pull its two
 plugs up through the holes, and unplug them to swap a board.

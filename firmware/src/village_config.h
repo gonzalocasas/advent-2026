@@ -9,10 +9,10 @@
 // so the v1 single-strip harness on D2 can be listed as chain C.
 constexpr uint8_t kMaxChainHouses = 24;
 constexpr uint8_t kChains[4][kMaxChainHouses] = {
-    {13, 14, 15, 16, 17, 18},  // A, D0
-    {1, 2, 6, 3, 4, 5},        // B, D1
-    {7, 19, 20, 21, 22, 23},   // C, D2
-    {8, 9, 10, 11, 12, 24},    // D, D3
+    {13, 14, 15, 16, 17, 18},      // A, D0
+    {1, 2, 6, 3, 4, 5},            // B, D1
+    {7, 19, 20, 21, 22, 23, 24},   // C, D2
+    {8, 9, 10, 11, 12},            // D, D3
 };
 
 // v1 harness example: one strip on D2 through the old level shifter.
