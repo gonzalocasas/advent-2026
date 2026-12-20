@@ -46,3 +46,14 @@ class FinaleChecks(unittest.TestCase):
                 self.assertGreater(level, 1.25)
                 self.assertGreater(red, green)
                 self.assertGreater(green, blue)
+
+
+class BrowserSampleChecks(unittest.TestCase):
+    def test_web_lighting_samples_are_current(self):
+        """web/src/lighting.ts is tested against these; regenerate with python -m study.site_export."""
+        import json
+
+        from study.site_export import SAMPLES, lighting_samples
+
+        fresh = json.loads(json.dumps(lighting_samples()))
+        self.assertEqual(json.loads(SAMPLES.read_text()), fresh)

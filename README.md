@@ -19,11 +19,13 @@ plays a candlelit finale.
   template and wiring plan, and a 3D viewer previews the village and its
   lights on any day.
 
+**[Open the village in 3D in your browser](https://gonzalocasas.github.io/advent-2026/)**
+
 ## Where to start
 
 | I want to… | Start here |
 | --- | --- |
-| See it in 3D | Set up the environment and run the [viewer](village/README.md#viewer) |
+| See it in 3D | The [web viewer](https://gonzalocasas.github.io/advent-2026/), or the live [Python viewer](village/README.md#viewer) |
 | Build one | [Build guide](village/BUILD.md): shopping list, printing, base, soldering, wiring |
 | Understand the design | [Design](village/DESIGN.md) · [Circuit boards](village/electronics/PCB.md) · [Wiring](village/electronics/wiring/WIRING.md) |
 | Flash the controller | [Firmware](firmware/README.md) |
@@ -32,7 +34,9 @@ plays a candlelit finale.
 
 ## Quick start
 
-Look at the village in the viewer. It needs [uv](https://docs.astral.sh/uv/):
+The quickest look is the [web viewer](https://gonzalocasas.github.io/advent-2026/).
+To run the live Python viewer, which reloads as you change the model, you need
+[uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv venv --python 3.13 --seed .venv
@@ -71,6 +75,7 @@ village/                   the village model and everything generated from it
     order/                 JLCPCB and Mouser order files
   tests/                   geometry, fit and lighting checks
 firmware/                  PlatformIO firmware for the XIAO ESP32S3
+web/                       browser viewer published to GitHub Pages
 media/                     footage of the finished village
 platformio.ini             firmware build configuration
 ```

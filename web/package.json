@@ -1,0 +1,23 @@
+{
+  "name": "nordic-advent-village-web",
+  "private": true,
+  "description": "Static web viewer for the Nordic Advent Village, built on compas_threejs_ts",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@compas-dev/compas-threejs-ts": "2.0.2",
+    "three": "~0.182.0",
+    "vue": "^3.5.41"
+  },
+  "devDependencies": {
+    "@types/three": "~0.182.0",
+    "typescript": "~5.9.3",
+    "vite": "^8.2.1",
+    "vitest": "^4.1.10"
+  }
+}

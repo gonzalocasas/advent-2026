@@ -36,3 +36,8 @@ __pycache__/
 
 # Raw camera footage; the edits live in media/.
 *.MOV
+
+# Web viewer: dependencies, build output and the scene baked by study.site_export.
+web/node_modules/
+web/dist/
+web/public/scene.*

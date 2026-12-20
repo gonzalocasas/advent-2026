@@ -1,0 +1,65 @@
+# Bakes the village scene with the Python model and publishes the web viewer to GitHub Pages.
+name: Web viewer
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: astral-sh/setup-uv@v6
+      - name: Install the model's Python environment
+        run: |
+          uv venv --python 3.13 .venv
+          uv pip install --python .venv/bin/python -r village/requirements-study.lock.txt
+
+      - name: Check the lighting samples and bake the scene
+        working-directory: village
+        env:
+          MPLCONFIGDIR: ${{ runner.temp }}/mpl
+        run: |
+          ../.venv/bin/python -m unittest tests.test_lighting
+          ../.venv/bin/python -m study.site_export
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+      - name: Test and build the web viewer
+        working-directory: web
+        run: |
+          npm ci
+          npm test
+          npm run build
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4

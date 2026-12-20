@@ -29,6 +29,8 @@ from .render_jobs import install_render_routes
 # The bundled frontend clips at 1000 world units and exposes no clip-plane setting.
 # Use 100 mm per viewer unit, leaving all fabrication geometry in millimetres.
 MM_PER_VIEW_UNIT = 100
+BACKGROUND = "#293643"
+DARK_WINDOW = Color.from_hex("#302c27")
 
 
 def light_state(house_id,day,order):
@@ -82,19 +84,12 @@ def mix(a,b,weight):
     return Color(*(left+(right-left)*weight for left,right in zip(a.rgb,b.rgb,strict=True)))
 
 
-def create_app(houses,p,day_order=None,port=9001,render_output=None):
-    order = reveal_order() if day_order is None else list(day_order)
-    validate(houses,p,order)
-    reveal_days = {number:day for day,number in enumerate(order,1)}
-    leftmost = min(house.x for house in houses)
-    rightmost = max(house.x for house in houses)
-    positions = {house.id:(house.x-leftmost)/(rightmost-leftmost) for house in houses}
-    app=App(host="127.0.0.1",websocket_port=port)
-    install_viewer_page(app)
-    day=0
-    render_output=render_output or Path(__file__).resolve().parents[1]/"outputs"/"renders"
-    render_scene=install_render_routes(app,{"clusters":houses},p,order,lambda:("clusters",day),render_output)
-    app.background_color=Color.from_hex("#293643")
+def build_scene(app,houses,p):
+    """Add the village to `app` and return what the controls need.
+
+    The live viewer and the static site (study/site_export.py) share it, so both
+    show the same geometry. All returned positions and offsets are millimetres."""
+    app.background_color=Color.from_hex(BACKGROUND)
     app.world_axis=False
     app.show_edges=False
     scale = Scale.from_factors([1/MM_PER_VIEW_UNIT]*3)
@@ -103,10 +98,6 @@ def create_app(houses,p,day_order=None,port=9001,render_output=None):
         mesh.transform(scale)
         material.flat_shading = True
         app.add_geometry(mesh,material=material)
-
-    def set_camera(position,target):
-        app.set_view(Point(*(v/MM_PER_VIEW_UNIT for v in position)),
-                     Point(*(v/MM_PER_VIEW_UNIT for v in target)))
 
     boards = drilled_deck(houses,p)
     for board in boards:
@@ -133,18 +124,17 @@ def create_app(houses,p,day_order=None,port=9001,render_output=None):
         add_part(mesh,color)
     for run in fence_runs(houses,p,"clusters"):
         add_mesh(fence_mesh(run),Material(color=Color.from_hex("#d9c29e")))
-    window_materials=[]
-    dark=Color.from_hex("#302c27")
+    windows=[]
     for house in houses:
         body,roof,panes=detailed_parts(house,p)
         add_part(body,preview_color(house.body_filament),EXPLODE_BODY)
         # Roofs move toward the nearest outer edge so neither row covers the other.
         add_part(roof,preview_color(house.roof_filament),EXPLODE_ROOF[house.band])
         for pixel,pane in enumerate(panes):
-            material=Material(color=dark)
+            material=Material(color=DARK_WINDOW)
             add_mesh(pane,material)
             moving.append((pane,EXPLODE_BODY))
-            window_materials.append((house,pixel,material))
+            windows.append((house,pixel,material,pane))
 
     for mesh,color in batch(scenery(houses,p)):
         add_mesh(mesh,Material(color=Color.from_hex(color)))
@@ -152,7 +142,40 @@ def create_app(houses,p,day_order=None,port=9001,render_output=None):
     square=square_bounds(houses,p)
     square_x=(square[0]+square[2])/2 if square else p.width/2
     finale=next(h for h in houses if h.spire_h) if any(h.spire_h for h in houses) else houses[-1]
-    box_centre=box[0][0].centroid()
+    bx,by,_=(v*MM_PER_VIEW_UNIT for v in box[0][0].centroid())
+    cameras={
+        "Overview":((p.width*.55,-p.width*.82,p.width*.48),(p.width/2,p.depth/2,65)),
+        "Shelf eye level":((p.width/2,-p.width,130),(p.width/2,p.depth/2,90)),
+        "Village square":((square_x+105,-245,160),(square_x,98,50)),
+        "December 24 house":((finale.x+40,finale.y-470,640),(finale.x,finale.y,120)),
+        "Base board box":((bx+150,by+190,190),(bx,by,15)),
+        "Wiring underneath":((p.width*.56,-p.depth*.4,-p.width*.62),(p.width/2,p.depth/2+20,0)),
+    }
+    explode_camera=((p.width/2,-p.width*.62,p.width*.6),(p.width/2,p.depth/2,60))
+    return {"moving":moving,"windows":windows,"cameras":cameras,"explode_camera":explode_camera}
+
+
+def create_app(houses,p,day_order=None,port=9001,render_output=None):
+    order = reveal_order() if day_order is None else list(day_order)
+    validate(houses,p,order)
+    reveal_days = {number:day for day,number in enumerate(order,1)}
+    leftmost = min(house.x for house in houses)
+    rightmost = max(house.x for house in houses)
+    positions = {house.id:(house.x-leftmost)/(rightmost-leftmost) for house in houses}
+    app=App(host="127.0.0.1",websocket_port=port)
+    install_viewer_page(app)
+    day=0
+    render_output=render_output or Path(__file__).resolve().parents[1]/"outputs"/"renders"
+    render_scene=install_render_routes(app,{"clusters":houses},p,order,lambda:("clusters",day),render_output)
+
+    def set_camera(position,target):
+        app.set_view(Point(*(v/MM_PER_VIEW_UNIT for v in position)),
+                     Point(*(v/MM_PER_VIEW_UNIT for v in target)))
+
+    scene=build_scene(app,houses,p)
+    moving=scene["moving"]
+    window_materials=[(house,pixel,material) for house,pixel,material,_ in scene["windows"]]
+    dark=DARK_WINDOW
     explode_lock=Lock()
     explode_target=0.0
     explode_at=0.0
@@ -185,26 +208,7 @@ def create_app(houses,p,day_order=None,port=9001,render_output=None):
         with explode_lock:
             explode_target=1.0 if value else 0.0
         if value:
-            set_camera((p.width/2,-p.width*.62,p.width*.6),(p.width/2,p.depth/2,60))
-
-    def front():
-        set_camera((p.width/2,-p.width,130),(p.width/2,p.depth/2,90))
-
-    def overview():
-        set_camera((p.width*.55,-p.width*.82,p.width*.48),(p.width/2,p.depth/2,65))
-
-    def close_up():
-        set_camera((square_x+105,-245,160),(square_x,98,50))
-
-    def finale_house():
-        set_camera((finale.x+40,finale.y-470,640),(finale.x,finale.y,120))
-
-    def base_board_box():
-        x,y,_=(v*MM_PER_VIEW_UNIT for v in box_centre)
-        set_camera((x+150,y+190,190),(x,y,15))
-
-    def show_underside():
-        set_camera((p.width*.56,-p.depth*.4,-p.width*.62),(p.width/2,p.depth/2+20,0))
+            set_camera(*scene["explode_camera"])
 
     light_lock=Lock()
     lighting="daily"
@@ -280,10 +284,9 @@ def create_app(houses,p,day_order=None,port=9001,render_output=None):
     app.loop=tick
     app.add_ui_element(Slider(min=0,max=24,step=1,default_value=0,action=set_day,label="Advent day (0 = dark)"))
     app.add_ui_element(Checkbox("Explode",action=set_explode,label="Inside the village"))
+    views=tuple((name,lambda view=view:set_camera(*view)) for name,view in scene["cameras"].items())
     sections=(
-        ("Views",(("Overview",overview),("Shelf eye level",front),("Village square",close_up),
-                  ("December 24 house",finale_house),("Base board box",base_board_box),
-                  ("Wiring underneath",show_underside))),
+        ("Views",views),
         ("Lights",(("Live calendar",follow_calendar),("Play daily lights",lambda:play("daily")),
                    ("Christmas finale",lambda:play("finale")),("Pause lights",pause))),
         ("Export",(("Render in Blender",render_scene),)),
@@ -291,6 +294,6 @@ def create_app(houses,p,day_order=None,port=9001,render_output=None):
     for heading,buttons in sections:
         for i,(text,action) in enumerate(buttons):
             app.add_ui_element(Button(text,action=action,label=heading if i == 0 else None))
-    overview()
+    set_camera(*scene["cameras"]["Overview"])
     follow_calendar()
     return app

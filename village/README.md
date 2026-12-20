@@ -41,6 +41,29 @@ cables under the deck.
 Restart the process after editing the model; the browser reloads the scene
 by itself. `--port` and `--no-browser` change how it starts.
 
+### Web viewer
+
+The [web viewer](https://gonzalocasas.github.io/advent-2026/) shows the same
+scene without Python. `study.site_export` records the compas_pb messages the
+live viewer would send into `web/public/scene.bin`, with the window, camera and
+explode data in `scene.json`. The page in [`web/`](../web) replays them into
+[compas_threejs_ts](https://github.com/compas-dev/compas_threejs_ts) and runs
+the lights and the explode in the browser. `web/src/lighting.ts` is a copy of
+`lighting.py` and `calendar.py`, checked against samples from the Python code.
+
+```bash
+../.venv/bin/python -m study.site_export   # scene + lighting samples
+cd ../web
+npm ci
+npm test                                   # lighting.ts against the samples
+npm run dev                                # http://localhost:5173
+```
+
+Every push to `main` bakes the scene and publishes the page through
+[`.github/workflows/pages.yml`](../.github/workflows/pages.yml). Change
+`lighting.py` or `calendar.py` and you must also update `lighting.ts`; the
+unit tests fail until the samples are regenerated and the TypeScript matches.
+
 ## Regenerate
 
 | Command | Writes |
@@ -88,6 +111,7 @@ openings, deck holes, the chapel, the base box and the lighting schedule.
 | `study/scenery.py`, `lamp.py`, `stall.py`, `paving.py` | Square, fence, trees, figures and props |
 | `study/lighting.py`, `calendar.py` | Calendar schedule and light animations, mirrored by the firmware |
 | `study/viewer.py`, `electronics_scene.py`, `render*.py`, `scene_export.py`, `blender_stills.py` | Viewer, drawings and Blender rendering |
+| `study/site_export.py` | Bakes the scene and lighting samples for the web viewer in `../web` |
 | `electronics/house_board/`, `base_board/` | KiCad projects, generator scripts and fabrication files |
 | `electronics/wiring/` | Chain wiring drawings, cable list and guide |
 | `electronics/order/` | The files and settings for the JLCPCB and Mouser orders |

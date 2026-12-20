@@ -19,6 +19,9 @@ geometry or layout changes.
   their outputs when either changes.
 - The chains are listed in `electronics/wiring/build_wiring.py` and
   `firmware/src/village_config.h`. Keep both in step.
+- The light animations live in `study/lighting.py` and `calendar.py`, the
+  firmware and `../web/src/lighting.ts`. Keep all three in step; after a
+  change, run `python -m study.site_export` and `npm test` in `../web`.
 - Preserve the `outputs/clusters/{layout.json,plan.png,massing.png}` paths;
   the firmware build reads `layout.json`. Use the generators for updated
   layouts and print files.
