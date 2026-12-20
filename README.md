@@ -71,6 +71,7 @@ village/                   the village model and everything generated from it
     order/                 JLCPCB and Mouser order files
   tests/                   geometry, fit and lighting checks
 firmware/                  PlatformIO firmware for the XIAO ESP32S3
+media/                     footage of the finished village
 platformio.ini             firmware build configuration
 ```
 
@@ -80,5 +81,13 @@ platformio.ini             firmware build configuration
 | --- | --- |
 | ![Public square](village/outputs/clusters/village-close-up.png) | ![Facade detail](village/outputs/clusters/facade-detail.png) |
 | The public square | Facade detail |
-| ![House 23 chapel](village/outputs/clusters/chapel-preview.png) | ![Base board assembly](village/electronics/base_board/assembly.png) |
-| House 23, the Christmas Eve chapel | Base board soldering guide |
+| ![House 23 chapel](village/outputs/clusters/chapel-preview.png) | ![House board](village/electronics/house_board/top.png) |
+| House 23, the Christmas Eve chapel | The house board: three RGBW LEDs, one board per house |
+| ![Base board assembly](village/electronics/base_board/assembly.png) | ![Connections](village/electronics/wiring/connections.svg) |
+| Base board soldering guide | From the adapter to the four chains of house boards |
+
+## The finished village
+
+The real one, on the shelf, during the Christmas finale.
+
+![The finished village](media/village.gif)

@@ -134,7 +134,7 @@ class Svg:
 def plan_svg(layout, holes, box, terminals, rows):
     width, depth = layout["base"]["width"], layout["base"]["depth"]
     scale, ox, oy = 1.2, 60, 170
-    svg = Svg(1440, 800, "Nordic Advent Village v2: chains under the deck",
+    svg = Svg(1440, 800, "Nordic Advent Village: chains under the deck",
               "Plan view through the deck. Four chains of house boards, each fed from "
               "its own terminal on the base board box behind the base.")
 
@@ -219,7 +219,7 @@ def connections_svg(rows):
     hx0, hw, hgap = 1000, 82, 18
     longest = max(len(houses) for houses in CHAINS.values())
     width = max(1660, hx0 + longest * (hw + hgap) + 40)
-    svg = Svg(width, 1010, "Nordic Advent Village v2: connections",
+    svg = Svg(width, 1010, "Nordic Advent Village: connections",
               "Power adapter, Delock inlet and base board box, then four chains of "
               "house boards joined by JST-SM leads.")
     svg.text(50, 54, "Nordic Advent Village · connections", 28, weight=700)

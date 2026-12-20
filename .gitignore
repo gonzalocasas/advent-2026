@@ -33,3 +33,6 @@ village/electronics/**/drc.rpt
 village/electronics/house_board/fab/gerbers/
 village/electronics/base_board/fab/gerbers/
 __pycache__/
+
+# Raw camera footage; the edits live in media/.
+*.MOV
