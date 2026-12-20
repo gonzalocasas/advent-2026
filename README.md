@@ -1,30 +1,84 @@
 # Nordic Advent Village
 
-A 24-house illuminated Advent calendar for a 1097 × 291 mm shelf. The village
-uses four quiet clusters, a raised rear street and an open public square.
+A 24-house Advent calendar that lights up. Each morning in December, one
+house on the shelf starts to glow and hides that day's gift under its
+lift-off roof. On Christmas Eve the little chapel opens and the whole village
+plays a candlelit finale.
 
-[Current village at dusk](nordic_advent_handoff/outputs/clusters/village-at-dusk.png) ·
-[Public square close-up](nordic_advent_handoff/outputs/clusters/village-close-up.png) ·
-[Dimensioned site plan](nordic_advent_handoff/outputs/clusters/plan.png)
+![The village at dusk](village/outputs/clusters/village-at-dusk.png)
 
-| Task | Start here |
+- **24 printed houses** on a 1097 × 291 mm wooden base, in four clusters
+  around a public square, sized for a shelf with 250 mm of clearance.
+- **72 RGBW LEDs**, three per house, on identical circuit boards hidden
+  under each house's floor. The houses plug together under the base in
+  four chains.
+- **A XIAO ESP32S3 controller** keeps internet time, reveals a house at
+  07:00 Zurich time from December 1 to 24, and serves a test page on the
+  local network.
+- **Fully generated.** A Python model produces every STL, drawing, drill
+  template and wiring plan, and a 3D viewer previews the village and its
+  lights on any day.
+
+## Where to start
+
+| I want to… | Start here |
 | --- | --- |
-| Pick up the project | [Current decisions, build state and physical checks](nordic_advent_handoff/HANDOFF.md) |
-| Program the XIAO ESP32S3 | [Firmware setup, build and USB upload](firmware/README.md) |
-| Run the viewer or regenerate files | [Workspace commands](nordic_advent_handoff/README.md) |
-| Print the parts | [Body STLs](nordic_advent_handoff/outputs/house-bodies) · [Roof STLs](nordic_advent_handoff/outputs/house-roofs) · [Trays and templates](nordic_advent_handoff/outputs/base/trays) |
-| Build the base | [Wood base and House 01 tray](nordic_advent_handoff/wiring/DECK.md) |
-| Wire the village | [Electrical guide](nordic_advent_handoff/ELECTRICAL.md) · [Whole-village diagram](nordic_advent_handoff/wiring/village-wiring.svg) |
-| Route the cables | [Under-base harness plan](nordic_advent_handoff/wiring/BASE.md) · [Underside drawing](nordic_advent_handoff/wiring/base-harness.svg) |
-| Build and wire v2 | [PCBs](nordic_advent_handoff/v2/PCB.md) · [v2 wiring guide](nordic_advent_handoff/v2/wiring/WIRING.md) · [Chains plan](nordic_advent_handoff/v2/wiring/chains-plan.svg) · [v2 print files](nordic_advent_handoff/v2/prints) |
+| See it in 3D | Set up the environment and run the [viewer](village/README.md#viewer) |
+| Build one | [Build guide](village/BUILD.md): shopping list, printing, base, soldering, wiring |
+| Understand the design | [Design](village/DESIGN.md) · [Circuit boards](village/electronics/PCB.md) · [Wiring](village/electronics/wiring/WIRING.md) |
+| Flash the controller | [Firmware](firmware/README.md) |
+| Find which house opens when | [Date-to-house key](village/outputs/advent-dates.png) |
+| Change the model | [Workspace guide](village/README.md) |
 
-With the project environment installed, run from the repository root:
+## Quick start
+
+Look at the village in the viewer. It needs [uv](https://docs.astral.sh/uv/):
 
 ```bash
-cd nordic_advent_handoff
+uv venv --python 3.13 --seed .venv
+uv pip install --python .venv/bin/python -r village/requirements-study.lock.txt
+cd village
 ../.venv/bin/python -m study --view
 ```
 
-[Earlier prototypes and plates](_archive)
+Open [127.0.0.1:9001](http://127.0.0.1:9001/), then try **Explode** and
+**Play daily lights**.
 
-The viewer opens at [127.0.0.1:9001](http://127.0.0.1:9001/).
+Flash the controller. It needs [PlatformIO](https://platformio.org/):
+
+```bash
+cp -n firmware/src/village_wifi.example.h firmware/src/village_wifi.local.h
+# put your Wi-Fi name and password in village_wifi.local.h
+pio run -t upload
+```
+
+## Repository
+
+```
+village/                   the village model and everything generated from it
+  BUILD.md, DESIGN.md      build guide and design overview
+  study/                   parametric model, print files, viewer and renders
+  outputs/
+    house-bodies/          24 house bodies (STL)
+    house-roofs/           24 roofs and the chapel's tower (STL)
+    base-box/              enclosure for the base board (STL)
+    base/                  wooden base drawing and A4 drill templates
+    clusters/              layout.json, plans, renders, paving tile
+  electronics/
+    house_board/           KiCad project for the 24 identical house boards
+    base_board/            KiCad project for the controller board
+    wiring/                chain plan, connection diagram and cable list
+    order/                 JLCPCB and Mouser order files
+  tests/                   geometry, fit and lighting checks
+firmware/                  PlatformIO firmware for the XIAO ESP32S3
+platformio.ini             firmware build configuration
+```
+
+## Gallery
+
+| | |
+| --- | --- |
+| ![Public square](village/outputs/clusters/village-close-up.png) | ![Facade detail](village/outputs/clusters/facade-detail.png) |
+| The public square | Facade detail |
+| ![House 23 chapel](village/outputs/clusters/chapel-preview.png) | ![Base board assembly](village/electronics/base_board/assembly.png) |
+| House 23, the Christmas Eve chapel | Base board soldering guide |

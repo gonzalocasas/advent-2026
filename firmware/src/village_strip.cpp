@@ -76,7 +76,7 @@ bool startStrip() {
   return true;
 }
 
-bool showStrip(size_t chain, const three_pixel::Rgbw* pixels, size_t count) {
+bool showStrip(size_t chain, const Rgbw* pixels, size_t count) {
   if (chain >= kChainCount || count == 0 || count > kMaxPixels) return false;
   if (!attach(chain)) return false;
   size_t next = 0;
@@ -88,8 +88,7 @@ bool showStrip(size_t chain, const three_pixel::Rgbw* pixels, size_t count) {
         const bool one = (value & mask) != 0;
         auto& pulse = pulses[next++];
         // At 20 MHz, a zero is high for 0.3 us and a one for 0.7 us. The
-        // SKC6812 on the v2 boards needs at least 0.65 us for a one; the v1
-        // SK6812 strip accepts both.
+        // The SKC6812 on the house boards needs at least 0.65 us for a one.
         pulse.level0 = 1;
         pulse.duration0 = one ? 14 : 6;
         pulse.level1 = 0;

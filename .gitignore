@@ -9,14 +9,14 @@ __pycache__/
 .vscode/launch.json
 
 
-nordic_advent_handoff/outputs/renders/
+village/outputs/renders/
 
 # Regenerable layout comparisons and local Bambu Studio CLI output.
-/nordic_advent_handoff/outputs/comparison.png
-/nordic_advent_handoff/outputs/street/
-/nordic_advent_handoff/outputs/terraces/
-/nordic_advent_handoff/outputs/clusters/terrace-and-reveals.png
-/nordic_advent_handoff/result.json
+/village/outputs/comparison.png
+/village/outputs/street/
+/village/outputs/terraces/
+/village/outputs/clusters/terrace-and-reveals.png
+/village/result.json
 
 # Local Wi-Fi credentials compiled into the village firmware.
 /firmware/src/village_wifi.local.h
@@ -29,7 +29,7 @@ nordic_advent_handoff/outputs/renders/
 *.lck
 fp-info-cache
 *-backups/
-nordic_advent_handoff/v2/**/drc.rpt
-nordic_advent_handoff/v2/house_board/fab/gerbers/
-nordic_advent_handoff/v2/base_board/fab/gerbers/
+village/electronics/**/drc.rpt
+village/electronics/house_board/fab/gerbers/
+village/electronics/base_board/fab/gerbers/
 __pycache__/

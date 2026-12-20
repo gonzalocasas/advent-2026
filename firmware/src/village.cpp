@@ -27,7 +27,7 @@ namespace {
 constexpr char kSsid[] = VILLAGE_WIFI_SSID;
 constexpr char kPassword[] = VILLAGE_WIFI_PASSWORD;
 constexpr size_t kLayoutCount = sizeof(kHouses) / sizeof(kHouses[0]);
-constexpr size_t kPixelsPerHouse = three_pixel::kPixelCount;
+constexpr size_t kPixelsPerHouse = village::kPixelsPerHouse;
 constexpr uint32_t kFrameMs = 33;
 constexpr uint32_t kBootMs = 1000;
 constexpr uint32_t kReconnectMs = 30000;

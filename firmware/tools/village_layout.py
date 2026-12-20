@@ -7,7 +7,7 @@ Import("env")  # Provided by PlatformIO.
 
 root = Path(env.subst("$PROJECT_DIR"))
 layout = json.loads(
-    (root / "nordic_advent_handoff/outputs/clusters/layout.json").read_text()
+    (root / "village/outputs/clusters/layout.json").read_text()
 )
 order = layout["day_order"]
 positions = {house["id"]: house["x"] for house in layout["houses"]}
