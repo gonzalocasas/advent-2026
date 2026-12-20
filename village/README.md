@@ -43,7 +43,7 @@ by itself. `--port` and `--no-browser` change how it starts.
 
 ### Web viewer
 
-The [web viewer](https://gonzalocasas.github.io/advent-2026/) shows the same
+The [web viewer](https://gnz.io/advent-2026/) shows the same
 scene without Python. `study.site_export` records the compas_pb messages the
 live viewer would send into `web/public/scene.bin`, with the window, camera and
 explode data in `scene.json`. The page in [`web/`](../web) replays them into

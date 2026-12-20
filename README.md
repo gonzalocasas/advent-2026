@@ -19,13 +19,13 @@ plays a candlelit finale.
   template and wiring plan, and a 3D viewer previews the village and its
   lights on any day.
 
-**[Open the village in 3D in your browser](https://gonzalocasas.github.io/advent-2026/)**
+**[Open the village in 3D in your browser](https://gnz.io/advent-2026/)**
 
 ## Where to start
 
 | I want to… | Start here |
 | --- | --- |
-| See it in 3D | The [web viewer](https://gonzalocasas.github.io/advent-2026/), or the live [Python viewer](village/README.md#viewer) |
+| See it in 3D | The [web viewer](https://gnz.io/advent-2026/), or the live [Python viewer](village/README.md#viewer) |
 | Build one | [Build guide](village/BUILD.md): shopping list, printing, base, soldering, wiring |
 | Understand the design | [Design](village/DESIGN.md) · [Circuit boards](village/electronics/PCB.md) · [Wiring](village/electronics/wiring/WIRING.md) |
 | Flash the controller | [Firmware](firmware/README.md) |
@@ -34,7 +34,7 @@ plays a candlelit finale.
 
 ## Quick start
 
-The quickest look is the [web viewer](https://gonzalocasas.github.io/advent-2026/).
+The quickest look is the [web viewer](https://gnz.io/advent-2026/).
 To run the live Python viewer, which reloads as you change the model, you need
 [uv](https://docs.astral.sh/uv/):
 
